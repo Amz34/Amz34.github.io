@@ -1304,13 +1304,14 @@
     }
 
     .share-hype-copy {
-      font-size: 12.5px;
-      line-height: 1.4;
+      font-size: 15.5px;
+      line-height: 1.45;
       color: var(--ink-soft);
       font-weight: 600;
     }
 
     .share-hype-copy strong {
+      font-size: 16.5px;
       color: var(--emerald);
       font-weight: 800;
     }
@@ -1319,14 +1320,14 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 11px;
+      gap: 7px;
+      padding: 13px 18px;
+      border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
       color: #ffffff;
       font-family: var(--font-body);
-      font-size: 12.5px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(158, 117, 41, 0.28);
@@ -2355,41 +2356,32 @@
         (state.note ? `💬 *Note / Du'a:* ${state.note}\n\n` : '\n') +
         `🌐 *Submitted via:* amz34.github.io/haramain/`;
 
-      // 1. Direct Telegram Notification to Dedicated Channel
-      try {
-        await fetch('https://api.telegram.org/bot8821683733:AAH-YsOdr5XkSwmvm6Vekcpq72fkWCeimWk/sendMessage', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: '-1005928292422',
-            text: tgMessage,
-            parse_mode: 'Markdown'
-          })
-        });
-      } catch (err) {
-        console.warn('Telegram notice error:', err);
-      }
+      // Fire all 3 backend notifications in parallel (non-blocking) for instant UI transition
+      fetch('https://api.telegram.org/bot8821683733:AAH-YsOdr5XkSwmvm6Vekcpq72fkWCeimWk/sendMessage', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: '-1005928292422',
+          text: tgMessage,
+          parse_mode: 'Markdown'
+        })
+      }).catch(err => console.warn('Telegram notice error:', err));
 
-      // 2. Direct Sync to Notion & Google Sheets via Cloudflare Edge Worker
-      try {
-        await fetch('https://haramain-lead-sync.sanad-io.workers.dev', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-      } catch (err) {
-        console.warn('Edge Ledger sync notice:', err);
-      }
+      fetch('https://haramain-lead-sync.sanad-io.workers.dev', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      }).catch(err => console.warn('Edge Ledger sync notice:', err));
 
-      // 3. Direct Fallback Sync to Google Sheets
-      try {
-        await fetch('https://script.google.com/macros/s/AKfycbxPI5ffCOjWu42TrgZIDOIxsXrohGBGSLL6vtX5MjGEnjV2UsVmB8SbG9vUIznO2kCp/exec', {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-      } catch (_) {}
+      fetch('https://script.google.com/macros/s/AKfycbxPI5ffCOjWu42TrgZIDOIxsXrohGBGSLL6vtX5MjGEnjV2UsVmB8SbG9vUIznO2kCp/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      }).catch(() => {});
 
       // 4. Populate confirmation card
       document.getElementById('conf_name').innerText = state.full_name;
