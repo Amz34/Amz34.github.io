@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://amz34.github.io/haramain/">
   <meta property="og:title" content="Haramain Guests • Dhuyuf ar-Rahman Hospitality">
   <meta property="og:description" content="Personal arrival greeting, local resident guidance, and sincere brotherly hosting in Makkah & Madinah with zero commercial agenda.">
-  <meta property="og:image" content="https://amz34.github.io/haramain/img/az_og_banner.png">
+  <meta property="og:image" content="https://amz34.github.io/haramain/img/az_og_banner.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -29,13 +29,13 @@
   <meta name="twitter:url" content="https://amz34.github.io/haramain/">
   <meta name="twitter:title" content="Haramain Guests • Dhuyuf ar-Rahman Hospitality">
   <meta name="twitter:description" content="Personal arrival greeting, local resident guidance, and sincere brotherly hosting in Makkah & Madinah with zero commercial agenda.">
-  <meta name="twitter:image" content="https://amz34.github.io/haramain/img/az_og_banner.png">
+  <meta name="twitter:image" content="https://amz34.github.io/haramain/img/az_og_banner.png?v=2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./flatpickr.min.css">
-  <script src="./flatpickr.min.js"></script>
+  <script src="./flatpickr.min.js" defer></script>
   <style>
     :root {
       --paper: #faf8f4;
@@ -1122,6 +1122,258 @@
       h2 { font-size: 22px; }
       .btn { padding: 16px 16px; font-size: 17px; }
     }
+
+    /* ===== FAST TAPS & SMOOTH INTERACTIONS ===== */
+    button, .btn, .choice-card, .pilgrimage-tab, select, input, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== PAGE 1: GLOWING UMRAH / HAJJ TABS & LABBAIK ===== */
+    .pilgrimage-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0 18px;
+    }
+
+    .pilgrimage-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: linear-gradient(145deg, #ffffff 0%, #f7faf8 100%);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      box-shadow: 0 4px 14px rgba(11, 61, 36, 0.06);
+      font-family: var(--font-body);
+    }
+
+    .pilgrimage-tab:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(11, 61, 36, 0.14);
+    }
+
+    .pilgrimage-tab:active {
+      transform: scale(0.97);
+    }
+
+    .pilgrimage-tab .tab-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+    }
+
+    .pilgrimage-tab .tab-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pilgrimage-tab.active-umrah {
+      border-color: var(--emerald);
+      background: linear-gradient(145deg, #eaf6ef 0%, #ffffff 100%);
+      box-shadow: 0 0 0 3px rgba(11, 61, 36, 0.16), 0 10px 28px rgba(11, 61, 36, 0.22);
+    }
+
+    .pilgrimage-tab.active-hajj {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #fdf6e7 0%, #ffffff 100%);
+      box-shadow: 0 0 0 3px rgba(158, 117, 41, 0.2), 0 10px 28px rgba(158, 117, 41, 0.26);
+    }
+
+    .pilgrimage-tab.active-hajj .tab-title {
+      color: var(--gold-dark);
+    }
+
+    .hosted-hype-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b3d24 0%, #145a36 100%);
+      color: #ffffff;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(11, 61, 36, 0.18);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hosted-hype-banner .hype-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .hosted-hype-banner .hype-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f7dfa8;
+      margin-bottom: 2px;
+    }
+
+    .hosted-hype-banner .hype-text span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .labbaik-card {
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fcf5e6 0%, #fffdf8 100%);
+      border: 1.5px solid #e6cf9f;
+      text-align: center;
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: box-shadow 0.25s ease, transform 0.16s ease, border-color 0.25s ease;
+    }
+
+    .labbaik-card:hover,
+    .labbaik-card.recited {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(158, 117, 41, 0.14), 0 8px 22px rgba(158, 117, 41, 0.16);
+    }
+
+    .labbaik-card:active {
+      transform: scale(0.99);
+    }
+
+    .labbaik-arabic {
+      font-family: var(--font-arabic);
+      font-size: 21px;
+      line-height: 1.8;
+      color: var(--emerald-dark);
+      font-weight: 700;
+      direction: rtl;
+      margin-bottom: 6px;
+    }
+
+    .labbaik-translit {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .labbaik-hint {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: rgba(158, 117, 41, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .qurbani-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fdfcf9;
+      margin-top: 6px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .qurbani-box.hajj-featured {
+      border-color: var(--gold);
+      background: var(--gold-tint);
+    }
+
+    .share-hype-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fdf6e7 0%, #f3faf6 100%);
+      border: 1.5px dashed rgba(158, 117, 41, 0.45);
+    }
+
+    .share-hype-copy {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .share-hype-copy strong {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .btn-share-pilgrim {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(158, 117, 41, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-share-pilgrim:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(158, 117, 41, 0.38);
+    }
+
+    .btn-share-pilgrim:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 520px) {
+      .share-hype-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .btn-share-pilgrim {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pilgrimage-tabs {
+        gap: 10px;
+      }
+      .pilgrimage-tab {
+        padding: 16px 10px;
+      }
+      .pilgrimage-tab .tab-title {
+        font-size: 18px;
+      }
+      .labbaik-arabic {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1143,36 +1395,65 @@
         <div class="progress-bar" id="progressBar"></div>
       </div>
 
-      <!-- CARD 0: Heartfelt Welcome -->
+      <!-- CARD 0: Heartfelt Welcome & Glowing UMRAH / HAJJ Tabs -->
       <div class="card active" id="card-0">
         <div class="step-pill">Haramain Guests • Sacred Welcome</div>
         <h1>Welcome, Honored Guests of Allah</h1>
         <p class="lead">
-          Serving the pilgrims visiting the Two Holy Mosques is our deepest blessing. As local residents living here in Makkah, we welcome you with sincere brotherly care, arrival assistance, and personal local guidance with zero commercial agenda.
+          Serving the pilgrims visiting the Two Holy Mosques is our deepest blessing. As local residents in Makkah, we welcome you with sincere brotherly care, arrival assistance, and personal guidance — zero commercial agenda.
         </p>
 
-        <div class="choice-stack">
-          <div class="choice-card" style="cursor: default; background: var(--gold-tint); border-color: #ebd9b8;">
-            <div class="choice-icon">🤲</div>
-            <div class="choice-text">
-              <strong>Personal Welcome & Brotherly Hospitality</strong>
-              <span>Personal arrival greeting in Makkah, crowd-timing & Nusuk navigation, and verified resident advice to make your Umrah, Rawdah, and sacred visits effortless and serene.</span>
-            </div>
+        <!-- Glowing Touchable UMRAH & HAJJ Tabs -->
+        <div class="pilgrimage-tabs" role="tablist" aria-label="Select your sacred journey">
+          <button type="button" class="pilgrimage-tab active-umrah" id="tab-umrah" role="tab" aria-selected="true" onclick="selectJourney('Umrah', this)">
+            <span class="tab-title">UMRAH</span>
+            <span class="tab-sub">Makkah & Madinah Visit</span>
+          </button>
+          <button type="button" class="pilgrimage-tab" id="tab-hajj" role="tab" aria-selected="false" onclick="selectJourney('Hajj', this)">
+            <span class="tab-title">HAJJ</span>
+            <span class="tab-sub">The Grand Pilgrimage</span>
+          </button>
+        </div>
+
+        <!-- "You're Being Hosted" Hospitality Hype Banner -->
+        <div class="hosted-hype-banner" id="hostedHypeBanner">
+          <span class="hype-icon">🤲</span>
+          <div class="hype-text">
+            <strong id="hypeTitle">Ahlan wa Sahlan — You're Being Hosted for Umrah!</strong>
+            <span id="hypeSub">Personal Makkah welcome, Nusuk & Rawdah tips, and warm brotherly hospitality prepared for your arrival.</span>
           </div>
         </div>
 
-        <p style="font-size: 20px; color: var(--muted); margin-bottom: 30px; line-height: 1.65; font-weight: 500;">
-          Please share a few brief details about your upcoming journey so I can coordinate assistance and prepare to welcome your family.
-        </p>
+        <!-- Interactive Full Labbaik (Talbiyah) Islamic Gesture Card -->
+        <div class="labbaik-card" id="labbaikCard" onclick="triggerLabbaik(this)" role="button" tabindex="0" aria-label="Tap to recite Talbiyah">
+          <div class="labbaik-arabic">
+            لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكُ، لَا شَرِيكَ لَكَ
+          </div>
+          <div class="labbaik-translit">
+            "Labbayk Allāhumma Labbayk, Labbayk lā sharīka laka Labbayk, innal-ḥamda wan-ni'mata laka wal-mulk, lā sharīka lak."
+          </div>
+          <span class="labbaik-hint" id="labbaikHint">🤲 Tap to say Labbaik & begin with Barakah</span>
+        </div>
 
         <div class="btn-row" style="justify-content: flex-end;">
           <button class="btn btn-primary" onclick="nextCard(0, 1)">
             Begin Hospitality Request →
           </button>
         </div>
+
+        <!-- Punchy Share-to-Pilgrims Hype Trigger -->
+        <div class="share-hype-bar">
+          <div class="share-hype-copy">
+            <strong>Know someone heading for Umrah or Hajj?</strong><br>
+            Gift them free local hosting & Makkah–Madinah guidance — earn the Sadaqah Jariyah!
+          </div>
+          <button type="button" class="btn-share-pilgrim" onclick="shareWithPilgrims(this)">
+            ↗ Share with Pilgrims
+          </button>
+        </div>
       </div>
 
-      <!-- CARD 1: Name & Where they are traveling from -->
+      <!-- CARD 1: Step 1 of 5 • Guest Information -->
       <div class="card" id="card-1">
         <div class="step-pill">Step 1 of 5 • Guest Information</div>
         <h2>Who is visiting us?</h2>
@@ -1180,13 +1461,13 @@
 
         <div class="input-group">
           <label for="q_name">Your Full Name *</label>
-          <input type="text" id="q_name" placeholder="e.g. Ibrahim Al-Mansoor" autocomplete="off" required>
+          <input type="text" id="q_name" placeholder="e.g. Ibrahim Al-Mansoor" autocomplete="name" required>
           <div class="error-msg" id="err-1">Please enter your name.</div>
         </div>
 
         <div class="input-group">
           <label for="q_country">City & Country Traveling From *</label>
-          <input type="text" id="q_country" placeholder="e.g. London, UK / Hyderabad, India / Toronto, Canada" autocomplete="off" required>
+          <input type="text" id="q_country" placeholder="e.g. London, UK / Hyderabad, India / Toronto, Canada" autocomplete="country-name" required>
           <div class="error-msg" id="err-1b">Please tell us where you are traveling from.</div>
         </div>
 
@@ -1196,34 +1477,9 @@
         </div>
       </div>
 
-      <!-- CARD 2: Travel Dates -->
+      <!-- CARD 2: Step 2 of 5 • Traveling Companions (moved up from old Step 3) -->
       <div class="card" id="card-2">
-        <div class="step-pill">Step 2 of 5 • Journey Dates</div>
-        <h2>When are you arriving?</h2>
-        <p class="lead">Share your approximate dates in the Holy Lands so we can coordinate your hosting.</p>
-
-        <div class="grid-2">
-          <div class="input-group">
-            <label for="q_arrival">Estimated Arrival Date *</label>
-            <input type="text" id="q_arrival" placeholder="Tap to select arrival date" readonly autocomplete="off" required>
-            <div class="error-msg" id="err-2a">Please select an arrival date.</div>
-          </div>
-          <div class="input-group">
-            <label for="q_departure">Estimated Departure Date *</label>
-            <input type="text" id="q_departure" placeholder="Tap to select departure date" readonly autocomplete="off" required>
-            <div class="error-msg" id="err-2b">Please select a departure date.</div>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="prevCard(2, 1)">← Back</button>
-          <button class="btn btn-primary" onclick="handleStep2()">Continue →</button>
-        </div>
-      </div>
-
-      <!-- CARD 3: Party Type & Adults/Kids Stepper -->
-      <div class="card" id="card-3">
-        <div class="step-pill">Step 3 of 5 • Traveling Companions</div>
+        <div class="step-pill">Step 2 of 5 • Traveling Companions</div>
         <h2>Who will be traveling with you?</h2>
         <p class="lead">Select your group type and count so we can ensure proper family accommodation and comfort.</p>
 
@@ -1286,16 +1542,31 @@
         <div class="error-msg" id="err-3" style="margin-bottom: 14px;">Please select who is traveling with you.</div>
 
         <div class="btn-row">
-          <button class="btn btn-secondary" onclick="prevCard(3, 2)">← Back</button>
-          <button class="btn btn-primary" onclick="handleStep3()">Continue →</button>
+          <button class="btn btn-secondary" onclick="prevCard(2, 1)">← Back</button>
+          <button class="btn btn-primary" onclick="handleStep2Party()">Continue →</button>
         </div>
       </div>
 
-      <!-- CARD 4: CONCISE SINGLE-PAGE ALIGNED DROPDOWNS & HOTEL DATES -->
-      <div class="card" id="card-4">
-        <div class="step-pill">Step 4 of 5 • Hospitality & Guidance</div>
-        <h2>How may we host and assist you?</h2>
-        <p class="lead">Select whatever you would appreciate guidance with. Everything is flexible and personal:</p>
+      <!-- CARD 3: Step 3 of 5 • Journey Dates & Hotel Guidance (Split Part 1) -->
+      <div class="card" id="card-3">
+        <div class="step-pill">Step 3 of 5 • Dates & Accommodation</div>
+        <h2>When are you arriving & staying?</h2>
+        <p class="lead">Share your approximate journey dates and any hotel guidance you would appreciate in Makkah & Madinah.</p>
+
+        <!-- MOVED FROM OLD STEP 2: JOURNEY DATES AT TOP -->
+        <div class="form-section-header">🗓 Estimated Journey Dates</div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="q_arrival">Estimated Arrival Date *</label>
+            <input type="text" id="q_arrival" placeholder="Tap to select arrival date" readonly autocomplete="off" required>
+            <div class="error-msg" id="err-2a">Please select an arrival date.</div>
+          </div>
+          <div class="input-group">
+            <label for="q_departure">Estimated Departure Date *</label>
+            <input type="text" id="q_departure" placeholder="Tap to select departure date" readonly autocomplete="off" required>
+            <div class="error-msg" id="err-2b">Please select a departure date.</div>
+          </div>
+        </div>
 
         <!-- SECTION 1: HOTEL GUIDANCE -->
         <div class="form-section-header">🏨 Hotel Guidance in Makkah & Madinah</div>
@@ -1342,6 +1613,18 @@
             <option value="3+ Rooms • Group / Custom">3+ Rooms • Group / Custom</option>
           </select>
         </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="prevCard(3, 2)">← Back</button>
+          <button class="btn btn-primary" onclick="handleStep3DatesHotel()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- CARD 4: Step 4 of 5 • Travel, Hospitality, Care & Qurbani (Split Part 2) -->
+      <div class="card" id="card-4">
+        <div class="step-pill">Step 4 of 5 • Travel, Hospitality & Qurbani</div>
+        <h2>How else may we assist you?</h2>
+        <p class="lead">Select any local travel, hospitality, care, or Qurbani services you would appreciate guidance with:</p>
 
         <!-- SECTION 2: TRANSIT, TRAIN & TRANSFERS -->
         <div class="form-section-header">🚄 Travel, Train & Local Transfers</div>
@@ -1423,13 +1706,28 @@
           </div>
         </div>
 
+        <!-- SECTION 5: QURBANI SERVICES -->
+        <div class="form-section-header">🐑 Qurbani Services (Dam, Hadiya & Hajj Qurbani)</div>
+        <div class="qurbani-box" id="qurbaniBox">
+          <div class="input-group" style="margin-bottom: 0;">
+            <label for="dd_qurbani">Qurbani / Sacrifice Coordination</label>
+            <select id="dd_qurbani" onchange="updateSelectionGlow(this)">
+              <option value="" selected>Not needed / Skip</option>
+              <option value="Dam (Expiation / Fidyah)">Dam (Expiation / Fidyah)</option>
+              <option value="Hadiya (Voluntary / Gift Qurbani)">Hadiya (Voluntary / Gift Qurbani)</option>
+              <option value="Hajj Qurbani (Hady — Tamattu / Qiran)">Hajj Qurbani (Hady — Tamattu / Qiran)</option>
+            </select>
+            <div class="input-subtext">Verified local coordination in Makkah with transparent confirmation.</div>
+          </div>
+        </div>
+
         <div class="btn-row">
           <button class="btn btn-secondary" onclick="prevCard(4, 3)">← Back</button>
           <button class="btn btn-primary" onclick="handleStep4()">Continue →</button>
         </div>
       </div>
 
-      <!-- CARD 5: WhatsApp, Email & LinkedIn (Step 5) -->
+      <!-- CARD 5: WhatsApp, Email & LinkedIn / Social Profile (Step 5) -->
       <div class="card" id="card-5">
         <div class="step-pill">Step 5 of 5 • Direct Connection</div>
         <h2>How can Brother Aamir reach you?</h2>
@@ -1437,21 +1735,21 @@
 
         <div class="input-group">
           <label for="q_phone">WhatsApp Phone Number (with Country Code) *</label>
-          <input type="tel" id="q_phone" placeholder="e.g. +44 7911 123456 or +91 98765 43210" autocomplete="off" required>
+          <input type="tel" id="q_phone" placeholder="e.g. +44 7911 123456 or +91 98765 43210" autocomplete="tel" required>
           <div class="error-msg" id="err-5">Please enter a valid phone number with country code.</div>
         </div>
 
         <div class="input-group">
           <label for="q_email">Email Address *</label>
-          <input type="email" id="q_email" placeholder="e.g. pilgrim@example.com" autocomplete="off" required>
+          <input type="email" id="q_email" placeholder="e.g. pilgrim@example.com" autocomplete="email" required>
           <div class="error-msg" id="err-5-email">Please enter a valid email address.</div>
         </div>
 
         <div class="input-group">
-          <label for="q_linkedin">LinkedIn Profile URL or Handle *</label>
-          <p class="input-subtext">Compulsory: Connect professionally with Brother Aamir on LinkedIn</p>
-          <input type="text" id="q_linkedin" placeholder="e.g. linkedin.com/in/yourprofile or https://www.linkedin.com/in/yourprofile" autocomplete="off" required>
-          <div class="error-msg" id="err-5-linkedin">Please enter your LinkedIn profile link (e.g. linkedin.com/in/yourprofile).</div>
+          <label for="q_linkedin">LinkedIn or Social Profile (URL / Handle) *</label>
+          <p class="input-subtext">Share your LinkedIn, Instagram, X, or social handle to connect.</p>
+          <input type="text" id="q_linkedin" placeholder="e.g. linkedin.com/in/yourprofile, @yourhandle, or social URL" autocomplete="off" required>
+          <div class="error-msg" id="err-5-linkedin">Please enter your LinkedIn or social profile URL/handle.</div>
         </div>
 
         <div class="input-group">
@@ -1478,6 +1776,10 @@
 
         <div class="summary-box">
           <div class="summary-row">
+            <span class="summary-label">Sacred Journey</span>
+            <span class="summary-val" id="sum_journey"></span>
+          </div>
+          <div class="summary-row">
             <span class="summary-label">Guest & Origin</span>
             <span class="summary-val" id="sum_name_origin"></span>
           </div>
@@ -1494,7 +1796,7 @@
             <span class="summary-val" id="sum_needs" style="max-width: 400px;"></span>
           </div>
           <div class="summary-row">
-            <span class="summary-label">LinkedIn Profile</span>
+            <span class="summary-label">LinkedIn / Social</span>
             <span class="summary-val" id="sum_linkedin"></span>
           </div>
         </div>
@@ -1507,7 +1809,18 @@
           💬 Open WhatsApp to Message Brother Aamir
         </a>
 
-        <div style="margin-top: 30px;">
+        <!-- Share-to-Pilgrims CTA on Final Page -->
+        <div class="share-hype-bar" style="margin-top: 22px;">
+          <div class="share-hype-copy">
+            <strong>Know someone else heading for Umrah or Hajj?</strong><br>
+            Share this free hosting pass with fellow pilgrims & earn the Sadaqah Jariyah!
+          </div>
+          <button type="button" class="btn-share-pilgrim" onclick="shareWithPilgrims(this)">
+            ↗ Share with Pilgrims
+          </button>
+        </div>
+
+        <div style="margin-top: 24px;">
           <button class="btn btn-secondary" onclick="restartForm()">Submit Another Journey Request</button>
         </div>
       </div>
@@ -1542,6 +1855,7 @@
 
   <script>
     const state = {
+      journey_type: 'Umrah',
       full_name: '',
       country: '',
       arrival_date: '',
@@ -1564,12 +1878,86 @@
       guidance: '',
       wheelchair: '',
       laundry: '',
+      qurbani: '',
       services: [],
       phone: '',
       email: '',
       linkedin: '',
       note: ''
     };
+
+    function selectJourney(type, el) {
+      state.journey_type = type;
+      const tabUmrah = document.getElementById('tab-umrah');
+      const tabHajj = document.getElementById('tab-hajj');
+      const hypeTitle = document.getElementById('hypeTitle');
+      const hypeSub = document.getElementById('hypeSub');
+      const qurbaniBox = document.getElementById('qurbaniBox');
+
+      if (tabUmrah && tabHajj) {
+        tabUmrah.classList.remove('active-umrah');
+        tabHajj.classList.remove('active-hajj');
+        tabUmrah.setAttribute('aria-selected', type === 'Umrah' ? 'true' : 'false');
+        tabHajj.setAttribute('aria-selected', type === 'Hajj' ? 'true' : 'false');
+        if (type === 'Umrah') {
+          tabUmrah.classList.add('active-umrah');
+        } else {
+          tabHajj.classList.add('active-hajj');
+        }
+      }
+
+      if (hypeTitle && hypeSub) {
+        if (type === 'Hajj') {
+          hypeTitle.innerText = "Ahlan wa Sahlan — You're Being Hosted for Hajj!";
+          hypeSub.innerText = "Honored to support your Hajj journey in Makkah & Madinah, including Qurbani (Hady/Dam) & local guidance.";
+        } else {
+          hypeTitle.innerText = "Ahlan wa Sahlan — You're Being Hosted for Umrah!";
+          hypeSub.innerText = "Personal Makkah welcome, Nusuk & Rawdah tips, and warm brotherly hospitality prepared for your arrival.";
+        }
+      }
+
+      if (qurbaniBox) {
+        qurbaniBox.classList.toggle('hajj-featured', type === 'Hajj');
+      }
+
+      if (navigator.vibrate) {
+        navigator.vibrate(15);
+      }
+    }
+
+    function triggerLabbaik(el) {
+      if (!el) return;
+      el.classList.add('recited');
+      const hint = document.getElementById('labbaikHint');
+      if (hint) {
+        hint.innerText = '🤲 Labbaik Allahumma Labbaik — May Allah accept your pilgrimage!';
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate([15, 30, 15]);
+      }
+    }
+
+    async function shareWithPilgrims(btn) {
+      const shareUrl = 'https://amz34.github.io/haramain/';
+      const shareText = "🕋🕌 Heading for Umrah or Hajj? You're being hosted in Makkah & Madinah! Personal arrival welcome, Nusuk & Rawdah tips, and brotherly local hospitality — 100% free, zero commercial agenda. Pass this along to any pilgrim you know:";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Haramain Guests • Dhuyuf ar-Rahman Hospitality',
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (_) {}
+      }
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = '✅ Ready to Share!';
+        setTimeout(() => { btn.innerText = orig; }, 2200);
+      }
+    }
 
     function updateProgress(step) {
       const bar = document.getElementById('progressBar');
@@ -1755,36 +2143,9 @@
       nextCard(1, 2);
     }
 
-    function handleStep2() {
-      const arr = document.getElementById('q_arrival').value;
-      const dep = document.getElementById('q_departure').value;
-      let hasErr = false;
-
-      if (!arr) {
-        document.getElementById('err-2a').style.display = 'block';
-        hasErr = true;
-      } else {
-        document.getElementById('err-2a').style.display = 'none';
-      }
-
-      if (!dep) {
-        document.getElementById('err-2b').style.display = 'block';
-        hasErr = true;
-      } else {
-        document.getElementById('err-2b').style.display = 'none';
-      }
-
-      if (hasErr) return;
-
-      state.arrival_date = arr;
-      state.departure_date = dep;
-
-      nextCard(2, 3);
-    }
-
     function selectParty(type, el) {
       state.party_type = type;
-      document.querySelectorAll('#card-3 .choice-card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('#card-2 .choice-card').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
       document.getElementById('err-3').style.display = 'none';
 
@@ -1817,16 +2178,39 @@
       state.guest_count = `${total} Guest${total > 1 ? 's' : ''} (${state.adults} Adults, ${state.kids} Kids)`;
     }
 
-    function handleStep3() {
+    function handleStep2Party() {
       if (!state.party_type) {
         document.getElementById('err-3').style.display = 'block';
         return;
       }
       updatePartyBadge();
-      nextCard(3, 4);
+      nextCard(2, 3);
     }
 
-    function handleStep4() {
+    function handleStep3DatesHotel() {
+      const arr = document.getElementById('q_arrival').value;
+      const dep = document.getElementById('q_departure').value;
+      let hasErr = false;
+
+      if (!arr) {
+        document.getElementById('err-2a').style.display = 'block';
+        hasErr = true;
+      } else {
+        document.getElementById('err-2a').style.display = 'none';
+      }
+
+      if (!dep) {
+        document.getElementById('err-2b').style.display = 'block';
+        hasErr = true;
+      } else {
+        document.getElementById('err-2b').style.display = 'none';
+      }
+
+      if (hasErr) return;
+
+      state.arrival_date = arr;
+      state.departure_date = dep;
+
       state.hotel_makkah = document.getElementById('dd_hotel_makkah').value;
       state.hotel_madinah = document.getElementById('dd_hotel_madinah').value;
 
@@ -1853,6 +2237,10 @@
       }
 
       state.hotel_rooms = document.getElementById('dd_hotel_rooms').value;
+      nextCard(3, 4);
+    }
+
+    function handleStep4() {
       state.flight = document.getElementById('dd_flight').value;
       state.train = document.getElementById('dd_train').value;
       state.transport = document.getElementById('dd_transport').value;
@@ -1860,6 +2248,7 @@
       state.guidance = document.getElementById('dd_guidance').value;
       state.wheelchair = document.getElementById('dd_wheelchair').value;
       state.laundry = document.getElementById('dd_laundry').value;
+      state.qurbani = document.getElementById('dd_qurbani').value;
 
       state.services = [];
       const isSelected = (val) => val && val.trim() !== '' && !val.includes('Not needed') && !val.includes('Already arranged');
@@ -1902,6 +2291,9 @@
       if (isSelected(state.laundry)) {
         state.services.push(`Laundry Care: ${state.laundry}`);
       }
+      if (isSelected(state.qurbani)) {
+        state.services.push(`Qurbani Services: ${state.qurbani}`);
+      }
 
       nextCard(4, 5);
     }
@@ -1927,9 +2319,8 @@
         document.getElementById('err-5-email').style.display = 'none';
       }
 
-      const cleanLinkedin = linkedin.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
-      const validLinkedin = linkedin.length >= 3 && (cleanLinkedin.includes('linkedin.com') || cleanLinkedin.startsWith('in/') || /^[a-zA-Z0-9_\-\.]+$/.test(cleanLinkedin));
-      if (!linkedin || !validLinkedin) {
+      const validSocial = linkedin.length >= 2;
+      if (!linkedin || !validSocial) {
         document.getElementById('err-5-linkedin').style.display = 'block';
         hasErr = true;
       } else {
@@ -1952,7 +2343,7 @@
         : '  • None requested (Standard hospitality)';
 
       const tgMessage = 
-        `🕋 *New Guest of the Haramain (Dhuyuf ar-Rahman)*\n\n` +
+        `🕋 *New Guest of the Haramain (${state.journey_type})*\n\n` +
         `👤 *Guest:* ${state.full_name}\n` +
         `🌍 *Traveling from:* ${state.country}\n` +
         `🗓 *Dates:* ${state.arrival_date} → ${state.departure_date}\n` +
@@ -1960,7 +2351,7 @@
         `🤝 *Hospitality & Guidance Desired:*\n${servicesOutputText}\n\n` +
         `📱 *WhatsApp:* \`${state.phone}\`\n` +
         `✉️ *Email:* \`${state.email}\`\n` +
-        `💼 *LinkedIn:* ${state.linkedin}\n` +
+        `💼 *LinkedIn / Social:* ${state.linkedin}\n` +
         (state.note ? `💬 *Note / Du'a:* ${state.note}\n\n` : '\n') +
         `🌐 *Submitted via:* amz34.github.io/haramain/`;
 
@@ -2002,6 +2393,9 @@
 
       // 4. Populate confirmation card
       document.getElementById('conf_name').innerText = state.full_name;
+      if (document.getElementById('sum_journey')) {
+        document.getElementById('sum_journey').innerText = state.journey_type;
+      }
       document.getElementById('sum_name_origin').innerText = `${state.full_name} (${state.country})`;
       document.getElementById('sum_dates').innerText = `${state.arrival_date} to ${state.departure_date}`;
       document.getElementById('sum_party').innerText = `${state.party_type} • ${state.guest_count}`;
@@ -2017,12 +2411,12 @@
       const waText = encodeURIComponent(
         `Assalamu Alaikum Brother Aamir,\n\n` +
         `This is ${state.full_name} from ${state.country}.\n` +
-        `I have submitted a journey request to be hosted as a Guest of the Haramain:\n\n` +
+        `I have submitted a ${state.journey_type} journey request to be hosted as a Guest of the Haramain:\n\n` +
         `🗓 Dates: ${state.arrival_date} to ${state.departure_date}\n` +
         `👥 Party: ${state.party_type} (${state.guest_count})\n` +
         `🤝 Guidance desired:\n${waServices}\n\n` +
         `✉️ Email: ${state.email}\n` +
-        `💼 LinkedIn: ${state.linkedin}\n` +
+        `💼 LinkedIn / Social: ${state.linkedin}\n` +
         (state.note ? `💬 Note: ${state.note}\n\n` : '') +
         `Looking forward to connecting!`
       );
@@ -2035,6 +2429,7 @@
     }
 
     function resetFormState() {
+      state.journey_type = 'Umrah';
       state.full_name = '';
       state.country = '';
       state.arrival_date = '';
@@ -2057,11 +2452,18 @@
       state.guidance = '';
       state.wheelchair = '';
       state.laundry = '';
+      state.qurbani = '';
       state.services = [];
       state.phone = '';
       state.email = '';
       state.linkedin = '';
       state.note = '';
+
+      selectJourney('Umrah', document.getElementById('tab-umrah'));
+      const labbaikCard = document.getElementById('labbaikCard');
+      if (labbaikCard) labbaikCard.classList.remove('recited');
+      const labbaikHint = document.getElementById('labbaikHint');
+      if (labbaikHint) labbaikHint.innerText = '🤲 Tap to say Labbaik & begin with Barakah';
 
       ['q_name', 'q_country', 'q_arrival', 'q_departure', 'q_phone', 'q_email', 'q_linkedin', 'q_note', 'q_makkah_range', 'q_madinah_range'].forEach(id => {
         const el = document.getElementById(id);
@@ -2073,7 +2475,7 @@
       if (fpMakkah) fpMakkah.clear();
       if (fpMadinah) fpMadinah.clear();
 
-      ['dd_hotel_makkah', 'dd_hotel_madinah', 'dd_hotel_rooms', 'dd_flight', 'dd_train', 'dd_transport', 'dd_meals', 'dd_guidance', 'dd_wheelchair', 'dd_laundry'].forEach(id => {
+      ['dd_hotel_makkah', 'dd_hotel_madinah', 'dd_hotel_rooms', 'dd_flight', 'dd_train', 'dd_transport', 'dd_meals', 'dd_guidance', 'dd_wheelchair', 'dd_laundry', 'dd_qurbani'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.selectedIndex = 0;
       });
@@ -2084,9 +2486,12 @@
       if (valKids) valKids.innerText = '0';
       updatePartyBadge();
 
-      document.querySelectorAll('#card-3 .choice-card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('#card-2 .choice-card').forEach(c => c.classList.remove('selected'));
       document.querySelectorAll('.selected-glow').forEach(el => el.classList.remove('selected-glow'));
       document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+      if (document.getElementById('sum_journey')) {
+        document.getElementById('sum_journey').innerText = '';
+      }
       if (document.getElementById('sum_linkedin')) {
         document.getElementById('sum_linkedin').innerText = '';
       }
