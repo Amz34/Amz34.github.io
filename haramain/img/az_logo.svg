@@ -41,12 +41,12 @@
     </g>
 
     <!-- Monogram AZ - Prestigious Architectural Lettering -->
-    <g id="monogram" transform="translate(100, 114)">
+    <g id="monogram" transform="translate(100, 108)">
       <!-- Drop shadow for lettering -->
       <text x="0" y="0" 
             text-anchor="middle" 
             font-family="'Space Grotesk', 'Plus Jakarta Sans', Georgia, serif" 
-            font-size="64" 
+            font-size="60" 
             font-weight="800" 
             letter-spacing="-0.04em" 
             fill="#02120a" 
@@ -55,29 +55,29 @@
       <text x="0" y="0" 
             text-anchor="middle" 
             font-family="'Space Grotesk', 'Plus Jakarta Sans', Georgia, serif" 
-            font-size="64" 
+            font-size="60" 
             font-weight="800" 
             letter-spacing="-0.04em" 
             fill="url(#goldGrad)">AZ</text>
     </g>
 
-    <!-- Lower Inscription Arc: MAKKAH AL-MUKARRAMAH -->
-    <g id="bottomText" transform="translate(100, 156)">
+    <!-- Lower Inscription: MAKKAH AL-MUKARRAMAH -->
+    <g id="bottomText" transform="translate(100, 140)">
       <text x="0" y="0" 
             text-anchor="middle" 
             font-family="'IBM Plex Mono', 'Plus Jakarta Sans', monospace" 
-            font-size="9.5" 
+            font-size="6.6" 
             font-weight="700" 
-            letter-spacing="0.18em" 
+            letter-spacing="0.07em" 
             fill="url(#goldGrad)">MAKKAH AL-MUKARRAMAH</text>
-      <text x="0" y="11" 
+      <text x="0" y="10" 
             text-anchor="middle" 
             font-family="'IBM Plex Mono', 'Plus Jakarta Sans', monospace" 
-            font-size="7.5" 
+            font-size="5.6" 
             font-weight="700" 
-            letter-spacing="0.15em" 
+            letter-spacing="0.07em" 
             fill="#d2b06e" 
-            opacity="0.85">DHUYUF AR-RAHMAN</text>
+            opacity="0.9">DHUYUF AR-RAHMAN</text>
     </g>
   </g>
 </svg>
