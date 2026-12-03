@@ -859,7 +859,7 @@
         <div class="input-group">
           <label for="q_gh">GitHub Profile or Repository URL (Optional)</label>
           <input type="url" id="q_gh" placeholder="https://github.com/YourOrg/repo or https://github.com/YourUsername">
-          <span class="field-hint">Leave blank if proprietary / under NDA. We default our harness benchmark to <a href="https://github.com/Amz34" target="_blank" style="color: var(--emerald); font-weight:700;">github.com/Amz34</a>.</span>
+          <span class="field-hint">Leave blank if proprietary / under NDA.</span>
         </div>
 
         <div class="summary-box">
@@ -1079,7 +1079,7 @@
         category: currentCategory,
         projectName: document.getElementById('q_project').value.trim(),
         scope: `[Investment Bracket: ${budgetVal}] | ${rawScope}`,
-        githubUrl: document.getElementById('q_gh').value.trim() || 'https://github.com/Amz34',
+        githubUrl: document.getElementById('q_gh').value.trim(),
         type: "fde_collaboration",
         submitted_at: new Date().toISOString()
       };
