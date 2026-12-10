@@ -1131,15 +1131,16 @@
     }
     (function initPartnerShareBars() {
       const shareUrl = 'https://amz34.github.io/dev-requisition/';
-      const shareText = 'Engineering & Systems Architecture Requisition — partner-backed teams receive priority review.';
+      const shareText = 'Partner-backed engineering teams get priority selection for funded builds & client architectures. Loop in your collaborators:';
       const encUrl = encodeURIComponent(shareUrl);
       const encText = encodeURIComponent(shareText);
+      const encFull = encodeURIComponent(shareText + '\n\n' + shareUrl);
       const channels = [
-        { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}` },
+        { label: 'LinkedIn', href: `https://www.linkedin.com/feed/?shareActive=true&text=${encFull}` },
         { label: 'X', href: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}` },
         { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}` },
         { label: 'Telegram', href: `https://t.me/share/url?url=${encUrl}&text=${encText}` },
-        { label: 'Email', href: `mailto:?subject=${encodeURIComponent('Engineering Requisition — Partner Priority')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}` }
+        { label: 'Email', href: `mailto:?subject=${encodeURIComponent('Engineering Requisition — Partner Priority')}&body=${encFull}` }
       ];
       document.querySelectorAll('[data-share-bar]').forEach((container) => {
         channels.forEach((ch) => {

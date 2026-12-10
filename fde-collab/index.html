@@ -1213,15 +1213,16 @@
     updateProgress(0, 4);
     (function initPartnerShareBars() {
       const shareUrl = 'https://amz34.github.io/fde-collab/';
-      const shareText = 'Forward Deployed Engineering & AI Architecture Brief — partner-backed teams receive priority triage.';
+      const shareText = 'Partner-backed & agency-aligned AI architecture briefs receive priority 24h triage. Loop in your co-founders or technical partners:';
       const encUrl = encodeURIComponent(shareUrl);
       const encText = encodeURIComponent(shareText);
+      const encFull = encodeURIComponent(shareText + '\n\n' + shareUrl);
       const channels = [
-        { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}` },
+        { label: 'LinkedIn', href: `https://www.linkedin.com/feed/?shareActive=true&text=${encFull}` },
         { label: 'X', href: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}` },
         { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}` },
         { label: 'Telegram', href: `https://t.me/share/url?url=${encUrl}&text=${encText}` },
-        { label: 'Email', href: `mailto:?subject=${encodeURIComponent('FDE Collaboration Brief — Partner Priority')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}` }
+        { label: 'Email', href: `mailto:?subject=${encodeURIComponent('FDE Collaboration Brief — Partner Priority')}&body=${encFull}` }
       ];
       document.querySelectorAll('[data-share-bar]').forEach((container) => {
         channels.forEach((ch) => {
