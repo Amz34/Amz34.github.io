@@ -591,6 +591,78 @@
       .choice-card { padding: 16px 18px; }
       .corporate-ribbon { padding: 10px 16px; }
     }
+    /* Official Partnership Share Bar */
+    .partner-share-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 8px;
+      text-align: left;
+    }
+    .partner-share-card--prominent {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%);
+      border: 1.5px solid #059669;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);
+      margin: 22px 0 24px;
+    }
+    .partner-share-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .partner-share-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .partner-share-sub {
+      font-size: 13px;
+      color: #475569;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .partner-share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .share-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .share-pill-btn:hover {
+      border-color: #059669;
+      color: #047857;
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+    .share-pill-btn.copied {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #047857;
+    }
   </style>
 </head>
 <body>
@@ -813,6 +885,16 @@
           </div>
         </div>
 
+        <div class="partner-share-card">
+          <div class="partner-share-title">
+            Partner &amp; Team Priority <span class="partner-share-badge">Official</span>
+          </div>
+          <p class="partner-share-sub">
+            Collaborative teams &amp; partner-backed briefs receive priority triage. Share with your co-founders or partners:
+          </p>
+          <div class="partner-share-actions" data-share-bar></div>
+        </div>
+
         <div class="btn-row">
           <button class="btn btn-secondary" onclick="showCard(0)">&larr; Back</button>
           <button class="btn btn-primary" onclick="handleStep1()">Next: Project Scope &rarr;</button>
@@ -931,6 +1013,16 @@
             <span class="summary-label">Turnaround SLA:</span>
             <span class="summary-val">&lt; 24 Business Hours</span>
           </div>
+        </div>
+
+        <div class="partner-share-card partner-share-card--prominent">
+          <div class="partner-share-title">
+            Boost Your Selection Priority <span class="partner-share-badge">Partnership Track</span>
+          </div>
+          <p class="partner-share-sub">
+            Multi-partner &amp; agency-backed engagements are prioritized for delivery slots. Loop in your collaborators:
+          </p>
+          <div class="partner-share-actions" data-share-bar></div>
         </div>
 
         <div style="margin: 18px 0 24px; padding: 14px 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 8px; text-align: left; font-size: 14px; line-height: 1.55; color: #334155;">
@@ -1109,6 +1201,45 @@
 
     // Initialize progress
     updateProgress(0, 4);
+    (function initPartnerShareBars() {
+      const shareUrl = 'https://amz34.github.io/fde-collab/';
+      const shareText = 'Forward Deployed Engineering & AI Architecture Brief — partner-backed teams receive priority triage.';
+      const encUrl = encodeURIComponent(shareUrl);
+      const encText = encodeURIComponent(shareText);
+      const channels = [
+        { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}` },
+        { label: 'X', href: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}` },
+        { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}` },
+        { label: 'Telegram', href: `https://t.me/share/url?url=${encUrl}&text=${encText}` },
+        { label: 'Email', href: `mailto:?subject=${encodeURIComponent('FDE Collaboration Brief — Partner Priority')}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}` }
+      ];
+      document.querySelectorAll('[data-share-bar]').forEach((container) => {
+        channels.forEach((ch) => {
+          const a = document.createElement('a');
+          a.className = 'share-pill-btn';
+          a.href = ch.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = ch.label;
+          container.appendChild(a);
+        });
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'share-pill-btn';
+        copyBtn.textContent = 'Copy Link';
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            copyBtn.textContent = 'Copied ✓';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy Link';
+              copyBtn.classList.remove('copied');
+            }, 2000);
+          });
+        });
+        container.appendChild(copyBtn);
+      });
+    })();
   </script>
 </body>
 </html>
