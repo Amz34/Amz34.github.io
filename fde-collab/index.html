@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://amz34.github.io/assets/az_og_whatsapp.png">
 
   <!-- Favicon & Mobile Touch Icons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="https://amz34.github.io/assets/az_logo.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='30' fill='%230f172a'%3EAZ%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" sizes="180x180" href="https://amz34.github.io/assets/az_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1217,8 +1217,16 @@
       const encUrl = encodeURIComponent(shareUrl);
       const encText = encodeURIComponent(shareText);
       const encFull = encodeURIComponent(shareText + '\n\n' + shareUrl);
+      const icons = {
+        LinkedIn: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+        X: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#0f172a"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+        WhatsApp: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>',
+        Telegram: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>',
+        Email: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        Copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
+      };
       const channels = [
-        { label: 'LinkedIn', href: `https://www.linkedin.com/feed/?shareActive=true&text=${encFull}` },
+        { label: 'LinkedIn', href: `https://www.linkedin.com/feed/?shareActive=true&mini=true&text=${encFull}` },
         { label: 'X', href: `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}` },
         { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}` },
         { label: 'Telegram', href: `https://t.me/share/url?url=${encUrl}&text=${encText}` },
@@ -1231,19 +1239,19 @@
           a.href = ch.href;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.textContent = ch.label;
+          a.innerHTML = `${icons[ch.label] || ''}<span>${ch.label}</span>`;
           container.appendChild(a);
         });
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'share-pill-btn';
-        copyBtn.textContent = 'Copy Link';
+        copyBtn.innerHTML = `${icons.Copy}<span>Copy Link</span>`;
         copyBtn.addEventListener('click', () => {
           navigator.clipboard.writeText(shareUrl).then(() => {
-            copyBtn.textContent = 'Copied ✓';
+            copyBtn.innerHTML = `${icons.Copy}<span>Copied ✓</span>`;
             copyBtn.classList.add('copied');
             setTimeout(() => {
-              copyBtn.textContent = 'Copy Link';
+              copyBtn.innerHTML = `${icons.Copy}<span>Copy Link</span>`;
               copyBtn.classList.remove('copied');
             }, 2000);
           });
