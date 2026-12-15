@@ -3,40 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HIDGuard Lab — BadUSB &amp; O.MG Cable Attack-Defense Simulator</title>
+  <title>HIDGuard Lab — Real-Time BadUSB &amp; O.MG Cable Telemetry Lab</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="badge">USER-SPACE SANDBOX</span>
+      <span class="badge">LIVE CLIENT-SIDE ENGINE</span>
       <h1>HIDGuard Lab</h1>
     </div>
-    <p class="subtitle">Self-learning BadUSB / O.MG Cable behavioral simulator &amp; enterprise rule generator (0 MB server footprint)</p>
+    <p class="subtitle">Real-time keystroke cadence + Shannon entropy + intent analyzer &amp; dynamic USBGuard rule generator (0 MB server footprint)</p>
   </header>
 
   <main class="grid">
     <section class="card controls-card">
-      <h2>1. Select HID Stream Scenario</h2>
-      <p class="muted">Compare how normal human typing differs from machine-speed and human-paced BadUSB injections.</p>
+      <h2>1. Live Keystroke &amp; Payload Analyzer</h2>
+      <p class="muted">Type or paste directly below to measure real <code>performance.now()</code> inter-keystroke delays, or run a preset stream.</p>
       <div class="btn-row">
-        <button class="btn btn-safe" data-mode="human">Human Typing</button>
-        <button class="btn btn-danger" data-mode="omg_fast">O.MG Fast Injection</button>
-        <button class="btn btn-warn" data-mode="omg_stealth">O.MG Stealth (Paced)</button>
+        <button class="btn btn-safe" data-mode="human">Simulate Human</button>
+        <button class="btn btn-danger" data-mode="omg_fast">Simulate O.MG Fast</button>
+        <button class="btn btn-warn" data-mode="omg_stealth">Simulate O.MG Stealth</button>
+        <button id="clear-live" class="btn">Clear</button>
       </div>
 
-      <div class="terminal-box">
+      <textarea id="live-input" class="live-input" rows="3" placeholder="Type here naturally OR paste a command (e.g. powershell -w hidden -enc ...) to test live detection..."></textarea>
+
+      <div class="chart-box">
         <div class="terminal-header">
-          <span>Simulated HID Keyboard Buffer</span>
-          <span id="stream-status" class="status-pill">IDLE</span>
+          <span>Inter-Keystroke Delay Waveform (ms)</span>
+          <span id="stream-status" class="status-pill">READY</span>
         </div>
-        <pre id="typed-output" class="typed-output">Select a scenario above to simulate keystroke injection and dual-signal detection...</pre>
+        <svg id="ikd-chart" class="ikd-chart" viewBox="0 0 480 120" preserveAspectRatio="none" aria-label="Inter-keystroke delay chart"></svg>
       </div>
     </section>
 
     <section class="card telemetry-card">
       <h2>2. Dual-Signal Behavioral Verdict</h2>
-      <div id="verdict-banner" class="verdict-banner verdict-idle">Awaiting Stream</div>
+      <div id="verdict-banner" class="verdict-banner verdict-idle">Type, paste, or run a preset</div>
 
       <div class="metrics-grid">
         <div class="metric">
@@ -63,22 +66,34 @@
       </div>
     </section>
 
+    <section class="card usb-card">
+      <div class="export-header">
+        <h2>3. Dynamic <code>lsusb</code> Descriptor Auditor</h2>
+        <div class="tab-row">
+          <button id="load-lsusb-sample" class="btn">Load Sample O.MG + Hub</button>
+          <button id="analyze-lsusb" class="btn btn-safe">Analyze &amp; Generate Rules</button>
+        </div>
+      </div>
+      <textarea id="lsusb-input" class="live-input" rows="3" placeholder="Paste Linux `lsusb` output here (e.g. Bus 001 Device 004: ID 0483:5740 STMicroelectronics O.MG HID Composite)..."></textarea>
+      <div id="usb-findings" class="usb-findings"></div>
+    </section>
+
     <section class="card export-card">
       <div class="export-header">
-        <h2>3. Enterprise Defense Rules</h2>
+        <h2>4. Enterprise Defense Rules</h2>
         <div class="tab-row">
-          <button class="tab active" data-rule="usbguard">USBGuard</button>
+          <button class="tab active" data-rule="usbguard">USBGuard (Dynamic)</button>
           <button class="tab" data-rule="osquery">osquery</button>
           <button class="tab" data-rule="sigma">Sigma</button>
         </div>
       </div>
       <pre id="rule-preview" class="rule-preview"></pre>
-      <button id="copy-rule" class="btn btn-secondary">Copy Rule</button>
+      <button id="copy-rule" class="btn">Copy Rule</button>
     </section>
   </main>
 
   <footer class="footer">
-    <span>HIDGuard Lab (MIT) · Pure client-side educational sandbox · No telemetry collected</span>
+    <span>HIDGuard Lab (MIT) · Real client-side telemetry · <a href="https://github.com/Amz34/hidguard-lab" target="_blank" rel="noopener">GitHub Repository</a></span>
   </footer>
 
   <script src="app.js"></script>
