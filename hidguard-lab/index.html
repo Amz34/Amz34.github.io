@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIDGuard Lab — BadUSB &amp; O.MG Cable Attack-Defense Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">USER-SPACE SANDBOX</span>
+      <h1>HIDGuard Lab</h1>
+    </div>
+    <p class="subtitle">Self-learning BadUSB / O.MG Cable behavioral simulator &amp; enterprise rule generator (0 MB server footprint)</p>
+  </header>
+
+  <main class="grid">
+    <section class="card controls-card">
+      <h2>1. Select HID Stream Scenario</h2>
+      <p class="muted">Compare how normal human typing differs from machine-speed and human-paced BadUSB injections.</p>
+      <div class="btn-row">
+        <button class="btn btn-safe" data-mode="human">Human Typing</button>
+        <button class="btn btn-danger" data-mode="omg_fast">O.MG Fast Injection</button>
+        <button class="btn btn-warn" data-mode="omg_stealth">O.MG Stealth (Paced)</button>
+      </div>
+
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span>Simulated HID Keyboard Buffer</span>
+          <span id="stream-status" class="status-pill">IDLE</span>
+        </div>
+        <pre id="typed-output" class="typed-output">Select a scenario above to simulate keystroke injection and dual-signal detection...</pre>
+      </div>
+    </section>
+
+    <section class="card telemetry-card">
+      <h2>2. Dual-Signal Behavioral Verdict</h2>
+      <div id="verdict-banner" class="verdict-banner verdict-idle">Awaiting Stream</div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="metric-label">Avg Inter-Key Delay</span>
+          <strong id="m-ikd" class="metric-val">— ms</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Cadence Anomaly</span>
+          <strong id="m-cadence" class="metric-val">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Payload Intent Score</span>
+          <strong id="m-intent" class="metric-val">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Shannon Entropy</span>
+          <strong id="m-entropy" class="metric-val">—</strong>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <span class="metric-label">Simulated Endpoint Response</span>
+        <code id="m-action">ALLOW_HID_STREAM</code>
+      </div>
+    </section>
+
+    <section class="card export-card">
+      <div class="export-header">
+        <h2>3. Enterprise Defense Rules</h2>
+        <div class="tab-row">
+          <button class="tab active" data-rule="usbguard">USBGuard</button>
+          <button class="tab" data-rule="osquery">osquery</button>
+          <button class="tab" data-rule="sigma">Sigma</button>
+        </div>
+      </div>
+      <pre id="rule-preview" class="rule-preview"></pre>
+      <button id="copy-rule" class="btn btn-secondary">Copy Rule</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>HIDGuard Lab (MIT) · Pure client-side educational sandbox · No telemetry collected</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
