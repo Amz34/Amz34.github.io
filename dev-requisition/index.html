@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AZ Engineering | Engineering Requisition & Developer Talent Gateway</title>
-  <meta name="title" content="AZ Engineering | Engineering Requisition & Developer Talent Gateway">
-  <meta name="description" content="Official technical talent intake for full-stack, Python, AI, and systems engineers. Direct portfolio submission for client architectures and funded software builds.">
-  <meta name="author" content="Engr. Aamir Zameer">
+  <title>AZ Consultants | Engineering Talent &amp; Delivery Partner Gateway</title>
+  <meta name="title" content="AZ Consultants | Engineering Talent &amp; Delivery Partner Gateway">
+  <meta name="description" content="Official technical intake by AZ Consultants for individual software/AI engineers and engineering delivery teams or agencies. Submit your GitHub proof-of-work and stack.">
+  <meta name="author" content="Engr. Aamir Zameer · AZ Consultants">
 
   <!-- WhatsApp & Social Open Graph Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AZ Engineering">
+  <meta property="og:site_name" content="AZ Consultants">
   <meta property="og:url" content="https://amz34.github.io/dev-requisition/">
-  <meta property="og:title" content="AZ Engineering | Engineering Requisition & Developer Talent Gateway">
-  <meta property="og:description" content="Official technical talent intake for full-stack, Python, AI, and systems engineers. Direct portfolio submission for client architectures and funded software builds.">
+  <meta property="og:title" content="AZ Consultants | Engineering Talent &amp; Delivery Partner Gateway">
+  <meta property="og:description" content="Official technical intake by AZ Consultants for individual software/AI engineers and engineering delivery teams or agencies.">
   <meta property="og:image" content="https://amz34.github.io/assets/az_og_whatsapp.png">
   <meta property="og:image:secure_url" content="https://amz34.github.io/assets/az_og_whatsapp.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AZ Engineering Developer Talent Gateway">
+  <meta property="og:image:alt" content="AZ Consultants Engineering Talent &amp; Partner Gateway">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@amz34">
   <meta name="twitter:url" content="https://amz34.github.io/dev-requisition/">
-  <meta name="twitter:title" content="AZ Engineering | Engineering Requisition & Developer Talent Gateway">
-  <meta name="twitter:description" content="Official technical talent intake for full-stack, Python, AI, and systems engineers. Direct portfolio submission for client architectures and funded software builds.">
+  <meta name="twitter:title" content="AZ Consultants | Engineering Talent &amp; Delivery Partner Gateway">
+  <meta name="twitter:description" content="Official technical intake by AZ Consultants for individual software/AI engineers and engineering delivery teams or agencies.">
   <meta name="twitter:image" content="https://amz34.github.io/assets/az_og_whatsapp.png">
 
   <!-- Favicon & Mobile Touch Icons -->
@@ -194,9 +194,10 @@
       box-shadow: 0 6px 20px rgba(10, 102, 194, 0.5);
     }
 
-    .ribbon-link-alt {
-      color: #94a3b8;
-      font-size: 17px;
+    .ribbon-link-alt,
+    .corporate-ribbon a.ribbon-link-alt {
+      color: #cbd5e1;
+      font-size: 16px;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -205,7 +206,8 @@
       transition: color 0.2s ease;
       margin-left: 6px;
     }
-    .ribbon-link-alt:hover {
+    .ribbon-link-alt:hover,
+    .corporate-ribbon a.ribbon-link-alt:hover {
       color: #38bdf8;
       text-decoration: underline;
     }
@@ -327,6 +329,50 @@
       font-size: 19px;
       color: var(--muted);
       margin-bottom: 32px;
+    }
+
+    /* Applicant Mode Toggle */
+    .applicant-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .mode-card {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .mode-card:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-1px);
+    }
+    .mode-card.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-tint);
+      box-shadow: 0 0 0 1px var(--brand-blue);
+    }
+    .mode-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .mode-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .inline-err {
+      color: #b91c1c;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
     }
 
     /* Selection Pills / Cards */
@@ -568,9 +614,13 @@
 
     @media (max-width: 768px) {
       .corporate-ribbon {
-        padding: 16px 20px;
+        padding: 14px 16px;
         flex-direction: column;
         align-items: flex-start;
+      }
+      .ribbon-brand {
+        font-size: 17px;
+        flex-wrap: wrap;
       }
       .ribbon-cta {
         width: 100%;
@@ -581,15 +631,57 @@
       .btn-ribbon-subscribe {
         justify-content: center;
         width: 100%;
+        font-size: 15px;
+        padding: 10px 16px;
+      }
+      .ribbon-link-alt,
+      .corporate-ribbon a.ribbon-link-alt {
+        margin-left: 0;
+        justify-content: center;
+      }
+      .main-wrapper {
+        margin: 20px auto;
+        padding: 0 12px;
       }
       .card-header {
-        padding: 32px 24px;
+        padding: 28px 20px;
+      }
+      .card-body {
+        padding: 24px 18px;
+      }
+      .progress-bar-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .step-item {
+        padding: 12px 8px;
+        font-size: 13px;
       }
       .portal-title {
-        font-size: 30px;
+        font-size: 28px;
       }
       .portal-subtitle {
-        font-size: 18px;
+        font-size: 17px;
+      }
+      .applicant-mode-grid,
+      .track-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        font-size: 17px;
+        padding: 15px 20px;
+      }
+      .form-input, .form-textarea, .form-select {
+        font-size: 16px !important;
+        padding: 14px 16px;
       }
     }
     /* Official Partnership Share Bar */
@@ -673,7 +765,7 @@
   <header class="corporate-ribbon">
     <div class="ribbon-brand">
       <div class="az-header-badge">AZ</div>
-      <span>AZ ENGINEERING TALENT GATEWAY</span>
+      <span>AZ CONSULTANTS &middot; TALENT GATEWAY</span>
       <span class="brand-badge">Official Hub</span>
     </div>
     <div class="ribbon-cta">
@@ -701,7 +793,7 @@
         Subscribe on LinkedIn
       </a>
 
-      <a href="https://amz34.github.io/fde-collab/" class="ribbon-link-alt">Enterprise Client Intake &rarr;</a>
+      <a href="https://amz34.github.io/fde-collab/" class="ribbon-link-alt">Enterprise Project Award &rarr;</a>
     </div>
   </header>
 
@@ -710,10 +802,10 @@
 
       <!-- Header -->
       <div class="card-header">
-        <div class="badge-label">Active Technical Requisition</div>
-        <h1 class="portal-title">Engineering Candidate Intake Gateway</h1>
+        <div class="badge-label">AZ Consultants &middot; Active Requisition</div>
+        <h1 class="portal-title">Engineering Talent &amp; Delivery Partner Gateway</h1>
         <p class="portal-subtitle">
-          Direct technical portfolio submission for active software projects, AI architectures, and enterprise deployments led by Engr. Aamir Zameer.
+          Direct portfolio and capacity intake for individual engineers and development agencies delivering software and AI systems with AZ Consultants (led by Engr. Aamir Zameer).
         </p>
       </div>
 
@@ -729,8 +821,22 @@
 
         <!-- STEP 0: Track Selection -->
         <section class="step-pane active" id="step-0">
+          <h2 class="section-headline">How Are You Submitting?</h2>
+          <p class="section-description">Choose whether you are applying as an individual engineer or as an engineering team / development agency.</p>
+
+          <div class="applicant-mode-grid">
+            <div class="mode-card selected" id="mode-individual" onclick="selectApplicantMode('individual')">
+              <div class="mode-title">Individual Engineer / Builder</div>
+              <div class="mode-desc">Full-time, contract, or sprint contributor submitting personal GitHub &amp; engineering background.</div>
+            </div>
+            <div class="mode-card" id="mode-team" onclick="selectApplicantMode('team_agency')">
+              <div class="mode-title">Engineering Team / Dev Agency</div>
+              <div class="mode-desc">Delivery pod or development agency partnering to execute builds under AZ Consultants architectures.</div>
+            </div>
+          </div>
+
           <h2 class="section-headline">Select Your Primary Engineering Domain</h2>
-          <p class="section-description">We collaborate with practical builders who enjoy shipping working software. Select the area that best represents your daily craft:</p>
+          <p class="section-description">We collaborate with practical builders and teams who enjoy shipping reliable software. Select your primary craft:</p>
 
           <div class="track-grid">
             <div class="track-card selected" onclick="selectTrack(this, 'Full-Stack Web & SaaS (React / TypeScript / Python)')">
@@ -832,11 +938,11 @@
 
         <!-- STEP 1: Experience & Stack -->
         <section class="step-pane" id="step-1">
-          <h2 class="section-headline">Your Experience & Practical Stack</h2>
-          <p class="section-description">Genuine skill matters more than credentials. Tell us about your hands-on background:</p>
+          <h2 class="section-headline">Your Experience &amp; Practical Stack</h2>
+          <p class="section-description">Genuine delivery capability matters most. Tell us about your hands-on stack:</p>
 
           <div class="form-group">
-            <label class="form-label" for="exp-level">Hands-on Experience Level</label>
+            <label class="form-label" for="exp-level" id="exp-level-label">Hands-on Experience Level</label>
             <select class="form-select" id="exp-level">
               <option value="Independent Builder (1-3 years shipping real projects)">Independent Builder (1-3 years shipping real projects)</option>
               <option value="Mid-Level Software Engineer (3-5 years production experience)">Mid-Level Software Engineer (3-5 years production experience)</option>
@@ -845,8 +951,9 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="core-stack">Primary Languages, Frameworks & Databases <small>(comma-separated)</small></label>
+            <label class="form-label" for="core-stack">Primary Languages, Frameworks &amp; Databases <small>(comma-separated, required)</small></label>
             <input class="form-input" id="core-stack" type="text" placeholder="e.g. Python, TypeScript, React, PostgreSQL, Docker, Redis">
+            <div class="inline-err" id="err-stack">Please enter at least 1 or 2 primary languages, frameworks, or databases.</div>
           </div>
 
           <div class="btn-row">
@@ -857,12 +964,13 @@
 
         <!-- STEP 2: Proof of Work / Showcase -->
         <section class="step-pane" id="step-2">
-          <h2 class="section-headline">Proof of Work & Code Showcase</h2>
+          <h2 class="section-headline">Proof of Work &amp; Code Showcase</h2>
           <p class="section-description">Share your code, past work, or top project repository:</p>
 
           <div class="form-group">
             <label class="form-label" for="github-url">GitHub Profile or Top Repository URL <small>(Required)</small></label>
             <input class="form-input" id="github-url" type="url" placeholder="https://github.com/your-username/your-best-repo" required>
+            <div class="inline-err" id="err-github">Please enter a valid GitHub profile or repository URL.</div>
           </div>
 
           <div class="form-group">
@@ -888,12 +996,27 @@
 
           <div class="form-group">
             <label class="form-label" for="cand-name">Full Name <small>(Required)</small></label>
-            <input class="form-input" id="cand-name" type="text" placeholder="e.g. Alex Chen" required>
+            <input class="form-input" id="cand-name" type="text" placeholder="e.g. Hamza Al-Qureshi" required>
+            <div class="inline-err" id="err-name">Full name is required.</div>
+          </div>
+
+          <div id="teamAgencyFields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="team-name">Agency / Engineering Team Name <small>(Required for Teams)</small></label>
+              <input class="form-input" id="team-name" type="text" placeholder="e.g. Kestrel Systems Studio">
+              <div class="inline-err" id="err-team-name">Please enter your agency or team name.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="team-capacity">Team Size, Core Roles &amp; Delivery Model <small>(Required for Teams)</small></label>
+              <input class="form-input" id="team-capacity" type="text" placeholder="e.g. 5 engineers (2 FE, 2 BE, 1 QA) · Dedicated Pod or Milestone Fixed-Bid">
+              <div class="inline-err" id="err-team-cap">Please outline your team size, covered roles, and delivery model.</div>
+            </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="cand-email">Your Work / Personal Email <small>(Required for confirmation receipt)</small></label>
-            <input class="form-input" id="cand-email" type="email" placeholder="alex@domain.com" required>
+            <input class="form-input" id="cand-email" type="email" placeholder="hamza@devstudio.io" required>
+            <div class="inline-err" id="err-email">Please enter a valid email address.</div>
           </div>
 
           <div class="form-group" style="background: #f8fafc; border: 2px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 28px;">
@@ -906,9 +1029,10 @@
               </span>
             </div>
             <div style="margin-top: 10px;">
-              <input class="form-input" id="cand-mobile" type="tel" placeholder="+966 50 123 4567 or +1 (555) 000-0000" required style="font-size: 20px; font-weight: 600; letter-spacing: 0.02em; background: #ffffff;">
+              <input class="form-input" id="cand-mobile" type="tel" placeholder="+966 50 123 4567 or +1 (555) 234-5678" required style="font-size: 20px; font-weight: 600; letter-spacing: 0.02em; background: #ffffff;">
             </div>
-            <span style="font-size: 15px; color: var(--muted); margin-top: 8px; display: block; line-height: 1.5;">Required for rapid direct technical scheduling & interview coordination. Kept strictly confidential.</span>
+            <span style="font-size: 15px; color: var(--muted); margin-top: 8px; display: block; line-height: 1.5;">Required for rapid direct technical scheduling &amp; interview coordination. Kept strictly confidential.</span>
+            <div class="inline-err" id="err-mobile">Valid mobile / WhatsApp number with country code is required (min 7 digits).</div>
           </div>
 
           <!-- Dedicated Canvas-Styled LinkedIn Profile Section (Compulsory) -->
@@ -924,12 +1048,13 @@
             <div style="margin-top: 10px;">
               <input class="form-input" id="cand-linkedin" type="url" placeholder="https://linkedin.com/in/your-profile" required style="font-size: 20px; font-weight: 600; letter-spacing: 0.01em; background: #ffffff;">
             </div>
-            <span style="font-size: 15px; color: var(--muted); margin-top: 8px; display: block; line-height: 1.5;">Compulsory for candidate background verification, peer recognition check, and direct scheduling.</span>
+            <span style="font-size: 15px; color: var(--muted); margin-top: 8px; display: block; line-height: 1.5;">Compulsory for candidate/agency identity verification, peer recognition check, and direct scheduling.</span>
+            <div class="inline-err" id="err-linkedin">Valid LinkedIn profile URL is compulsory (must contain linkedin.com/).</div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="cand-rate">Expected Pay / Quote in USD</label>
-            <input class="form-input" id="cand-rate" type="text" placeholder="Enter your expected pay or quote in USD (e.g. $1,500/mo or per-milestone quote)">
+            <label class="form-label" for="cand-rate" id="cand-rate-label">Expected Monthly Compensation / Rate (USD)</label>
+            <input class="form-input" id="cand-rate" type="text" placeholder="Enter your expected rate in USD (e.g. $1,500/mo or milestone rate)">
             <span style="font-size: 14px; color: var(--muted); margin-top: 6px; display: block;">* Propose your rate directly based on your technical depth, domain expertise, and velocity.</span>
           </div>
 
@@ -943,10 +1068,12 @@
             </select>
           </div>
 
+          <div class="inline-err" id="err-dev-submit" style="background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;"></div>
+
           <div class="btn-row">
             <button class="btn-secondary" onclick="goToStep(2)">&larr; Back</button>
             <button class="btn-primary" id="submit-btn" onclick="submitCandidateIntake()">
-              Submit Developer Profile &rarr;
+              Submit Engineering Profile &rarr;
             </button>
           </div>
         </section>
@@ -1022,11 +1149,33 @@
   </main>
 
   <footer>
-    &copy; 2026 AZ Engineering &bull; Architecting Resilient Systems & Sovereign Digital Platforms.
+    &copy; 2026 AZ Consultants &bull; Forward Deployed Engineering &amp; Enterprise Delivery Network.
   </footer>
 
   <script>
     let selectedTrack = 'Full-Stack Web & SaaS (React / TypeScript / Python)';
+    let applicantMode = 'individual';
+
+    function selectApplicantMode(mode) {
+      applicantMode = mode;
+      document.getElementById('mode-individual').classList.toggle('selected', mode === 'individual');
+      document.getElementById('mode-team').classList.toggle('selected', mode === 'team_agency');
+      const teamBox = document.getElementById('teamAgencyFields');
+      const expLabel = document.getElementById('exp-level-label');
+      const rateLabel = document.getElementById('cand-rate-label');
+      const rateInput = document.getElementById('cand-rate');
+      if (mode === 'team_agency') {
+        teamBox.style.display = 'block';
+        expLabel.innerText = 'Lead Architect / Team Seniority';
+        rateLabel.innerText = 'Expected Monthly Pod Rate / Project Quote (USD)';
+        rateInput.placeholder = 'e.g. $4,500/mo dedicated pod or milestone quote';
+      } else {
+        teamBox.style.display = 'none';
+        expLabel.innerText = 'Hands-on Experience Level';
+        rateLabel.innerText = 'Expected Monthly Compensation / Rate (USD)';
+        rateInput.placeholder = 'Enter your expected rate in USD (e.g. $1,500/mo or milestone rate)';
+      }
+    }
 
     function selectTrack(el, trackName) {
       document.querySelectorAll('.track-card').forEach(c => c.classList.remove('selected'));
@@ -1037,17 +1186,16 @@
     function goToStep(stepIndex) {
       if (stepIndex === 2) {
         const stack = document.getElementById('core-stack').value.trim();
-        if (!stack) {
-          alert('Please mention at least 1 or 2 primary skills or languages.');
-          return;
-        }
+        const errStack = document.getElementById('err-stack');
+        errStack.style.display = stack ? 'none' : 'block';
+        if (!stack) return;
       }
       if (stepIndex === 3) {
         const gh = document.getElementById('github-url').value.trim();
-        if (!gh) {
-          alert('Please enter your GitHub profile or repository URL.');
-          return;
-        }
+        const errGh = document.getElementById('err-github');
+        const validGh = gh && gh.toLowerCase().includes('github.com');
+        errGh.style.display = validGh ? 'none' : 'block';
+        if (!validGh) return;
       }
 
       document.querySelectorAll('.step-pane').forEach((p, idx) => {
@@ -1074,35 +1222,68 @@
       const highlight = document.getElementById('highlight-scope').value.trim();
       const availability = document.getElementById('cand-avail').value;
       const rateBenchmark = document.getElementById('cand-rate') && document.getElementById('cand-rate').value.trim() ? document.getElementById('cand-rate').value.trim() : 'Propose Upon Discussion';
-
-      if (!name) { alert('Please enter your name.'); return; }
-      if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-      if (!mobile || mobile.replace(/\D/g, '').length < 7) {
-        alert('Please enter a valid mobile / WhatsApp number with country code (required for technical coordination).');
-        return;
-      }
       const linkedinUrl = document.getElementById('cand-linkedin') ? document.getElementById('cand-linkedin').value.trim() : '';
-      if (!linkedinUrl || linkedinUrl.length < 12 || !linkedinUrl.toLowerCase().includes('linkedin.com/')) {
-        alert('Please enter your valid LinkedIn profile URL (compulsory for candidate verification: must contain linkedin.com/).');
+      const teamName = document.getElementById('team-name') ? document.getElementById('team-name').value.trim() : '';
+      const teamCap = document.getElementById('team-capacity') ? document.getElementById('team-capacity').value.trim() : '';
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      let valid = true;
+
+      document.getElementById('err-name').style.display = name ? 'none' : 'block';
+      if (!name) valid = false;
+
+      if (applicantMode === 'team_agency') {
+        document.getElementById('err-team-name').style.display = teamName ? 'none' : 'block';
+        if (!teamName) valid = false;
+        document.getElementById('err-team-cap').style.display = teamCap ? 'none' : 'block';
+        if (!teamCap) valid = false;
+      } else {
+        document.getElementById('err-team-name').style.display = 'none';
+        document.getElementById('err-team-cap').style.display = 'none';
+      }
+
+      const validEmail = emailRegex.test(email);
+      document.getElementById('err-email').style.display = validEmail ? 'none' : 'block';
+      if (!validEmail) valid = false;
+
+      const validMobile = mobile && mobile.replace(/\D/g, '').length >= 7;
+      document.getElementById('err-mobile').style.display = validMobile ? 'none' : 'block';
+      if (!validMobile) valid = false;
+
+      const validLinkedin = linkedinUrl.length >= 12 && linkedinUrl.toLowerCase().includes('linkedin.com/');
+      document.getElementById('err-linkedin').style.display = validLinkedin ? 'none' : 'block';
+      if (!validLinkedin) valid = false;
+
+      if (!githubUrl || !githubUrl.toLowerCase().includes('github.com')) {
+        goToStep(2);
         return;
       }
-      if (!githubUrl) { alert('Please enter your GitHub profile or repository URL.'); return; }
 
+      if (!valid) return;
+
+      const errSubmit = document.getElementById('err-dev-submit');
+      errSubmit.style.display = 'none';
       const submitBtn = document.getElementById('submit-btn');
       submitBtn.disabled = true;
       submitBtn.innerText = 'Submitting Profile...';
+
+      const isTeam = applicantMode === 'team_agency';
+      const orgValue = isTeam ? `${teamName} (${expLevel})` : expLevel;
+      const modePrefix = isTeam
+        ? `[Submission Mode: Engineering Team / Agency | Team Capacity: ${teamCap}] | `
+        : `[Submission Mode: Individual Engineer] | `;
 
       const payload = {
         name: name,
         email: email,
         mobile: mobile,
         category: selectedTrack,
-        organization: expLevel,
+        organization: orgValue,
         linkedinUrl: linkedinUrl,
-        projectName: "Developer Requisition Profile: " + selectedTrack,
+        projectName: (isTeam ? "Team / Agency Delivery Profile: " : "Developer Requisition Profile: ") + selectedTrack,
         githubUrl: githubUrl,
         portfolioUrl: portfolioUrl,
-        scope: `[Target Comp: ${rateBenchmark}] | Primary Stack: ${stack} | Availability: ${availability}` + (highlight ? ` | Highlight: ${highlight}` : ""),
+        scope: `${modePrefix}[Target Comp: ${rateBenchmark}] | Primary Stack: ${stack} | Availability: ${availability}` + (highlight ? ` | Highlight: ${highlight}` : ""),
         type: "developer_requisition"
       };
 
@@ -1117,16 +1298,19 @@
 
         let data = {};
         try { data = await resp.json(); } catch(e) {}
+        if (!resp.ok || data.ok === false) {
+          throw new Error(data.error || `Submission failed (HTTP ${resp.status}). Please verify your details and retry.`);
+        }
 
         const refId = data.submissionId || ("REQ-" + Date.now().toString().slice(-6));
         document.getElementById('success-ref').innerHTML = "Reference: <strong>" + refId + "</strong> &bull; Priority Review Track &bull; Registered Mobile: <strong>" + mobile + "</strong>";
 
         goToStep(4);
       } catch (err) {
-        console.warn("Worker submission fallback:", err);
-        const refId = "REQ-" + Date.now().toString().slice(-6);
-        document.getElementById('success-ref').innerHTML = "Reference: <strong>" + refId + "</strong> &bull; Priority Review Track &bull; Registered Mobile: <strong>" + mobile + "</strong>";
-        goToStep(4);
+        errSubmit.innerText = err.message || "Network error while submitting profile. Please check your connection and try again.";
+        errSubmit.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'Submit Engineering Profile \u2192';
       }
     }
     (function initPartnerShareBars() {
