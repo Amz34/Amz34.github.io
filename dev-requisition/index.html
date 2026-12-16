@@ -35,8 +35,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Official LinkedIn Badge Library -->
-  <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
   <style>
     :root {
       --paper: #faf8f4;
@@ -1131,13 +1129,6 @@
                   </svg>
                   Follow @Amz34 on GitHub
                 </a>
-
-                <!-- Option 2: Official Profile Badge -->
-                <div style="margin-top: 10px; width: 100%;">
-                  <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="aamirzameer" data-version="v1">
-                    <a class="badge-base__link LI-simple-link" href="https://sa.linkedin.com/in/aamirzameer?trk=profile-badge">Engr. Aamir Zameer</a>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -1289,12 +1280,17 @@
 
       const endpointUrl = "https://fde-intake-sync.sanad-io.workers.dev/submit";
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
         const resp = await fetch(endpointUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
 
         let data = {};
         try { data = await resp.json(); } catch(e) {}
@@ -1307,7 +1303,10 @@
 
         goToStep(4);
       } catch (err) {
-        errSubmit.innerText = err.message || "Network error while submitting profile. Please check your connection and try again.";
+        clearTimeout(timeoutId);
+        errSubmit.innerText = err.name === 'AbortError'
+          ? "Request timed out after 12 seconds. Please retry — your details are still preserved."
+          : (err.message || "Network error while submitting profile. Please check your connection and try again.");
         errSubmit.style.display = 'block';
         submitBtn.disabled = false;
         submitBtn.innerText = 'Submit Engineering Profile \u2192';
