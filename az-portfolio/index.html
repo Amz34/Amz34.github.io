@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aamir Zameer | Principal AI Systems Architect &amp; Senior FDE</title>
-  <meta name="description" content="Aamir Zameer is a Principal AI Systems Architect &amp; Senior FDE building deterministic multi-agent infrastructure, self-hosted automation, and production Python/TypeScript systems.">
+  <meta name="description" content="Aamir Zameer is a Principal AI Systems Architect &amp; Senior FDE building deterministic multi-agent infrastructure, self-hosted automation, and resilient enterprise platforms.">
   <meta name="author" content="Aamir Zameer">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090d16">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
   <link rel="canonical" href="https://amz34.github.io/az-portfolio/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Aamir Zameer | Principal AI Systems Architect &amp; Senior FDE">
@@ -36,728 +36,7 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --surface-alt: #f4f4f5;
-      --ink: #171717;
-      --muted: #525252;
-      --subtle: #737373;
-      --border: #e5e5e5;
-      --border-strong: #d4d4d4;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --green: #16a34a;
-      --nav-bg: rgba(250, 250, 250, 0.85);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    html.dark {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-alt: #1c2128;
-      --ink: #f0f6fc;
-      --muted: #9ca3af;
-      --subtle: #8b949e;
-      --border: #262c36;
-      --border-strong: #373e47;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --green: #22c55e;
-      --nav-bg: rgba(13, 17, 23, 0.85);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .site-header.scrolled {
-      border-bottom-color: var(--border);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .brand-mark {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-alt);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .mobile-toggle {
-      display: none;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: calc(100vh - 64px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 72px 24px 56px;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 8.5vw, 96px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.03;
-      margin: 0 0 24px;
-      color: var(--ink);
-    }
-
-    .hero-sub {
-      max-width: 640px;
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.55;
-      color: var(--muted);
-      margin: 0 0 36px;
-    }
-
-    .hero-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--border-strong);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .ticker-wrap {
-      width: 100%;
-      max-width: 460px;
-      overflow: hidden;
-      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-    }
-
-    .ticker-track {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      width: max-content;
-      animation: ticker 22s linear infinite;
-      font-size: 13px;
-      color: var(--subtle);
-    }
-
-    .ticker-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--green);
-      display: inline-block;
-    }
-
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Aphorism Divider */
-    .aphorism {
-      padding: 28px 24px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      color: var(--subtle);
-      letter-spacing: 0.01em;
-    }
-
-    /* Section Base */
-    section {
-      padding: 88px 0;
-    }
-
-    section.alt-bg {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      margin-bottom: 40px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(28px, 4vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 0 0 10px;
-    }
-
-    .section-head p {
-      font-size: 16px;
-      color: var(--muted);
-      margin: 0;
-      max-width: 620px;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .about-copy h3 {
-      font-size: 20px;
-      font-weight: 600;
-      margin: 0 0 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin: 0 0 16px;
-      font-size: 16px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .metric-card strong {
-      display: block;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .metric-card span {
-      font-size: 13px;
-      color: var(--subtle);
-    }
-
-    /* Live Catalog Carousel */
-    .catalog-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .catalog-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-alt);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .catalog-meta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(22, 163, 74, 0.1);
-      color: var(--green);
-    }
-
-    .catalog-counter {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    .catalog-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ctrl-btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .ctrl-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-alt);
-    }
-
-    .catalog-body {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      min-height: 430px;
-    }
-
-    .iframe-pane {
-      position: relative;
-      background: var(--bg);
-      border-right: 1px solid var(--border);
-      min-height: 430px;
-    }
-
-    .iframe-pane iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 430px;
-      border: 0;
-      display: block;
-    }
-
-    .catalog-info {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .catalog-info h3 {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0 0 8px;
-      letter-spacing: -0.02em;
-    }
-
-    .catalog-url {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--accent);
-      word-break: break-all;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .catalog-desc {
-      font-size: 15px;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .catalog-note {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--subtle);
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .project-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .project-top h3 {
-      font-size: 19px;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-
-    .project-link {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .pcd-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .pcd-list div strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .impact-line {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 14px;
-    }
-
-    /* Experience Timeline */
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .exp-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 24px;
-    }
-
-    .exp-period {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      color: var(--subtle);
-    }
-
-    .exp-org {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 4px;
-    }
-
-    .exp-role h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 8px;
-    }
-
-    .exp-role p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 820px;
-    }
-
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      padding: 18px 22px;
-      background: transparent;
-      border: 0;
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 22px 18px;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .channel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .channel-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 14px;
-      font-weight: 500;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .channel-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .channel-handle {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    footer {
-      padding: 28px 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 13px;
-      color: var(--subtle);
-    }
-
-    @media (max-width: 860px) {
-      .about-grid,
-      .catalog-body,
-      .projects-grid,
-      .exp-item,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .iframe-pane {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-        min-height: 300px;
-      }
-
-      .iframe-pane iframe {
-        min-height: 300px;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        padding: 16px 24px;
-        gap: 14px;
-        align-items: flex-start;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -773,12 +52,13 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
         </button>
         <button class="icon-btn mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -791,207 +71,169 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="hero">
-      <h1>Aamir Zameer</h1>
-      <p class="hero-sub">
-        Principal AI Systems Architect &amp; Senior FDE crafting deterministic multi-agent infrastructure, self-hosted automation, and resilient enterprise platforms.
-      </p>
-      <div class="hero-cta">
-        <a href="#catalog" class="btn btn-primary">View Work</a>
-        <a href="#contact" class="btn">Contact</a>
-      </div>
-      <div class="ticker-wrap" aria-hidden="true">
-        <div class="ticker-track">
-          <span class="ticker-item"><span class="status-dot"></span> Available for FDE engagements &bull;</span>
-          <span class="ticker-item">24/7 Autonomous Agent Infrastructure &bull;</span>
-          <span class="ticker-item"><span class="status-dot"></span> Available for FDE engagements &bull;</span>
-          <span class="ticker-item">24/7 Autonomous Agent Infrastructure &bull;</span>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Aamir Zameer</h1>
+        <p class="hero-sub">
+          Principal AI Systems Architect &amp; Senior FDE crafting deterministic multi-agent infrastructure, self-hosted automation, and resilient enterprise platforms.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary">View Work</a>
+          <a href="#contact" class="btn">Contact</a>
+        </div>
+        <div class="ticker-wrap" aria-hidden="true">
+          <div class="ticker-track">
+            <span class="ticker-item"><span class="status-dot"></span> Available for FDE engagements &bull;</span>
+            <span class="ticker-item">24/7 Autonomous Agent Infrastructure &bull;</span>
+            <span class="ticker-item"><span class="status-dot"></span> Available for FDE engagements &bull;</span>
+            <span class="ticker-item">24/7 Autonomous Agent Infrastructure &bull;</span>
+          </div>
         </div>
       </div>
     </section>
-
-    <div class="aphorism">
-      Architecture is measured by uptime under failure, not demo-day slides.
-    </div>
 
     <!-- About -->
-    <section id="about">
+    <section class="section-band" id="about">
+      <div class="side-quote right reveal">Architecture reviews are conversations, not critiques.</div>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>About</h2>
-          <p>I scale distributed AI and automation systems only after mapping failure modes.</p>
+          <p>I scale systems only after understanding failure modes.</p>
         </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <h3>Deterministic engineering over brittle SaaS sprawl.</h3>
-            <p>
-              I design and deploy always-on Python, TypeScript, and Rust infrastructure on lean cloud footprints—replacing fragile manual workflows with auditable, fail-closed agent meshes and self-hosted data pipelines.
-            </p>
-            <p>
-              As Principal Architect at AZ Consultants, my focus spans multi-agent orchestration, vectorless hybrid RAG, automated compliance gates, and enterprise delivery across cloud and ERP environments.
-            </p>
-          </div>
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <strong>99.9%</strong>
-              <span>Autonomous cron &amp; watchdog uptime</span>
-            </div>
-            <div class="metric-card">
-              <strong>10x</strong>
-              <span>Lower RSS footprint via native Rust &amp; zero-daemon CLI</span>
-            </div>
-            <div class="metric-card">
-              <strong>10+</strong>
-              <span>Integrated social &amp; publishing channels</span>
-            </div>
-            <div class="metric-card">
-              <strong>100%</strong>
-              <span>Fail-closed pre-flight &amp; QA gate coverage</span>
-            </div>
+        <div class="about-editorial reveal reveal-delay-1">
+          <p>
+            Principal AI Systems Architect building always-on Python, TypeScript, and Rust infrastructure on lean cloud footprints. Strong focus on multi-agent orchestration, vectorless hybrid RAG, and fail-closed automation.
+          </p>
+          <p>
+            I replace brittle SaaS sprawl with deterministic, auditable systems—cutting runtime overhead by 10x with native Rust runners while keeping 24/7 autonomous operations reliable under strict memory ceilings.
+          </p>
+          <p>
+            Principal Architect at AZ Consultants, delivering production AI systems and senior engineering advisory.
+          </p>
+          <div class="about-stats-row">
+            <div class="about-stat"><strong>99.9%</strong><span>Autonomous uptime</span></div>
+            <div class="about-stat"><strong>10x</strong><span>Lower RSS footprint</span></div>
+            <div class="about-stat"><strong>10+</strong><span>Connected channels</span></div>
+            <div class="about-stat"><strong>100%</strong><span>Fail-closed QA gates</span></div>
           </div>
         </div>
       </div>
     </section>
-
-    <div class="aphorism">
-      Shipping is half the equation. Staying deterministic in production is the other half.
-    </div>
 
     <!-- Live Catalog -->
-    <section id="catalog">
+    <section class="section-band" id="catalog">
+      <div class="side-quote left reveal">Shipping is only half the story. Staying live is the other half.</div>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>Live Catalog</h2>
-          <p>Interactive snapshot of deployed web applications and engineering portals currently live on GitHub Pages.</p>
+          <p>A quick snapshot of the apps and portals that are currently live and usable.</p>
         </div>
 
-        <div class="catalog-shell">
-          <div class="catalog-toolbar">
-            <div class="catalog-meta">
-              <span class="live-badge"><span class="status-dot"></span> Live now</span>
-              <span class="catalog-counter" id="catalogCounter">Live Carousel 1 / 4</span>
-            </div>
-            <div class="catalog-controls">
-              <button class="ctrl-btn" id="prevCatalog" type="button">&larr; Prev</button>
-              <button class="ctrl-btn" id="nextCatalog" type="button">Next &rarr;</button>
+        <div class="catalog-wrapper reveal reveal-delay-1">
+          <div class="catalog-top-bar">
+            <span class="catalog-counter" id="catalogCounter">Live Carousel 1 / 4</span>
+            <div class="carousel-nav">
+              <button class="circle-btn" id="prevCatalog" type="button" aria-label="Previous live app">&larr;</button>
+              <button class="circle-btn" id="nextCatalog" type="button" aria-label="Next live app">&rarr;</button>
             </div>
           </div>
 
-          <div class="catalog-body">
-            <div class="iframe-pane">
-              <iframe id="catalogFrame" title="Live Application Preview" src="https://amz34.github.io/awesome-agent-infrastructure/" loading="lazy"></iframe>
-            </div>
-            <div class="catalog-info">
-              <div>
-                <h3 id="catalogTitle">Awesome Agent Infrastructure</h3>
-                <a id="catalogUrl" class="catalog-url" href="https://amz34.github.io/awesome-agent-infrastructure/" target="_blank" rel="noopener noreferrer">
-                  https://amz34.github.io/awesome-agent-infrastructure/
-                </a>
-                <p id="catalogDesc" class="catalog-desc">
-                  A live-checked index of production-grade, self-hostable building blocks for AI agents, memory layers, and LLM workloads.
-                </p>
-                <div class="tag-row" id="catalogTags">
-                  <span class="tag">AI Agents</span>
-                  <span class="tag">Self-Hosted</span>
-                  <span class="tag">Live Index</span>
-                </div>
-              </div>
-              <div>
-                <a id="catalogOpen" href="https://amz34.github.io/awesome-agent-infrastructure/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Live App &nearr;
-                </a>
-              </div>
-            </div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack"></div>
           </div>
+
+          <div class="carousel-dots" id="carouselDots"></div>
+          <p class="catalog-note">Some browsers may restrict embedded previews; use the Open button for direct access.</p>
         </div>
-        <p class="catalog-note">If a browser policy restricts embedded previews, use the Open Live App button for direct access.</p>
       </div>
     </section>
 
-    <div class="aphorism">
-      Every architectural decision is a trade-off. Document the constraint, not just the code.
-    </div>
-
     <!-- Projects -->
-    <section id="projects">
+    <section class="section-band" id="projects">
+      <div class="ambient-num" style="top: 60px; right: 12%;">1</div>
+      <div class="side-quote right reveal">Every system is a hypothesis. Measure, constrain, iterate.</div>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>Projects</h2>
-          <p>Selected open-source and production systems structured by problem, constraint, and architectural decision.</p>
+          <p>Every technical decision is a trade-off. Here are the problems, constraints, and reasoning.</p>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card reveal">
             <div>
               <div class="project-top">
                 <h3>Ultra Agentic RAG</h3>
                 <a href="https://github.com/Amz34/ultra-agentic-rag" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
               </div>
-              <span class="impact-line">Vectorless Hierarchical + Knowledge Graph Mesh</span>
               <div class="pcd-list">
                 <div><strong>Problem:</strong> Flat vector chunking loses multi-hop structural context on complex enterprise documents.</div>
                 <div><strong>Constraint:</strong> Must run lean on ARM64 without heavy external vector-DB clusters.</div>
                 <div><strong>Decision:</strong> Synthesized hierarchical document trees with a knowledge-graph mesh and self-corrective CRAG evaluator.</div>
               </div>
+              <span class="impact-line">Vectorless Hierarchical + Knowledge Graph Mesh</span>
             </div>
             <div class="tag-row">
               <span class="tag">Python</span>
               <span class="tag">CRAG</span>
               <span class="tag">Knowledge Graph</span>
+              <span class="tag">+1</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal reveal-delay-1">
             <div>
               <div class="project-top">
                 <h3>AOne Teammate Mesh</h3>
                 <a href="https://github.com/Amz34/aone-teammate-mesh" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
               </div>
-              <span class="impact-line">Durable SQLite Memory &amp; P2P Delegation</span>
               <div class="pcd-list">
                 <div><strong>Problem:</strong> Ephemeral single-turn workers lose state across long-running engineering tasks.</div>
                 <div><strong>Constraint:</strong> Strict memory ceiling (&lt;150MB/task) with isolated workspace boundaries.</div>
                 <div><strong>Decision:</strong> Built a clean-room persistent coworker runtime backed by SQLite state, isolated worktrees, and HITL escalation.</div>
               </div>
+              <span class="impact-line">Durable SQLite Memory &amp; P2P Delegation</span>
             </div>
             <div class="tag-row">
               <span class="tag">Multi-Agent</span>
               <span class="tag">SQLite</span>
               <span class="tag">Worktrees</span>
+              <span class="tag">+1</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal">
             <div>
               <div class="project-top">
                 <h3>Postiz Enterprise Hub</h3>
                 <a href="https://github.com/Amz34/postiz-enterprise-hub" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
               </div>
-              <span class="impact-line">10+ Channels &bull; Dual-Lane Segregated</span>
               <div class="pcd-list">
                 <div><strong>Problem:</strong> Multi-channel publishing risks rate-limit collisions, truncation, and credential exposure.</div>
                 <div><strong>Constraint:</strong> Zero plaintext secrets in Git and strict compliance gates before every dispatch.</div>
                 <div><strong>Decision:</strong> Separated TECH and NET lanes with automated compliance validation, Jaccard freshness checks, and encrypted vault sync.</div>
               </div>
+              <span class="impact-line">10+ Channels &bull; Dual-Lane Segregated</span>
             </div>
             <div class="tag-row">
               <span class="tag">Python</span>
               <span class="tag">Docker</span>
               <span class="tag">Systemd</span>
+              <span class="tag">+2</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal reveal-delay-1">
             <div>
               <div class="project-top">
                 <h3>Agent Operating Model</h3>
                 <a href="https://github.com/Amz34/agent-operating-model" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
               </div>
-              <span class="impact-line">24 Seat Specs &bull; 8 Operational Planes</span>
               <div class="pcd-list">
                 <div><strong>Problem:</strong> Autonomous fleets drift from cost envelopes and governance rules as complexity grows.</div>
                 <div><strong>Constraint:</strong> Must enforce deterministic build-failing checks without heavy framework lock-in.</div>
                 <div><strong>Decision:</strong> Modeled 24 role specs across 8 planes with stdlib auditors, cost envelopes, and a deterministic task router.</div>
               </div>
+              <span class="impact-line">24 Seat Specs &bull; 8 Operational Planes</span>
             </div>
             <div class="tag-row">
               <span class="tag">Architecture</span>
@@ -1000,18 +242,18 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal">
             <div>
               <div class="project-top">
                 <h3>HidGuard Lab</h3>
                 <a href="https://github.com/Amz34/hidguard-lab" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
               </div>
-              <span class="impact-line">Dual-Signal ML Detector &amp; Rule Exporter</span>
               <div class="pcd-list">
                 <div><strong>Problem:</strong> Hardware keystroke-injection attacks bypass traditional host-level antivirus checks.</div>
                 <div><strong>Constraint:</strong> Must export directly to enterprise enforcement tooling with low false positives.</div>
                 <div><strong>Decision:</strong> Built an attack-vs-defense simulator with dual-signal ML detection and USBGuard/osquery/Sigma exporters.</div>
               </div>
+              <span class="impact-line">Dual-Signal ML Detector &amp; Rule Exporter</span>
             </div>
             <div class="tag-row">
               <span class="tag">Security</span>
@@ -1019,117 +261,109 @@
               <span class="tag">Sigma / osquery</span>
             </div>
           </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-top">
-                <h3>AZ Private Infra Dashboard</h3>
-                <a href="https://github.com/Amz34/az-private-infra-dashboard" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &nearr;</a>
-              </div>
-              <span class="impact-line">Real-Time Fleet &amp; Watchdog Telemetry</span>
-              <div class="pcd-list">
-                <div><strong>Problem:</strong> Distributed services and headless browser pipelines need unified health visibility.</div>
-                <div><strong>Constraint:</strong> Must run zero-bloat alongside production workloads on 12GB ARM64 hosts.</div>
-                <div><strong>Decision:</strong> Consolidated systemd unit telemetry, container logs, and automated recovery triggers into one dashboard.</div>
-              </div>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Observability</span>
-              <span class="tag">Linux</span>
-              <span class="tag">Telemetry</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="alt-bg">
+    <section class="section-band" id="experience">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>Experience</h2>
-          <p>Engineering leadership across autonomous AI systems, enterprise cloud, and technical talent delivery.</p>
+          <p>Let's walk you through how I grew as a Principal Architect &amp; Senior FDE.</p>
         </div>
 
-        <div class="exp-list">
-          <div class="exp-item">
-            <div>
-              <div class="exp-period">2024 &mdash; Present</div>
-              <div class="exp-org">AZ Consultants</div>
-            </div>
-            <div class="exp-role">
-              <h3>Principal AI Systems Architect &amp; Senior FDE</h3>
-              <p>
-                Architecting 24/7 autonomous agent meshes, Postiz-connected multi-channel publishing hubs, vectorless RAG pipelines, and fail-closed verification gates on lean cloud infrastructure.
-              </p>
-            </div>
+        <div class="exp-stack">
+          <div class="exp-entry reveal">
+            <h3>Principal AI Systems Architect &amp; Senior FDE</h3>
+            <div class="exp-company">AZ Consultants</div>
+            <div class="exp-meta">2024 &mdash; Present &bull; Remote / Cloud</div>
+            <div class="exp-quote">Good architecture is invisible until something breaks.</div>
+            <p class="exp-summary">
+              Designing and operating 24/7 autonomous agent meshes, Postiz-connected multi-channel publishing hubs, and fail-closed verification pipelines on lean ARM64 infrastructure.
+            </p>
+            <ul class="exp-bullets">
+              <li>Replaced 99 Python cron wrappers with a native Rust runner (~1.7 MB RSS, zero startup lag)</li>
+              <li>Built automated compliance, design-token, and headless Chromium QA gates across deployments</li>
+            </ul>
           </div>
 
-          <div class="exp-item">
-            <div>
-              <div class="exp-period">2021 &mdash; 2024</div>
-              <div class="exp-org">Enterprise Cloud &amp; ERP Delivery</div>
-            </div>
-            <div class="exp-role">
-              <h3>Lead Automation &amp; Systems Engineer</h3>
-              <p>
-                Delivered production Python/TypeScript integrations, Primavera P6 schedule automation, and resilient ETL/webhook pipelines with automated observability and incident recovery.
-              </p>
-            </div>
+          <div class="exp-entry reveal">
+            <h3>Lead Automation &amp; Systems Engineer</h3>
+            <div class="exp-company">Enterprise Cloud &amp; ERP Delivery</div>
+            <div class="exp-meta">2021 &mdash; 2024 &bull; Enterprise</div>
+            <div class="exp-quote">Reliability comes from explicit constraints, not optimism.</div>
+            <p class="exp-summary">
+              Delivered production Python/TypeScript integrations, Primavera P6 schedule automation, and resilient webhook/ETL pipelines with automated observability.
+            </p>
+            <ul class="exp-bullets">
+              <li>Built deterministic schedule and data validation pipelines backed by embedded DuckDB/SQLite</li>
+              <li>Engineered zero-downtime systemd watchdogs and automated recovery workflows</li>
+            </ul>
           </div>
 
-          <div class="exp-item">
-            <div>
-              <div class="exp-period">Ongoing</div>
-              <div class="exp-org">Technical Recruiting &amp; FDE Advisory</div>
-            </div>
-            <div class="exp-role">
-              <h3>Principal Technical Recruiter &amp; Systems Reviewer</h3>
-              <p>
-                Evaluating senior full-stack, AI, and cloud engineers through production-grade architecture reviews, reproducible benchmarks, and real-world system design assessments.
-              </p>
-            </div>
+          <div class="exp-entry reveal">
+            <h3>Principal Technical Recruiter &amp; Systems Reviewer</h3>
+            <div class="exp-company">FDE Talent &amp; Architecture Advisory</div>
+            <div class="exp-meta">Ongoing &bull; Global</div>
+            <div class="exp-quote">Evaluate engineers on real production trade-offs, never trivia.</div>
+            <p class="exp-summary">
+              Assessing senior full-stack, AI, and cloud engineers through reproducible architecture reviews, latency/memory audits, and live system design evaluations.
+            </p>
+            <ul class="exp-bullets">
+              <li>Standardized technical intake and automated candidate verification workflows</li>
+              <li>Paired vetted engineers directly with enterprise FDE delivery engagements</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq">
+    <section class="section-band" id="faq">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>FAQ</h2>
-          <p>Common questions on architecture standards, engagement scope, and deployment.</p>
         </div>
 
-        <div class="faq-list">
-          <div class="faq-item open">
-            <button class="faq-q" type="button">
-              <span>What kind of systems do you architect and ship?</span>
-              <span>+</span>
+        <div class="faq-stack reveal">
+          <div class="faq-row open">
+            <button class="faq-btn" type="button">
+              <span>What kind of systems does Aamir Zameer architect?</span>
+              <span class="faq-icon">+</span>
             </button>
-            <div class="faq-a">
-              Always-on AI agent pipelines, deterministic automation hubs, hybrid RAG engines, and lean self-hosted web/API platforms built with Python, TypeScript, and Rust.
+            <div class="faq-body">
+              Always-on AI agent pipelines, deterministic automation hubs, vectorless hybrid RAG engines, and lean self-hosted web/API platforms built with Python, TypeScript, and Rust.
             </div>
           </div>
 
-          <div class="faq-item">
-            <button class="faq-q" type="button">
-              <span>How do you keep infrastructure costs low without losing reliability?</span>
-              <span>+</span>
+          <div class="faq-row">
+            <button class="faq-btn" type="button">
+              <span>How are infrastructure costs kept low without sacrificing reliability?</span>
+              <span class="faq-icon">+</span>
             </button>
-            <div class="faq-a">
-              By eliminating unnecessary always-on daemons, using SQLite/DuckDB and native CLI runners where appropriate, and enforcing strict memory ceilings and systemd watchdogs.
+            <div class="faq-body">
+              By eliminating unnecessary always-on daemons, using SQLite/DuckDB and native Rust CLI runners where appropriate, and enforcing strict memory ceilings with systemd watchdogs.
             </div>
           </div>
 
-          <div class="faq-item">
-            <button class="faq-q" type="button">
-              <span>How can teams collaborate or engage AZ Consultants?</span>
-              <span>+</span>
+          <div class="faq-row">
+            <button class="faq-btn" type="button">
+              <span>How are social and publishing channels connected?</span>
+              <span class="faq-icon">+</span>
             </button>
-            <div class="faq-a">
-              Use the FDE Collaboration portal in the Live Catalog or reach out directly via LinkedIn, GitHub, or any of the connected channels below.
+            <div class="faq-body">
+              All external channels (LinkedIn, GitHub, Bluesky, Hashnode, X, Threads) are unified through Postiz Enterprise Hub with segregated lanes, compliance validation, and encrypted vault sync.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button class="faq-btn" type="button">
+              <span>How can teams engage for Senior FDE delivery?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Use the FDE Collaboration portal in the Live Catalog, submit the contact form below, or reach out directly via LinkedIn or GitHub.
             </div>
           </div>
         </div>
@@ -1137,54 +371,58 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="alt-bg">
+    <section class="section-band" id="contact">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head-center reveal">
           <h2>Contact</h2>
-          <p>Connected channels powered by our enterprise publishing hub &mdash; reach out for architecture reviews or FDE delivery.</p>
+          <p>Open to FDE engagements and architecture reviews. Let's build something resilient together.</p>
         </div>
 
-        <div class="contact-grid">
-          <div>
-            <p style="color: var(--muted); margin-top: 0; margin-bottom: 24px;">
-              Whether you need a production AI system, a zero-trust automation pipeline, or a senior architecture audit, connect through any verified channel.
-            </p>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="https://amz34.github.io/fde-collab/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                FDE Collaboration Portal &nearr;
-              </a>
-              <a href="https://github.com/Amz34" target="_blank" rel="noopener noreferrer" class="btn">
-                GitHub @Amz34 &nearr;
-              </a>
-            </div>
+        <div class="contact-wrap reveal reveal-delay-1">
+          <div class="contact-pills">
+            <a href="https://amz34.github.io/fde-collab/" target="_blank" rel="noopener noreferrer" class="pill-link">FDE Portal &nearr;</a>
+            <a href="https://github.com/Amz34" target="_blank" rel="noopener noreferrer" class="pill-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/aamirzameer" target="_blank" rel="noopener noreferrer" class="pill-link">LinkedIn</a>
+            <a href="https://bsky.app/profile/amz34.bsky.social" target="_blank" rel="noopener noreferrer" class="pill-link">Bluesky</a>
+            <a href="https://amz34.hashnode.dev" target="_blank" rel="noopener noreferrer" class="pill-link">Hashnode</a>
           </div>
 
-          <div class="channel-grid">
-            <a href="https://www.linkedin.com/in/aamirzameer" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <span>LinkedIn</span>
-              <span class="channel-handle">/in/aamirzameer</span>
-            </a>
-            <a href="https://github.com/Amz34" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <span>GitHub</span>
-              <span class="channel-handle">@Amz34</span>
-            </a>
-            <a href="https://bsky.app/profile/amz34.bsky.social" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <span>Bluesky</span>
-              <span class="channel-handle">@amz34.bsky.social</span>
-            </a>
-            <a href="https://amz34.hashnode.dev" target="_blank" rel="noopener noreferrer" class="channel-card">
-              <span>Hashnode</span>
-              <span class="channel-handle">amz34.hashnode.dev</span>
-            </a>
-          </div>
+          <form class="contact-form" id="contactForm">
+            <div>
+              <label class="field-label" for="cName">Name</label>
+              <input class="field-input" id="cName" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label class="field-label" for="cEmail">Email</label>
+              <input class="field-input" id="cEmail" type="email" placeholder="you@company.com" required>
+            </div>
+            <div>
+              <label class="field-label" for="cMsg">Message</label>
+              <textarea class="field-textarea" id="cMsg" placeholder="Describe your system, constraint, or engagement scope..." required></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="cMath">Verify you're human</label>
+              <div class="human-check">
+                <span class="human-badge" id="mathChallenge">4 + 5 =</span>
+                <input class="field-input" id="cMath" type="number" placeholder="?" style="max-width: 96px;" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Send Message</button>
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      &copy; <span id="year"></span> Aamir Zameer &bull; AZ Consultants. Built &amp; verified with deterministic QA gates.
+    <div class="footer-inner">
+      <span>&copy; <span id="year"></span> Aamir Zameer &bull; AZ Consultants</span>
+      <div class="footer-links">
+        <a href="https://github.com/Amz34" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aamirzameer" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://bsky.app/profile/amz34.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+      </div>
     </div>
   </footer>
 
@@ -1192,17 +430,22 @@
     (function () {
       const root = document.documentElement;
       const savedTheme = localStorage.getItem("az-theme");
-      if (savedTheme === "dark") {
-        root.classList.remove("light");
-        root.classList.add("dark");
+      if (savedTheme === "light") {
+        root.classList.remove("dark");
+        root.classList.add("light");
       }
 
-      const themeToggle = document.getElementById("themeToggle");
-      themeToggle.addEventListener("click", () => {
-        const isDark = root.classList.toggle("dark");
-        root.classList.toggle("light", !isDark);
-        localStorage.setItem("az-theme", isDark ? "dark" : "light");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const isLight = root.classList.toggle("light");
+        root.classList.toggle("dark", !isLight);
+        localStorage.setItem("az-theme", isLight ? "light" : "dark");
       });
+
+      // Subtle cursor spotlight
+      window.addEventListener("pointermove", (e) => {
+        document.body.style.setProperty("--mx", e.clientX + "px");
+        document.body.style.setProperty("--my", (e.clientY + window.scrollY) + "px");
+      }, { passive: true });
 
       // Sticky header border
       const header = document.getElementById("siteHeader");
@@ -1213,14 +456,24 @@
       // Mobile nav
       const mobileToggle = document.getElementById("mobileToggle");
       const navLinks = document.getElementById("navLinks");
-      mobileToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-      });
+      mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
       navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => navLinks.classList.remove("open"));
       });
 
-      // Live Catalog carousel
+      // Staggered Scroll Reveals
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => revealObs.observe(el));
+
+      // Live Catalog Peek Carousel
       const catalogItems = [
         {
           title: "Awesome Agent Infrastructure",
@@ -1248,54 +501,95 @@
         }
       ];
 
-      let idx = 0;
-      const frame = document.getElementById("catalogFrame");
-      const titleEl = document.getElementById("catalogTitle");
-      const urlEl = document.getElementById("catalogUrl");
-      const descEl = document.getElementById("catalogDesc");
-      const tagsEl = document.getElementById("catalogTags");
-      const openEl = document.getElementById("catalogOpen");
+      const track = document.getElementById("carouselTrack");
+      const dotsWrap = document.getElementById("carouselDots");
       const counterEl = document.getElementById("catalogCounter");
 
-      function renderCatalog(nextIdx) {
-        idx = (nextIdx + catalogItems.length) % catalogItems.length;
-        const item = catalogItems[idx];
-        frame.src = item.url;
-        titleEl.textContent = item.title;
-        urlEl.textContent = item.url;
-        urlEl.href = item.url;
-        descEl.textContent = item.desc;
-        openEl.href = item.url;
-        counterEl.textContent = "Live Carousel " + (idx + 1) + " / " + catalogItems.length;
-        tagsEl.innerHTML = item.tags.map((t) => '<span class="tag">' + t + "</span>").join("");
+      track.innerHTML = catalogItems.map((item, i) => `
+        <div class="mac-card ${i === 0 ? "" : "dimmed"}" data-idx="${i}">
+          <div class="mac-chrome">
+            <div class="mac-left">
+              <div class="traffic-dots" aria-hidden="true">
+                <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+              </div>
+              <div class="mac-title-group">
+                <div class="mac-title">${item.title}</div>
+                <div class="mac-url">${item.url}</div>
+              </div>
+            </div>
+            <div class="mac-actions">
+              <a class="mac-open" href="${item.url}" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+            </div>
+          </div>
+          <div class="mac-frame-wrap">
+            <iframe src="${item.url}" title="${item.title} live preview" loading="lazy"></iframe>
+          </div>
+          <div class="mac-footer">
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="tag-row">
+              ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = catalogItems.map((_, i) => `
+        <button class="c-dot ${i === 0 ? "active" : ""}" type="button" aria-label="Slide ${i + 1}" data-dot="${i}"></button>
+      `).join("");
+
+      let activeIdx = 0;
+      const cards = Array.from(track.querySelectorAll(".mac-card"));
+      const dots = Array.from(dotsWrap.querySelectorAll(".c-dot"));
+
+      function setSlide(nextIdx) {
+        activeIdx = (nextIdx + catalogItems.length) % catalogItems.length;
+        const cardWidth = cards[0].getBoundingClientRect().width + 20;
+        track.style.transform = `translateX(-${activeIdx * cardWidth}px)`;
+        cards.forEach((c, i) => c.classList.toggle("dimmed", i !== activeIdx));
+        dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+        counterEl.textContent = `Live Carousel ${activeIdx + 1} / ${catalogItems.length}`;
       }
 
-      document.getElementById("prevCatalog").addEventListener("click", () => renderCatalog(idx - 1));
-      document.getElementById("nextCatalog").addEventListener("click", () => renderCatalog(idx + 1));
+      document.getElementById("prevCatalog").addEventListener("click", () => setSlide(activeIdx - 1));
+      document.getElementById("nextCatalog").addEventListener("click", () => setSlide(activeIdx + 1));
+      dots.forEach((d) => d.addEventListener("click", () => setSlide(Number(d.dataset.dot))));
+      window.addEventListener("resize", () => setSlide(activeIdx), { passive: true });
 
       // FAQ Accordion
-      document.querySelectorAll(".faq-q").forEach((btn) => {
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const item = btn.parentElement;
-          item.classList.toggle("open");
+          btn.parentElement.classList.toggle("open");
         });
+      });
+
+      // Contact Form + Math Check
+      const a = 4, b = 5;
+      document.getElementById("mathChallenge").textContent = `${a} + ${b} =`;
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const status = document.getElementById("formStatus");
+        const ans = Number(document.getElementById("cMath").value);
+        if (ans !== a + b) {
+          status.textContent = "Verification sum is incorrect. Please try again.";
+          return;
+        }
+        status.textContent = "Validated! Redirecting to the FDE Collaboration portal...";
+        window.open("https://amz34.github.io/fde-collab/", "_blank", "noopener,noreferrer");
       });
 
       // Active nav link on scroll
       const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
-      const sections = navAnchors
-        .map((a) => document.querySelector(a.getAttribute("href")))
-        .filter(Boolean);
-
-      const observer = new IntersectionObserver((entries) => {
+      const sections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const navObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
           }
         });
       }, { rootMargin: "-35% 0px -55% 0px" });
+      sections.forEach((s) => navObs.observe(s));
 
-      sections.forEach((s) => observer.observe(s));
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
