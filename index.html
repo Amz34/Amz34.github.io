@@ -264,39 +264,40 @@
   <div class="container nav-inner">
     <a class="brand" href="#top"><span class="brand-badge">AZ</span><span>Aamir Zameer</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#architecture">Architecture</a>
-      <a href="#systems">Systems</a>
-      <a href="#audit">7-Day Audit</a>
-      <a href="https://amz34.github.io/voice-portfolio/">Voice CV</a>
+      <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+      <a href="#systems" data-i18n="nav_sys">Systems</a>
+      <a href="#audit" data-i18n="nav_audit">7-Day Audit</a>
+      <a href="https://amz34.github.io/voice-portfolio/" data-i18n="nav_voice">Voice CV</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open command palette"><span class="hide-sm">Search</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language to Arabic">العربية</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">☀/☾</button>
-      <button class="agent-pill" id="agentBtn" type="button" aria-label="Ask my on-device AI agent"><span class="dot"></span>Ask Agent</button>
+      <button class="agent-pill" id="agentBtn" type="button" aria-label="Ask my on-device AI agent"><span class="dot"></span><span data-i18n="ask_agent">Ask Agent</span></button>
     </div>
   </div>
 </header>
 
 <main id="top" class="container">
   <section class="hero">
-    <span class="eyebrow"><span class="dot"></span>Zero-Egress · Token-Efficient · Production Verified</span>
-    <h1>Production AI Agents &amp; <em>Sovereign Infra</em></h1>
-    <p class="lede">
+    <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Zero-Egress · Token-Efficient · Production Verified</span></span>
+    <h1 data-i18n-html="hero_title">Production AI Agents &amp; <em>Sovereign Infra</em></h1>
+    <p class="lede" data-i18n="hero_lede">
       SAR 50M+ infrastructure delivered. I architect deterministic, auditable AI agent systems that cut token waste, keep confidential data local, and run 24/7 on lean cloud envelopes — not brittle demos.
     </p>
     <div class="hero-cta">
-      <a class="btn primary" href="#audit">Book 7-Day Audit →</a>
-      <button class="btn" id="heroAgentBtn" type="button">Talk to On-Device Agent</button>
-      <a class="btn" href="https://amz34.github.io/voice-portfolio/">Voice Portfolio</a>
+      <a class="btn primary" href="#audit" data-i18n="cta_audit">Book 7-Day Audit →</a>
+      <button class="btn" id="heroAgentBtn" type="button" data-i18n="cta_agent">Talk to On-Device Agent</button>
+      <a class="btn" href="https://amz34.github.io/voice-portfolio/" data-i18n="cta_voice">Voice Portfolio</a>
       <a class="btn" href="https://github.com/Amz34">GitHub</a>
     </div>
-    <div class="sub-meta">Advisory · Recruitment · Executive Training · KSA · UAE · Global</div>
+    <div class="sub-meta" data-i18n="hero_meta">Advisory · Recruitment · Executive Training · KSA · UAE · Global</div>
 
     <div class="stats" aria-label="Key engineering metrics">
-      <div class="stat"><strong data-count="50" data-prefix="SAR " data-suffix="M+">SAR 50M+</strong><span>Infra delivered</span></div>
-      <div class="stat"><strong data-count="17">17</strong><span>Production systems</span></div>
-      <div class="stat"><strong data-count="0">0</strong><span>Outbound data leaks</span></div>
-      <div class="stat"><strong data-count="24" data-suffix="/7">24/7</strong><span>Autonomous uptime</span></div>
+      <div class="stat"><strong data-count="50" data-prefix="SAR " data-suffix="M+">SAR 50M+</strong><span data-i18n="stat1">Infra delivered</span></div>
+      <div class="stat"><strong data-count="17">17</strong><span data-i18n="stat2">Production systems</span></div>
+      <div class="stat"><strong data-count="0">0</strong><span data-i18n="stat3">Outbound data leaks</span></div>
+      <div class="stat"><strong data-count="24" data-suffix="/7">24/7</strong><span data-i18n="stat4">Autonomous uptime</span></div>
     </div>
   </section>
 
@@ -304,10 +305,10 @@
   <section id="architecture">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">System Design Topology</div>
-        <h2>How the Stack Runs in Production</h2>
+        <div class="sec-kicker" data-i18n="arch_kicker">System Design Topology</div>
+        <h2 data-i18n="arch_title">How the Stack Runs in Production</h2>
       </div>
-      <div class="sub-meta">Click any layer to inspect guardrails &amp; runtime spec</div>
+      <div class="sub-meta" data-i18n="arch_sub">Click any layer to inspect guardrails &amp; runtime spec</div>
     </div>
     <div class="arch-grid">
       <div class="arch-tabs" role="tablist" aria-label="Architecture layers" id="archTabs"></div>
@@ -330,8 +331,8 @@
   <section id="systems">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Selected Work · Interactive</div>
-        <h2>17 Production Systems &amp; Open-Source Tools</h2>
+        <div class="sec-kicker" data-i18n="sys_kicker">Selected Work · Interactive</div>
+        <h2 data-i18n="sys_title">17 Production Systems &amp; Open-Source Tools</h2>
       </div>
       <div class="sub-meta" id="resultCount">Showing 17 systems</div>
     </div>
@@ -352,30 +353,31 @@
   <section id="audit">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Fixed-Scope Diagnostic</div>
-        <h2>7-Day Sovereign AI &amp; Agent Reliability Audit</h2>
+        <div class="sec-kicker" data-i18n="audit_kicker">Fixed-Scope Diagnostic</div>
+        <h2 data-i18n="audit_title">7-Day Sovereign AI &amp; Agent Reliability Audit</h2>
       </div>
+      <button class="icon-btn" id="auditLangBtn" type="button" aria-label="Toggle Arabic translation">EN / العربية</button>
     </div>
     <div class="audit-box">
       <div>
-        <p style="margin:0;color:var(--muted)">Built for KSA/UAE enterprises blocking cloud AI on compliance, and global engineering teams watching agent token bills and silent failures climb.</p>
+        <p style="margin:0;color:var(--muted)" data-i18n="audit_desc">Built for KSA/UAE enterprises blocking cloud AI on compliance, and global engineering teams watching agent token bills and silent failures climb.</p>
         <ul class="audit-list">
-          <li><b>01</b><span>Map data boundaries, outbound egress leaks, and zero-trust isolation gaps using <code>zeroegress</code> patterns.</span></li>
-          <li><b>02</b><span>Pinpoint redundant tool schemas and KV cache busts inflating inference cost using <code>mcp-router</code> &amp; <code>akv-cache-engine</code>.</span></li>
-          <li><b>03</b><span>Deliver fail-closed circuit breakers, rollback-safe execution gates, and a concrete executive rollout roadmap.</span></li>
-          <li><b>04</b><span>Zero lock-in: runnable architecture specs, verified checks, and implementation-ready code.</span></li>
+          <li><b>01</b><span data-i18n-html="audit_p1">Map data boundaries, outbound egress leaks, and zero-trust isolation gaps using <code>zeroegress</code> patterns.</span></li>
+          <li><b>02</b><span data-i18n-html="audit_p2">Pinpoint redundant tool schemas and KV cache busts inflating inference cost using <code>mcp-router</code> &amp; <code>akv-cache-engine</code>.</span></li>
+          <li><b>03</b><span data-i18n="audit_p3">Deliver fail-closed circuit breakers, rollback-safe execution gates, and a concrete executive rollout roadmap.</span></li>
+          <li><b>04</b><span data-i18n="audit_p4">Zero lock-in: runnable architecture specs, verified checks, and implementation-ready code.</span></li>
         </ul>
       </div>
       <div class="audit-cta-panel">
         <div>
-          <div class="sec-kicker">Fast-Close Sprint</div>
-          <div class="price-tag">SAR 5,500–13,000</div>
-          <div class="sub-meta" style="margin-top:4px">$1,500–$3,500 USD · Fixed 7-day scope</div>
+          <div class="sec-kicker" data-i18n="audit_badge">Enterprise Diagnostic</div>
+          <div class="price-tag" data-i18n="audit_price">Scope-Based Fixed Fee</div>
+          <div class="sub-meta" style="margin-top:4px" data-i18n="audit_meta">Fixed 7-day scope · NDA-ready · Proposal in 24h</div>
         </div>
         <div class="cta-stack">
-          <a class="btn primary" href="https://t.me/AzGem_Bot">Start via Telegram (@AzGem_Bot) →</a>
-          <a class="btn" href="https://www.linkedin.com/in/aamirzameer">DM "AUDIT" on LinkedIn</a>
-          <a class="btn" href="https://amz34.github.io/voice-portfolio/">Open Voice CV (EN / العربية)</a>
+          <a class="btn primary" href="https://t.me/AzGem_Bot" data-i18n="audit_btn1">Start via Telegram (@AzGem_Bot) →</a>
+          <a class="btn" href="https://www.linkedin.com/in/aamirzameer" data-i18n="audit_btn2">DM "AUDIT" on LinkedIn</a>
+          <a class="btn" href="https://amz34.github.io/voice-portfolio/" data-i18n="audit_btn3">Open Voice CV (EN / العربية)</a>
         </div>
       </div>
     </div>
@@ -689,6 +691,71 @@ document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
   if (e.key === "Escape") { closeDrawer(); closeCmd(); closeAgent(); }
 });
+// Complete EN / AR RTL Language Switcher
+const I18N = {
+  en: {
+    lang_btn: "العربية",
+    nav_arch: "Architecture", nav_sys: "Systems", nav_audit: "7-Day Audit", nav_voice: "Voice CV", ask_agent: "Ask Agent",
+    eyebrow: "Zero-Egress · Token-Efficient · Production Verified",
+    hero_title: 'Production AI Agents &amp; <em>Sovereign Infra</em>',
+    hero_lede: "SAR 50M+ infrastructure delivered. I architect deterministic, auditable AI agent systems that cut token waste, keep confidential data local, and run 24/7 on lean cloud envelopes — not brittle demos.",
+    cta_audit: "Book 7-Day Audit →", cta_agent: "Talk to On-Device Agent", cta_voice: "Voice Portfolio",
+    hero_meta: "Advisory · Recruitment · Executive Training · KSA · UAE · Global",
+    stat1: "Infra delivered", stat2: "Production systems", stat3: "Outbound data leaks", stat4: "Autonomous uptime",
+    arch_kicker: "System Design Topology", arch_title: "How the Stack Runs in Production", arch_sub: "Click any layer to inspect guardrails & runtime spec",
+    sys_kicker: "Selected Work · Interactive", sys_title: "17 Production Systems & Open-Source Tools",
+    audit_kicker: "Fixed-Scope Diagnostic", audit_title: "7-Day Sovereign AI & Agent Reliability Audit",
+    audit_desc: "Built for KSA/UAE enterprises blocking cloud AI on compliance, and global engineering teams watching agent token bills and silent failures climb.",
+    audit_p1: "Map data boundaries, outbound egress leaks, and zero-trust isolation gaps using <code>zeroegress</code> patterns.",
+    audit_p2: "Pinpoint redundant tool schemas and KV cache busts inflating inference cost using <code>mcp-router</code> &amp; <code>akv-cache-engine</code>.",
+    audit_p3: "Deliver fail-closed circuit breakers, rollback-safe execution gates, and a concrete executive rollout roadmap.",
+    audit_p4: "Zero lock-in: runnable architecture specs, verified checks, and implementation-ready code.",
+    audit_badge: "Enterprise Diagnostic", audit_price: "Scope-Based Fixed Fee", audit_meta: "Fixed 7-day scope · NDA-ready · Proposal in 24h",
+    audit_btn1: "Start via Telegram (@AzGem_Bot) →", audit_btn2: 'DM "AUDIT" on LinkedIn', audit_btn3: "Open Voice CV (EN / العربية)"
+  },
+  ar: {
+    lang_btn: "English",
+    nav_arch: "البنية", nav_sys: "الأنظمة", nav_audit: "تدقيق 7 أيام", nav_voice: "السيرة الصوتية", ask_agent: "اسأل المساعد",
+    eyebrow: "عزل كامل للبيانات · كفاءة التوكن · جاهز للإنتاج",
+    hero_title: 'وكلاء ذكاء اصطناعي <em>وبنية تحتية سيادية</em>',
+    hero_lede: "خبرة تتجاوز 50 مليون ريال في تنفيذ البنية التحتية. أصمّم أنظمة وكلاء ذكاء اصطناعي حتمية وقابلة للتدقيق تقلّص استهلاك التوكن وتحفظ البيانات السرية محلياً وتعمل 24/7 بكفاءة عالية.",
+    cta_audit: "احجز تدقيق 7 أيام ←", cta_agent: "تحدّث مع المساعد المحلي", cta_voice: "السيرة الصوتية",
+    hero_meta: "استشارات · توظيف · تدريب تنفيذي · السعودية · الإمارات · عالمياً",
+    stat1: "بنية تحتية منفّذة", stat2: "أنظمة إنتاجية", stat3: "تسرّب بيانات خارجي", stat4: "تشغيل ذاتي مستمر",
+    arch_kicker: "مخطط تصميم النظام", arch_title: "كيف تعمل المنظومة في بيئة الإنتاج", arch_sub: "اضغط على أي طبقة لاستعراض الضوابط والمواصفات",
+    sys_kicker: "الأعمال المختارة · تفاعلي", sys_title: "17 نظاماً إنتاجياً وأداة مفتوحة المصدر",
+    audit_kicker: "تشخيص محدد النطاق", audit_title: "تدقيق الذكاء الاصطناعي السيادي وموثوقية الوكلاء خلال 7 أيام",
+    audit_desc: "مصمّم للمؤسسات في السعودية والإمارات التي تعلّق الذكاء الاصطناعي السحابي بسبب الامتثال، وللفرق الهندسية التي تواجه ارتفاع تكلفة التوكن والأعطال الصامتة.",
+    audit_p1: "رسم حدود البيانات وكشف ثغرات خروج البيانات وفجوات العزل الصفري باستخدام أنماط <code>zeroegress</code>.",
+    audit_p2: "تحديد مخططات الأدوات المكررة ومسببات فقدان ذاكرة التخزين المؤقت باستخدام <code>mcp-router</code> و<code>akv-cache-engine</code>.",
+    audit_p3: "تسليم قواطع حماية صارمة وبوابات تنفيذ قابلة للتراجع وخارطة طريق تنفيذية واضحة.",
+    audit_p4: "بدون أي تقييد بمورّد: مواصفات معمارية قابلة للتشغيل واختبارات موثّقة وكود جاهز للتطبيق.",
+    audit_badge: "تشخيص مؤسسي", audit_price: "رسوم ثابتة حسب النطاق", audit_meta: "نطاق محدد 7 أيام · اتفاقية سرية · عرض خلال 24 ساعة",
+    audit_btn1: "ابدأ عبر تيليغرام (‎@AzGem_Bot) ←", audit_btn2: 'أرسل "AUDIT" عبر لينكدإن', audit_btn3: "افتح السيرة الصوتية (EN / العربية)"
+  }
+};
+let curLang = localStorage.getItem("az_lang") === "ar" ? "ar" : "en";
+function applyLang(lang) {
+  curLang = lang;
+  localStorage.setItem("az_lang", lang);
+  const dict = I18N[lang];
+  root.setAttribute("lang", lang);
+  root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  document.getElementById("langBtn").textContent = dict.lang_btn;
+  document.getElementById("auditLangBtn").textContent = lang === "ar" ? "English" : "العربية";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+}
+const toggleLang = () => applyLang(curLang === "en" ? "ar" : "en");
+document.getElementById("langBtn").onclick = toggleLang;
+document.getElementById("auditLangBtn").onclick = toggleLang;
+applyLang(curLang);
 </script>
 </body>
 </html>
