@@ -1,183 +1,694 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aamir Zameer — Principal AI Systems Architect & Tech Recruiter | Autonomous Agent Meshes</title>
-<meta name="description" content="I turn manual business processes into always-on AI systems: 24/7 agents, bots and pipelines that run on free cloud infrastructure. Open-source projects, notes and contact.">
+<title>Aamir Zameer — Production AI Agents &amp; Sovereign Infra | SAR 50M+ Delivered</title>
+<meta name="description" content="Production AI Agents &amp; Sovereign Infra (Zero-Egress · Token-Efficient). SAR 50M+ infrastructure delivered. Technical Advisory, Executive Training, and 7-Day AI Reliability Audits across KSA, UAE &amp; Global.">
 <link rel="canonical" href="https://amz34.github.io/">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#090d16">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aamir Zameer — AI Automation Engineer">
-<meta property="og:description" content="Always-on AI systems: agents, bots and pipelines on free cloud infrastructure.">
+<meta property="og:title" content="Aamir Zameer — Production AI Agents &amp; Sovereign Infra">
+<meta property="og:description" content="Zero-egress AI systems, token-efficient agent meshes, and SAR 50M+ infrastructure delivered. Advisory · Recruitment · Training.">
 <meta property="og:url" content="https://amz34.github.io/">
 <meta property="og:image" content="https://amz34.github.io/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aamir Zameer — AI Automation Engineer">
-<meta name="twitter:description" content="Always-on AI systems: agents, bots and pipelines on free cloud infrastructure.">
+<meta name="twitter:title" content="Aamir Zameer — Production AI Agents &amp; Sovereign Infra">
+<meta name="twitter:description" content="Zero-egress AI systems, token-efficient agent meshes, and SAR 50M+ infrastructure delivered.">
 <meta name="twitter:image" content="https://amz34.github.io/assets/og-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Aamir Zameer","url":"https://amz34.github.io/","jobTitle":"Principal AI Systems Architect & Technical Recruiter","knowsAbout":["AI agents","LLM automation","Telegram and WhatsApp bots","Self-hosted infrastructure","Oracle Cloud","Python"],"sameAs":["https://github.com/Amz34","https://www.linkedin.com/in/aamirzameer"]}
+{"@context":"https://schema.org","@type":"Person","name":"Aamir Zameer","url":"https://amz34.github.io/","jobTitle":"Principal AI Systems Architect","knowsAbout":["Sovereign AI","Production AI Agents","Zero-Egress Infrastructure","MCP Security","Oracle Cloud","Python"],"sameAs":["https://github.com/Amz34","https://www.linkedin.com/in/aamirzameer"]}
 </script>
 <style>
-  :root{--bg:#0a0f1e;--panel:#111a2e;--line:#1e2a44;--ink:#e8eefc;--dim:#93a4c4;--accent:#38e1c8;--accent2:#7c9cff}
+  :root{
+    --bg:#090d16; --surface:#0f172a; --surface-2:#131d31; --nav:rgba(9,13,22,.82);
+    --line:#1e293b; --line-hover:#334155; --ink:#e2e8f0; --ink-strong:#ffffff;
+    --muted:#94a3b8; --accent:#10b981; --accent-ink:#042f2e; --accent-2:#38bdf8;
+    --chip:rgba(16,185,129,.10); --chip-line:rgba(16,185,129,.30);
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  [data-theme="light"]{
+    --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9; --nav:rgba(248,250,252,.88);
+    --line:#cbd5e1; --line-hover:#64748b; --ink:#1e293b; --ink-strong:#0f172a;
+    --muted:#475569; --accent:#059669; --accent-ink:#ffffff; --accent-2:#0284c7;
+    --chip:rgba(5,150,105,.09); --chip-line:rgba(5,150,105,.28);
+    --shadow:0 18px 42px rgba(15,23,42,.12);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1100px 600px at 15% -10%,#16213f 0%,var(--bg) 55%);color:var(--ink);
-       font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:940px;margin:0 auto;padding:56px 22px 72px}
-  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-           border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(56,225,200,.06)}
-  h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:20px 0 10px;letter-spacing:-.02em}
-  h1 span{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:clamp(16px,2.1vw,19px);color:#c3d0ea;max-width:64ch;margin:0 0 26px}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 8px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:600;font-size:15px;
-       border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:.18s}
-  .btn.primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#04121c;border-color:transparent}
-  .btn:hover{transform:translateY(-1px)}
-  .stats{display:flex;gap:30px;flex-wrap:wrap;margin:34px 0 6px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stats div strong{display:block;font-size:23px;color:#fff}
-  .stats div span{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
-  h2{font-size:14px;text-transform:uppercase;letter-spacing:.15em;color:var(--dim);margin:52px 0 18px;font-weight:600}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
-  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));border:1px solid var(--line);
-        border-radius:14px;padding:19px 19px 17px;text-decoration:none;color:inherit;transition:.18s;display:block}
-  .card:hover{border-color:#2f4f7f;transform:translateY(-2px)}
-  .card h3{margin:0 0 8px;font-size:17px;color:#fff}
-  .card p{margin:0;font-size:14.5px;color:var(--dim)}
-  .tag{display:inline-block;margin-top:12px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  ol.steps{color:#c3d0ea;padding-left:22px}
-  ol.steps li{margin:7px 0}
-  code{background:#0d1524;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13.5px;color:var(--accent)}
-  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  footer a{color:#c3d0ea}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15.5px/1.6 var(--sans);
+    background-image:radial-gradient(900px 420px at 12% -8%,rgba(16,185,129,.10),transparent 60%),
+                     radial-gradient(700px 360px at 88% -6%,rgba(56,189,248,.07),transparent 58%);
+  }
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Sticky Top Nav */
+  .nav{
+    position:sticky; top:0; z-index:40; backdrop-filter:blur(12px);
+    background:var(--nav); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--ink-strong);letter-spacing:-.02em}
+  .brand-badge{
+    display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;
+    background:var(--accent);color:var(--accent-ink);font:700 13px var(--mono);
+  }
+  .nav-links{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+  .nav-links a{text-decoration:none;transition:.15s}
+  .nav-links a:hover{color:var(--ink-strong)}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;
+  }
+  .icon-btn:hover{border-color:var(--line-hover)}
+  .icon-btn kbd{font:600 11px var(--mono);color:var(--muted);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+  .agent-pill{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+    border:1px solid var(--chip-line);background:var(--chip);color:var(--accent);font-weight:600;font-size:13px;
+  }
+  .agent-pill:hover{filter:brightness(1.08)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+
+  /* Hero */
+  .hero{padding:64px 0 42px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--chip-line);background:var(--chip);color:var(--accent);
+    font:600 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  }
+  h1{
+    margin:18px 0 14px; font-size:clamp(32px,5vw,56px); line-height:1.06;
+    letter-spacing:-.035em; color:var(--ink-strong); max-width:19ch;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(16px,1.9vw,19px);color:var(--muted);max-width:62ch;margin:0 0 26px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;
+    text-decoration:none;font-size:14.5px;font-weight:600;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-strong);transition:.15s;
+  }
+  .btn:hover{border-color:var(--line-hover);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .sub-meta{font:500 12.5px var(--mono);color:var(--muted)}
+
+  /* Stats Bar */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:34px 0 12px;
+  }
+  .stat{background:var(--surface);padding:20px 18px}
+  .stat strong{display:block;font:700 26px/1.15 var(--mono);color:var(--ink-strong)}
+  .stat span{display:block;margin-top:4px;font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+  /* Sections */
+  section{padding:52px 0 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .sec-kicker{font:600 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+  h2{margin:4px 0 0;font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;color:var(--ink-strong)}
+
+  /* Interactive Architecture Canvas */
+  .arch-grid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+  .arch-tabs{display:flex;flex-direction:column;gap:8px}
+  .arch-tab{
+    text-align:left;padding:14px 15px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);transition:.15s;
+  }
+  .arch-tab:hover{border-color:var(--line-hover)}
+  .arch-tab.active{border-color:var(--accent);background:var(--chip)}
+  .arch-tab .layer-num{display:block;font:600 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .arch-tab strong{display:block;font-size:15px;margin-top:2px;color:var(--ink-strong)}
+  .arch-tab small{color:var(--muted);font-size:12.5px}
+  .terminal{
+    border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;
+    display:flex;flex-direction:column;min-height:280px;
+  }
+  .term-bar{
+    display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
+    border-bottom:1px solid var(--line);background:var(--surface-2);font:500 12px var(--mono);color:var(--muted);
+  }
+  .term-body{padding:18px 20px;flex:1}
+  .term-title{font-size:18px;font-weight:700;color:var(--ink-strong);margin:0 0 8px}
+  .term-desc{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .term-code{
+    margin:0;padding:14px 16px;border-radius:9px;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink);font:12.5px/1.65 var(--mono);overflow-x:auto;white-space:pre;
+  }
+  .term-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{font:500 11.5px var(--mono);padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+
+  /* Filter & Search Bar */
+  .controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap}
+  .filter-btn{
+    padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
+    color:var(--muted);font-size:13px;font-weight:600;transition:.15s;
+  }
+  .filter-btn:hover{color:var(--ink-strong);border-color:var(--line-hover)}
+  .filter-btn.active{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .search-input{
+    min-width:230px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font:13.5px var(--sans);
+  }
+  .search-input::placeholder{color:var(--muted)}
+
+  /* Project Grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{
+    text-align:left;display:flex;flex-direction:column;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:18px;transition:.15s;color:inherit;
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .card-cat{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+  .card-arrow{font:600 13px var(--mono);color:var(--muted)}
+  .card h3{margin:0 0 7px;font-size:16.5px;color:var(--ink-strong);letter-spacing:-.01em}
+  .card p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.55}
+  .card-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font:500 11.5px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+
+  /* Audit Offer Card */
+  .audit-box{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:24px;
+    border:1px solid var(--chip-line);background:var(--surface);border-radius:14px;padding:28px;
+  }
+  .audit-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;font-size:14.5px}
+  .audit-list li{display:flex;gap:10px;align-items:flex-start}
+  .audit-list li b{color:var(--accent);font-family:var(--mono)}
+  .audit-cta-panel{
+    border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:20px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .price-tag{font:700 22px var(--mono);color:var(--ink-strong)}
+  .cta-stack{display:flex;flex-direction:column;gap:8px}
+  .cta-stack .btn{justify-content:center}
+
+  /* Footer */
+  footer{
+    margin-top:64px;padding:24px 0 42px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    font:13px var(--mono);color:var(--muted);
+  }
+  footer a{text-decoration:none;color:var(--ink)}
+  footer a:hover{color:var(--accent)}
+
+  /* Drawer & Modals */
+  .backdrop{
+    position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.68);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:flex-end;
+  }
+  .backdrop.open{display:flex}
+  .backdrop.center{align-items:center;justify-content:center;padding:18px}
+  .drawer{
+    width:min(520px,100%);height:100%;background:var(--surface);border-left:1px solid var(--line);
+    padding:26px;overflow-y:auto;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;
+  }
+  .modal{
+    width:min(620px,100%);max-height:86vh;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+    border-bottom:1px solid var(--line);background:var(--surface-2);
+  }
+  .close-btn{
+    width:32px;height:32px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:17px;display:inline-grid;place-items:center;
+  }
+  .cmd-list{overflow-y:auto;max-height:360px;padding:8px}
+  .cmd-item{
+    width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:none;
+    background:transparent;color:var(--ink);display:flex;justify-content:space-between;gap:10px;font-size:14px;
+  }
+  .cmd-item:hover,.cmd-item:focus{background:var(--surface-2)}
+  .cmd-item span:last-child{font:11.5px var(--mono);color:var(--muted)}
+
+  /* Agent Chat */
+  .chat-log{padding:16px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;min-height:240px;max-height:380px}
+  .msg{padding:10px 13px;border-radius:10px;font-size:14px;max-width:90%;line-height:1.5}
+  .msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start}
+  .msg.user{background:var(--chip);border:1px solid var(--chip-line);color:var(--ink-strong);align-self:flex-end}
+  .quick-qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+  .quick-q{
+    font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--bg);color:var(--muted);
+  }
+  .quick-q:hover{color:var(--ink-strong);border-color:var(--accent)}
+  .chat-form{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
+  .chat-form input{flex:1;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+
+  @media (max-width:920px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .arch-grid,.audit-box{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+  }
+  @media (max-width:580px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding-top:42px}
+    .icon-btn .hide-sm{display:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="eyebrow">Principal AI Systems Architect · Enterprise Python &amp; Agent Meshes</span>
-  <h1>Always-on AI systems that <span>work while you sleep</span></h1>
-  <p class="lede">We architect zero-trust, production-grade Python AI infrastructure that runs 24/7 on lean cloud footprints—replacing brittle SaaS sprawl with deterministic, auditable enterprise systems built from real incidents, not tutorials.</p>
 
-  <div class="cta">
-    <a class="btn primary" href="https://amz34.github.io/ai-can-run/">Try AI Can Run →</a>
-    <a class="btn" href="https://github.com/Amz34/selfhosted-agent-stack">Self-Hosted Agent Stack</a>
-    <a class="btn" href="https://github.com/Amz34">GitHub profile</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-badge">AZ</span><span>Aamir Zameer</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#architecture">Architecture</a>
+      <a href="#systems">Systems</a>
+      <a href="#audit">7-Day Audit</a>
+      <a href="https://amz34.github.io/voice-portfolio/">Voice CV</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open command palette"><span class="hide-sm">Search</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">☀/☾</button>
+      <button class="agent-pill" id="agentBtn" type="button" aria-label="Ask my on-device AI agent"><span class="dot"></span>Ask Agent</button>
+    </div>
   </div>
+</header>
 
-  <div class="stats">
-    <div><strong>24/7</strong><span>Agent uptime on free tier</span></div>
-    <div><strong>$0–5</strong><span>Monthly infra cost</span></div>
-    <div><strong>2 OCPU · 12 GB</strong><span>Production envelope</span></div>
-    <div><strong>100%</strong><span>Client-side detection</span></div>
-  </div>
+<main id="top" class="container">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>Zero-Egress · Token-Efficient · Production Verified</span>
+    <h1>Production AI Agents &amp; <em>Sovereign Infra</em></h1>
+    <p class="lede">
+      SAR 50M+ infrastructure delivered. I architect deterministic, auditable AI agent systems that cut token waste, keep confidential data local, and run 24/7 on lean cloud envelopes — not brittle demos.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#audit">Book 7-Day Audit →</a>
+      <button class="btn" id="heroAgentBtn" type="button">Talk to On-Device Agent</button>
+      <a class="btn" href="https://amz34.github.io/voice-portfolio/">Voice Portfolio</a>
+      <a class="btn" href="https://github.com/Amz34">GitHub</a>
+    </div>
+    <div class="sub-meta">Advisory · Recruitment · Executive Training · KSA · UAE · Global</div>
 
-  <h2>Selected work</h2>
-  <div class="grid">
-    <a class="card" href="https://github.com/Amz34/ultra-agentic-rag">
-      <h3>Ultra Agentic RAG</h3>
-      <p>Vectorless, reasoning-based hybrid RAG engine synthesizing hierarchical document trees, knowledge graph mesh, and self-corrective evaluator (CRAG) for zero-hallucination enterprise search.</p>
-      <span class="tag">Python · Hybrid RAG · CRAG</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/aone-teammate-mesh">
-      <h3>Aone Teammate Mesh</h3>
-      <p>Autonomous persistent AI coworker runtime &amp; orchestration mesh with durable SQLite memory, isolated workspaces, P2P delegation, and human-in-the-loop escalation.</p>
-      <span class="tag">Python · Agent Runtime · SQLite</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/mcp-zero-trust-firewall">
-      <h3>MCP Zero-Trust Firewall</h3>
-      <p>Enterprise Zero-Trust MCP proxy and payload-injection firewall. Neutralizes token theft, payload hijacking, and vendor context bloat across Notion, Slack, Jira, and GitHub.</p>
-      <span class="tag">Python · Zero-Trust Security · MCP</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/enterprise-n8n-mesh">
-      <h3>Enterprise n8n Mesh</h3>
-      <p>High-Availability PostgreSQL 16, Redis 7 Queue Mode, decoupled workers, Apify integration, and SRE observability for resilient enterprise workflow orchestration.</p>
-      <span class="tag">Python · HA Queue Mode · SRE</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/infra-purge-debugger">
-      <h3>Infra Purge Debugger</h3>
-      <p>Enterprise AI code debugger, Headless Chromium CDP probe, and AST infra purge verifier for automated root-cause diagnostics.</p>
-      <span class="tag">Python · Headless Chromium · AST</span>
-    </a>
-    <a class="card" href="https://amz34.github.io/talentproof-protocol/">
-      <h3>TalentProof Protocol</h3>
-      <p>Sovereign 2-way developer proof attestation, anti-AI-spam gatekeeper, and test-locked USD milestone escrow kernel. Replaces 20-30% recruitment agency margins with deterministic code verification.</p>
-      <span class="tag">Live Web App &amp; Protocol · PWA</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/enterprise-cloud-ai-coe">
-      <h3>Enterprise Cloud &amp; AI CoE</h3>
-      <p>Production reference architecture, IaC &amp; sovereign MLOps lakehouse for KSA industrial operations (Aramco/SABIC aligned). Zero-SPOF OCI landing zones, Redpanda streaming, and in-Kingdom RAG fabric.</p>
-      <span class="tag">Cloud &amp; Sovereign AI · KSA</span>
-    </a>
-    <a class="card" href="https://amz34.github.io/rekit/">
-      <h3>rekit — Static Analysis &amp; MCP</h3>
-      <p>Read-only static analysis CLI and Model Context Protocol (MCP) server: file triage, IOC extraction, strings, disassembly, and headless Ghidra decompilation.</p>
-      <span class="tag">Security &amp; MCP · Live Docs</span>
-    </a>
-    <a class="card" href="https://amz34.github.io/ai-can-run/">
-      <h3>AI Can Run</h3>
-      <p>Browser-side hardware detection that tells you which open models your own machine can run — chat, coding, image and video, ranked by real VRAM math.</p>
-      <span class="tag">Live tool · no install</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/selfhosted-agent-stack">
-      <h3>Self-Hosted Agent Stack</h3>
-      <p>The operational playbook for a 24/7 agent on a free ARM box: watchdogs, zram tuning, stray-process reaping, crash recovery and the lessons that cost a real outage.</p>
-      <span class="tag">Infrastructure · bash + python</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/linkedin-autopilot">
-      <h3>LinkedIn Autopilot</h3>
-      <p>AI drafts your posts, you approve, it publishes — approvals stay in the loop, content stays local-first and free of SaaS fees.</p>
-      <span class="tag">Content automation</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/multi-agent-research-pipeline">
-      <h3>Multi-Agent Research Pipeline</h3>
-      <p>Crashproof multi-agent orchestration: researchers, reviewers and writers with resumable state, so a failure at step 9 does not restart the job.</p>
-      <span class="tag">Agent engineering</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/hermes-slack-agents">
-      <h3>Hermes Slack Agents</h3>
-      <p>One gateway, per-client agents: every client gets an isolated bot and isolated memory, self-hosted, no per-seat fees.</p>
-      <span class="tag">Multi-tenant ops</span>
-    </a>
-    <a class="card" href="https://amz34.github.io/voice-portfolio/">
-      <h3>Voice Portfolio</h3>
-      <p>A talking portfolio: the page answers out loud. On-device browser voice agent in English and Arabic editions, with a voice CV, a video CV and a downloadable CV — no backend.</p>
-      <span class="tag">Live demo · voice AI</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/sovereign-agent-swarm">
-      <h3>Sovereign Agent Swarm</h3>
-      <p>Autonomous multi-agent dialectic consensus mesh. Features 4 specialized personas (Strategist, Systems SRE, Red-Team Adversary with VETO authority, and Chief Architect) executing zero-human token deliberations.</p>
-      <span class="tag">Agent Swarms · Red-Team Security · Formal Consensus</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/deep-research-engine">
-      <h3>Autonomous Deep Research Engine</h3>
-      <p>Self-directed technical intelligence engine crawling live Hacker News and arXiv signals to synthesize publication-grade systems whitepapers with formal proofs and Mermaid topologies.</p>
-      <span class="tag">AI Research · Systems Architecture · Gemini 2.5 Flash</span>
-    </a>
-    <a class="card" href="https://github.com/Amz34/leetcode-solutions">
-      <h3>Algorithmic Vault &amp; LeetCode Fleet</h3>
-      <p>Autonomous 24/7 stealth Chromium sync &amp; polyglot algorithmic engine (Python, Rust, C++). Real-time testbench execution, unbreakable daily streak and automated portfolio metrics.</p>
-      <span class="tag">Algorithms · Python · Rust · C++</span>
-    </a>
-  </div>
+    <div class="stats" aria-label="Key engineering metrics">
+      <div class="stat"><strong data-count="50" data-prefix="SAR " data-suffix="M+">SAR 50M+</strong><span>Infra delivered</span></div>
+      <div class="stat"><strong data-count="17">17</strong><span>Production systems</span></div>
+      <div class="stat"><strong data-count="0">0</strong><span>Outbound data leaks</span></div>
+      <div class="stat"><strong data-count="24" data-suffix="/7">24/7</strong><span>Autonomous uptime</span></div>
+    </div>
+  </section>
 
-  <h2>How I work</h2>
-  <ol class="steps">
-    <li>Measure first — RSS, disk, latency, cost. No optimisation without a before number.</li>
-    <li>Stay inside the free tier, because the free tier is the whole advantage.</li>
-    <li>Make it recover itself — watchdogs, health checks, idempotent scripts, tested restores.</li>
-    <li>Two languages only: the server speaks bash and Python; the client-facing layer stays simple.</li>
-  </ol>
+  <!-- Interactive System Design Architecture Explorer -->
+  <section id="architecture">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">System Design Topology</div>
+        <h2>How the Stack Runs in Production</h2>
+      </div>
+      <div class="sub-meta">Click any layer to inspect guardrails &amp; runtime spec</div>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-tabs" role="tablist" aria-label="Architecture layers" id="archTabs"></div>
+      <div class="terminal" role="tabpanel" id="archPanel">
+        <div class="term-bar">
+          <span id="termPath">layer-01 // sovereign-boundary.spec</span>
+          <span>status: verified</span>
+        </div>
+        <div class="term-body">
+          <h3 class="term-title" id="termTitle"></h3>
+          <p class="term-desc" id="termDesc"></p>
+          <pre class="term-code" id="termCode"></pre>
+          <div class="term-tags" id="termTags"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Contact &amp; Talent Requisitions</h2>
-  <p class="lede">Open to enterprise AI architecture advisory, custom multi-agent mesh deployments, and sourcing elite engineering contractors worldwide.<br>
-    Fastest route: 💬 <b><a href="https://t.me/AzGem_Bot" style="color:#38e1c8">Telegram Instant Requisition (@AzGem_Bot)</a></b> or DM on <a href="https://www.linkedin.com/in/aamirzameer" style="color:#38e1c8">LinkedIn</a>.</p>
+  <!-- Filterable Production Systems Showcase -->
+  <section id="systems">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Selected Work · Interactive</div>
+        <h2>17 Production Systems &amp; Open-Source Tools</h2>
+      </div>
+      <div class="sub-meta" id="resultCount">Showing 17 systems</div>
+    </div>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filter systems by domain" id="filterGroup">
+        <button class="filter-btn active" data-cat="all" type="button">All (17)</button>
+        <button class="filter-btn" data-cat="agents" type="button">AI Agents</button>
+        <button class="filter-btn" data-cat="security" type="button">Security &amp; MCP</button>
+        <button class="filter-btn" data-cat="infra" type="button">Cloud &amp; Infra</button>
+        <button class="filter-btn" data-cat="demos" type="button">Live Demos</button>
+      </div>
+      <input class="search-input" id="searchBox" type="search" placeholder="Filter by keyword, Python, RAG, MCP..." aria-label="Search systems">
+    </div>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <!-- 7-Day Audit Conversion Offer -->
+  <section id="audit">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Fixed-Scope Diagnostic</div>
+        <h2>7-Day Sovereign AI &amp; Agent Reliability Audit</h2>
+      </div>
+    </div>
+    <div class="audit-box">
+      <div>
+        <p style="margin:0;color:var(--muted)">Built for KSA/UAE enterprises blocking cloud AI on compliance, and global engineering teams watching agent token bills and silent failures climb.</p>
+        <ul class="audit-list">
+          <li><b>01</b><span>Map data boundaries, outbound egress leaks, and zero-trust isolation gaps using <code>zeroegress</code> patterns.</span></li>
+          <li><b>02</b><span>Pinpoint redundant tool schemas and KV cache busts inflating inference cost using <code>mcp-router</code> &amp; <code>akv-cache-engine</code>.</span></li>
+          <li><b>03</b><span>Deliver fail-closed circuit breakers, rollback-safe execution gates, and a concrete executive rollout roadmap.</span></li>
+          <li><b>04</b><span>Zero lock-in: runnable architecture specs, verified checks, and implementation-ready code.</span></li>
+        </ul>
+      </div>
+      <div class="audit-cta-panel">
+        <div>
+          <div class="sec-kicker">Fast-Close Sprint</div>
+          <div class="price-tag">SAR 5,500–13,000</div>
+          <div class="sub-meta" style="margin-top:4px">$1,500–$3,500 USD · Fixed 7-day scope</div>
+        </div>
+        <div class="cta-stack">
+          <a class="btn primary" href="https://t.me/AzGem_Bot">Start via Telegram (@AzGem_Bot) →</a>
+          <a class="btn" href="https://www.linkedin.com/in/aamirzameer">DM "AUDIT" on LinkedIn</a>
+          <a class="btn" href="https://amz34.github.io/voice-portfolio/">Open Voice CV (EN / العربية)</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <span>© <span id="y">2026</span> Aamir Zameer · Built from real incidents, not tutorials.</span>
-    <span><a href="https://github.com/Amz34">GitHub</a> · <a href="https://leetcode.com/u/amz34/">LeetCode</a> · <a href="https://amz34.github.io/ai-can-run/">AI Can Run</a></span>
+    <span>© 2026 Aamir Zameer · Built from real incidents, not tutorials.</span>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="https://github.com/Amz34">GitHub</a>
+      <a href="https://www.linkedin.com/in/aamirzameer">LinkedIn</a>
+      <a href="https://amz34.github.io/ai-can-run/">AI Can Run</a>
+      <a href="https://amz34.github.io/voice-portfolio/">Voice Portfolio</a>
+    </div>
   </footer>
+</main>
+
+<!-- Slide-Over Architecture Drawer -->
+<div class="backdrop" id="drawerBackdrop" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <div class="sec-kicker" id="drawerCat">SYSTEM SPEC</div>
+        <h3 id="drawerTitle" style="margin:4px 0 0;font-size:22px;color:var(--ink-strong)"></h3>
+      </div>
+      <button class="close-btn" id="drawerClose" type="button" aria-label="Close drawer">×</button>
+    </div>
+    <p id="drawerDesc" style="margin:0;color:var(--muted);font-size:15px"></p>
+    <div>
+      <div class="sec-kicker" style="margin-bottom:8px">Architecture Highlights</div>
+      <pre class="term-code" id="drawerArch"></pre>
+    </div>
+    <div class="term-tags" id="drawerTags"></div>
+    <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" id="drawerLink" href="#" target="_blank" rel="noopener">Open Repository / Live Demo →</a>
+      <a class="btn" href="https://t.me/AzGem_Bot">Request Similar Build</a>
+    </div>
+  </aside>
 </div>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+<!-- Command Palette (Cmd/Ctrl + K) -->
+<div class="backdrop center" id="cmdBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-head">
+      <input id="cmdInput" type="search" placeholder="Jump to any system, audit, voice agent, or theme..." style="flex:1;background:transparent;border:none;color:var(--ink-strong);font-size:15px;outline:none">
+      <button class="close-btn" id="cmdClose" type="button" aria-label="Close command palette">×</button>
+    </div>
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<!-- On-Device Interactive Q&A Agent Modal -->
+<div class="backdrop center" id="agentBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="On-device Q&amp;A agent">
+    <div class="modal-head">
+      <div>
+        <strong style="color:var(--ink-strong)">Aamir's On-Device Agent</strong>
+        <div class="sub-meta">Zero backend · Grounded in live portfolio specs</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="icon-btn" id="voiceOutToggle" type="button" title="Toggle spoken answers">🔊 On</button>
+        <button class="close-btn" id="agentClose" type="button" aria-label="Close agent">×</button>
+      </div>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg bot">Ask anything about my Sovereign AI architecture, zero-egress security, token cost reduction, SAR 50M+ delivery record, or the 7-Day Audit. Answers run 100% locally in your browser.</div>
+    </div>
+    <div class="quick-qs">
+      <button class="quick-q" type="button" data-q="What is the 7-Day Audit?">7-Day Audit?</button>
+      <button class="quick-q" type="button" data-q="How do you prevent data leaks?">Zero-Egress?</button>
+      <button class="quick-q" type="button" data-q="How do you cut AI token spend?">Token Spend?</button>
+      <button class="quick-q" type="button" data-q="How do I contact you?">Contact?</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <button class="icon-btn" id="micBtn" type="button" aria-label="Speak question">🎤</button>
+      <input id="chatInput" type="text" placeholder="Ask a question..." autocomplete="off">
+      <button class="btn primary" style="padding:8px 14px" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const ARCH_LAYERS = [
+  {
+    num:"Layer 01", title:"Sovereign Zero-Egress Boundary", sub:"Local vaults & outbound isolation",
+    path:"layer-01 // zeroegress-boundary.spec",
+    desc:"Confidential enterprise documents (legal contracts, BOQs, safety logs, finance packs) never leave your perimeter. Every runtime call passes a deterministic socket-level egress check before execution.",
+    code:"[Client Docs] -> [Sensitivity Gate] -> [Encrypted Local Vault]\n                                           |\n                  outbound BLOCKED <-------+-------> [Audit Log]",
+    tags:["Zero-Egress","Local Vaults","Compliance-Ready","KSA / UAE"]
+  },
+  {
+    num:"Layer 02", title:"On-Demand MCP & Agent Runtime", sub:"Cut bloat, pin KV caches",
+    path:"layer-02 // mcp-router-runtime.spec",
+    desc:"Instead of stuffing 30+ MCP tool schemas into every turn, mcp-router lazy-loads only the exact tool needed and pins static prefixes so KV cache hit rates stay predictable.",
+    code:"[User Task] -> [mcp-router (<1ms)] -> [Minimal Tool Schema]\n                                            |\n[Static Prefix Pin] -> [AKV Cache Hit] -> [Deterministic Output]",
+    tags:["MCP Router","AKV Cache","Sub-ms Dispatch","Token Control"]
+  },
+  {
+    num:"Layer 03", title:"Fail-Closed Reliability Gates", sub:"Circuit breakers & rollback contracts",
+    path:"layer-03 // reliability-gates.spec",
+    desc:"Every external write passes schema validation, retry ceilings, deduplication checks, and structured audit telemetry. Failures halt loudly with atomic rollback — never silent corruption.",
+    code:"[Draft/Action] -> [Pre-Flight Gate] --(PASS)--> [Execute + Receipt]\n                        |\n                     (FAIL) -> [Block + Audit Event + Alert]",
+    tags:["Fail-Closed","Idempotent","Rollback-Safe","Observability"]
+  },
+  {
+    num:"Layer 04", title:"Lean 24/7 Autonomous Ops", sub:"2 OCPU · 12 GB ARM envelope",
+    path:"layer-04 // lean-ops-envelope.spec",
+    desc:"Self-hosted watchdogs, zram tuning, stray-process reaping, and cron isolation keep the whole production fleet resilient 24/7 on a single lean ARM node.",
+    code:"[systemd + smart-cron-runner] -> [Bounded Timeouts + Nice]\n            |\n[Health Watchdog] -> [Auto-Recover] -> [Telegram Alert]",
+    tags:["Oracle ARM","Systemd","Watchdogs","$0-5/mo"]
+  }
+];
+
+const PROJECTS = [
+  {title:"Ultra Agentic RAG",cat:"agents",desc:"Vectorless, reasoning-based hybrid RAG synthesizing hierarchical document trees, knowledge graph mesh, and self-corrective evaluation (CRAG).",tags:["Python","Hybrid RAG","CRAG"],url:"https://github.com/Amz34/ultra-agentic-rag",arch:"Query -> Tree Index + KG Mesh -> CRAG Evaluator -> Grounded Answer"},
+  {title:"Aone Teammate Mesh",cat:"agents",desc:"Persistent AI coworker runtime with durable SQLite memory, isolated workspaces, P2P delegation, and human-in-the-loop escalation.",tags:["Python","Agent Runtime","SQLite"],url:"https://github.com/Amz34/aone-teammate-mesh",arch:"Gateway -> Isolated Worker -> SQLite Memory -> Human Gate"},
+  {title:"MCP Zero-Trust Firewall",cat:"security",desc:"Zero-trust MCP proxy and payload-injection firewall blocking token theft, hijacking, and context bloat across Notion, Slack, Jira, and GitHub.",tags:["Python","Zero-Trust","MCP"],url:"https://github.com/Amz34/mcp-zero-trust-firewall",arch:"Agent -> Policy Proxy -> Payload Sanitizer -> Scoped MCP Server"},
+  {title:"Enterprise n8n Mesh",cat:"infra",desc:"HA PostgreSQL 16, Redis 7 Queue Mode, decoupled workers, and SRE observability for resilient enterprise workflow orchestration.",tags:["PostgreSQL","Redis 7","SRE"],url:"https://github.com/Amz34/enterprise-n8n-mesh",arch:"Webhook -> n8n Main -> Redis Queue -> Decoupled Workers -> Postgres"},
+  {title:"Infra Purge Debugger",cat:"infra",desc:"AI code debugger, headless Chromium CDP probe, and AST purge verifier for automated root-cause diagnostics.",tags:["Python","CDP","AST"],url:"https://github.com/Amz34/infra-purge-debugger",arch:"Error Signal -> AST Scan -> CDP Probe -> Verified Patch"},
+  {title:"TalentProof Protocol",cat:"demos",desc:"Sovereign 2-way developer proof attestation, anti-AI-spam gatekeeper, and test-locked milestone escrow kernel.",tags:["Live PWA","Protocol","Escrow"],url:"https://amz34.github.io/talentproof-protocol/",arch:"Repo Commit -> Entropy/Test Proof -> Bilateral Match -> Escrow"},
+  {title:"Enterprise Cloud & AI CoE",cat:"infra",desc:"Reference architecture, IaC, and sovereign MLOps lakehouse aligned with KSA industrial operations (OCI, Redpanda, in-Kingdom RAG).",tags:["Cloud","Sovereign AI","KSA"],url:"https://github.com/Amz34/enterprise-cloud-ai-coe",arch:"IoT Sensors -> Redpanda -> OCI Landing Zone -> Local RAG"},
+  {title:"rekit — Static Analysis & MCP",cat:"security",desc:"Read-only static analysis CLI and MCP server for file triage, IOC extraction, strings, disassembly, and headless Ghidra decompilation.",tags:["Security","MCP","Live Docs"],url:"https://amz34.github.io/rekit/",arch:"Binary/APK -> Read-Only Triage -> IOCs/YARA -> Structured JSON"},
+  {title:"AI Can Run",cat:"demos",desc:"100% browser-side hardware detection ranking which open LLMs, coding, image, and video models your exact machine can run.",tags:["Live Tool","No Install","VRAM Math"],url:"https://amz34.github.io/ai-can-run/",arch:"Browser GPU Probe -> VRAM Math Engine -> Ranked Model List"},
+  {title:"Self-Hosted Agent Stack",cat:"infra",desc:"Battle-tested playbook for 24/7 autonomous agents on a free ARM box: watchdogs, zram tuning, zombie reaping, and recovery.",tags:["Linux","Bash","Python"],url:"https://github.com/Amz34/selfhosted-agent-stack",arch:"ARM Node -> zram + Watchdog -> Process Reaper -> Auto-Heal"},
+  {title:"LinkedIn Autopilot",cat:"agents",desc:"Enterprise QA gate, 4/day anti-cannibalization ledger, 30-day dedup, mobile PDF carousel builder, and human-in-the-loop publishing.",tags:["Automation","QA Gate","PDF"],url:"https://github.com/Amz34/linkedin-autopilot",arch:"Draft -> QA Gate (4/day, 180m) -> Native PDF -> First Comment"},
+  {title:"Multi-Agent Research Pipeline",cat:"agents",desc:"Crashproof multi-agent orchestration for researchers, reviewers, and writers with resumable state at every step.",tags:["Agents","Checkpointing","LaTeX"],url:"https://github.com/Amz34/multi-agent-research-pipeline",arch:"Signals -> Checkpointed Swarm -> Grounded Citations -> PDF"},
+  {title:"Hermes Slack Agents",cat:"infra",desc:"Single gateway, per-client isolated bots and isolated memory — self-hosted with zero per-seat SaaS fees.",tags:["Multi-Tenant","Self-Hosted"],url:"https://github.com/Amz34/hermes-slack-agents",arch:"Gateway -> Tenant Router -> Isolated Memory -> Channel Reply"},
+  {title:"Voice Portfolio",cat:"demos",desc:"A talking portfolio answering out loud in English and Arabic with Voice CV, Video CV, and downloadable CV — zero backend.",tags:["Live Demo","Voice AI","EN/AR"],url:"https://amz34.github.io/voice-portfolio/",arch:"Web Speech STT -> Local Grounded KB -> Browser TTS Reply"},
+  {title:"Sovereign Agent Swarm",cat:"security",desc:"4-persona dialectic consensus mesh (Strategist, SRE, Red-Team Adversary with VETO, Chief Architect) for high-stakes decisions.",tags:["Swarms","Red-Team","VETO"],url:"https://github.com/Amz34/sovereign-agent-swarm",arch:"Proposal -> 4-Persona Debate -> Red-Team VETO -> Signed Verdict"},
+  {title:"Autonomous Deep Research Engine",cat:"agents",desc:"Crawls live Hacker News and arXiv signals to synthesize grounded systems whitepapers with formal diagrams and PDFs.",tags:["Research","arXiv","PDF"],url:"https://github.com/Amz34/deep-research-engine",arch:"arXiv/HN -> Synthesis -> Citation Verify -> LaTeX PDF"},
+  {title:"Algorithmic Vault & LeetCode Fleet",cat:"infra",desc:"Autonomous polyglot algorithmic engine (Python, Rust, C++) with real-time testbench execution and verified streak metrics.",tags:["Python","Rust","C++"],url:"https://github.com/Amz34/leetcode-solutions",arch:"Problem -> Polyglot Solver -> Testbench -> Verified Commit"}
+];
+
+// Theme toggle
+const root = document.documentElement;
+const savedTheme = localStorage.getItem("az_theme");
+if (savedTheme) root.setAttribute("data-theme", savedTheme);
+document.getElementById("themeBtn").onclick = () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("az_theme", next);
+};
+
+// Animated count-up metrics
+document.querySelectorAll("[data-count]").forEach(el => {
+  const target = parseInt(el.dataset.count, 10);
+  const pre = el.dataset.prefix || "";
+  const suf = el.dataset.suffix || "";
+  if (target === 0) { el.textContent = pre + "0" + suf; return; }
+  let cur = 0; const step = Math.max(1, Math.ceil(target / 24));
+  const timer = setInterval(() => {
+    cur += step;
+    if (cur >= target) { el.textContent = pre + target + suf; clearInterval(timer); }
+    else el.textContent = pre + cur + suf;
+  }, 24);
+});
+
+// Architecture Explorer
+const archTabs = document.getElementById("archTabs");
+function selectLayer(idx) {
+  const l = ARCH_LAYERS[idx];
+  document.querySelectorAll(".arch-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+  document.getElementById("termPath").textContent = l.path;
+  document.getElementById("termTitle").textContent = l.title;
+  document.getElementById("termDesc").textContent = l.desc;
+  document.getElementById("termCode").textContent = l.code;
+  document.getElementById("termTags").innerHTML = l.tags.map(t => `<span class="pill">${t}</span>`).join("");
+}
+ARCH_LAYERS.forEach((l, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "arch-tab";
+  b.innerHTML = `<span class="layer-num">${l.num}</span><strong>${l.title}</strong><small>${l.sub}</small>`;
+  b.onclick = () => selectLayer(i);
+  archTabs.appendChild(b);
+});
+selectLayer(0);
+
+// Render & filter projects
+let activeCat = "all";
+const grid = document.getElementById("projectGrid");
+const resultCount = document.getElementById("resultCount");
+const searchBox = document.getElementById("searchBox");
+
+function renderProjects() {
+  const q = searchBox.value.trim().toLowerCase();
+  const list = PROJECTS.filter(p => {
+    const okCat = activeCat === "all" || p.cat === activeCat;
+    const okQ = !q || (p.title + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  resultCount.textContent = `Showing ${list.length} system${list.length === 1 ? "" : "s"}`;
+  grid.innerHTML = "";
+  list.forEach(p => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "card";
+    btn.innerHTML = `
+      <div>
+        <div class="card-top"><span class="card-cat">${p.cat}</span><span class="card-arrow">↗</span></div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </div>
+      <div class="card-foot"><span>${p.tags.join(" · ")}</span><span>Spec</span></div>`;
+    btn.onclick = () => openDrawer(p);
+    grid.appendChild(btn);
+  });
+}
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active"); activeCat = btn.dataset.cat; renderProjects();
+  };
+});
+searchBox.oninput = renderProjects;
+renderProjects();
+
+// Drawer
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+function openDrawer(p) {
+  document.getElementById("drawerCat").textContent = p.cat.toUpperCase() + " // ARCHITECTURE SPEC";
+  document.getElementById("drawerTitle").textContent = p.title;
+  document.getElementById("drawerDesc").textContent = p.desc;
+  document.getElementById("drawerArch").textContent = p.arch;
+  document.getElementById("drawerTags").innerHTML = p.tags.map(t => `<span class="pill">${t}</span>`).join("");
+  document.getElementById("drawerLink").href = p.url;
+  drawerBackdrop.classList.add("open"); drawerBackdrop.setAttribute("aria-hidden", "false");
+}
+const closeDrawer = () => { drawerBackdrop.classList.remove("open"); drawerBackdrop.setAttribute("aria-hidden", "true"); };
+document.getElementById("drawerClose").onclick = closeDrawer;
+drawerBackdrop.onclick = e => { if (e.target === drawerBackdrop) closeDrawer(); };
+
+// Command Palette
+const cmdBackdrop = document.getElementById("cmdBackdrop");
+const cmdInput = document.getElementById("cmdInput");
+const cmdList = document.getElementById("cmdList");
+const cmdActions = [
+  {label:"Ask On-Device Agent (Voice/Text)",meta:"modal",run:() => openAgent()},
+  {label:"Book 7-Day Sovereign AI Audit",meta:"offer",run:() => location.hash="#audit"},
+  {label:"Toggle Dark / Light Theme",meta:"ui",run:() => document.getElementById("themeBtn").click()},
+  {label:"Open Voice Portfolio (EN / العربية)",meta:"demo",run:() => window.open("https://amz34.github.io/voice-portfolio/","_blank")},
+  ...PROJECTS.map(p => ({label:p.title,meta:p.cat,run:() => openDrawer(p)}))
+];
+function renderCmd() {
+  const q = cmdInput.value.trim().toLowerCase();
+  const items = cmdActions.filter(a => !q || (a.label + " " + a.meta).toLowerCase().includes(q));
+  cmdList.innerHTML = "";
+  items.forEach(a => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "cmd-item";
+    b.innerHTML = `<span>${a.label}</span><span>${a.meta}</span>`;
+    b.onclick = () => { closeCmd(); a.run(); };
+    cmdList.appendChild(b);
+  });
+}
+function openCmd() { cmdBackdrop.classList.add("open"); cmdBackdrop.setAttribute("aria-hidden", "false"); cmdInput.value = ""; renderCmd(); cmdInput.focus(); }
+const closeCmd = () => { cmdBackdrop.classList.remove("open"); cmdBackdrop.setAttribute("aria-hidden", "true"); };
+document.getElementById("cmdBtn").onclick = openCmd;
+document.getElementById("cmdClose").onclick = closeCmd;
+cmdBackdrop.onclick = e => { if (e.target === cmdBackdrop) closeCmd(); };
+cmdInput.oninput = renderCmd;
+
+// On-Device Grounded Q&A Agent (Voice + Text)
+const agentBackdrop = document.getElementById("agentBackdrop");
+const chatLog = document.getElementById("chatLog");
+const chatInput = document.getElementById("chatInput");
+let speakOn = true;
+document.getElementById("voiceOutToggle").onclick = e => {
+  speakOn = !speakOn; e.target.textContent = speakOn ? "🔊 On" : "🔇 Off";
+  if (!speakOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+};
+function openAgent() { agentBackdrop.classList.add("open"); agentBackdrop.setAttribute("aria-hidden", "false"); chatInput.focus(); }
+const closeAgent = () => { agentBackdrop.classList.remove("open"); agentBackdrop.setAttribute("aria-hidden", "true"); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+document.getElementById("agentBtn").onclick = openAgent;
+document.getElementById("heroAgentBtn").onclick = openAgent;
+document.getElementById("agentClose").onclick = closeAgent;
+agentBackdrop.onclick = e => { if (e.target === agentBackdrop) closeAgent(); };
+
+function replyFor(raw) {
+  const q = raw.toLowerCase();
+  if (/audit|price|cost|sar|usd|book|hire/.test(q)) return "The 7-Day Sovereign AI & Agent Reliability Audit is a fixed-scope sprint (SAR 5,500–13,000 / $1,500–$3,500). It covers zero-egress security, token cost reduction, and fail-closed circuit breakers. Message @AzGem_Bot on Telegram or DM 'AUDIT' on LinkedIn to start.";
+  if (/leak|zero|egress|privacy|security|ksa|saudi|uae/.test(q)) return "ZeroEgress keeps confidential PDFs, contracts, and logs strictly inside your local or VPC perimeter using socket-level outbound isolation, encrypted vaults, and auditable verification logs — built for KSA/UAE enterprise compliance.";
+  if (/token|bill|spend|cache|mcp|router|cost/.test(q)) return "Token bills spike when agents inject 30+ MCP tool schemas every turn. mcp-router lazy-loads only the exact tool needed and akv-cache-engine pins static prefixes to protect KV cache hit rates.";
+  if (/voice|arabic|cv|resume/.test(q)) return "My full bilingual English & Arabic Voice Portfolio with Voice CV and Video CV is live at amz34.github.io/voice-portfolio/ — zero backend required.";
+  if (/contact|telegram|linkedin|email|reach/.test(q)) return "Fastest route: Telegram @AzGem_Bot, or DM 'AUDIT' on LinkedIn (linkedin.com/in/aamirzameer). Response within 24 hours.";
+  return "I have delivered SAR 50M+ in infrastructure and built 17 production AI/security systems including Ultra Agentic RAG, ZeroEgress, MCP Zero-Trust Firewall, and Enterprise n8n Mesh. Ask about the 7-Day Audit, zero-egress security, token spend, or how to contact me.";
+}
+function addMsg(text, who) {
+  const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text;
+  chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight;
+  if (who === "bot" && speakOn && "speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } catch (_) {}
+  }
+}
+document.getElementById("chatForm").onsubmit = e => {
+  e.preventDefault();
+  const v = chatInput.value.trim(); if (!v) return;
+  addMsg(v, "user"); chatInput.value = "";
+  setTimeout(() => addMsg(replyFor(v), "bot"), 140);
+};
+document.querySelectorAll(".quick-q").forEach(b => {
+  b.onclick = () => { const q = b.dataset.q; addMsg(q, "user"); setTimeout(() => addMsg(replyFor(q), "bot"), 140); };
+});
+document.getElementById("micBtn").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { addMsg("Voice input is unavailable in this browser — type your question instead.", "bot"); return; }
+  const rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
+  rec.onresult = ev => { const t = ev.results[0][0].transcript; addMsg(t, "user"); addMsg(replyFor(t), "bot"); };
+  rec.start();
+};
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
+  if (e.key === "Escape") { closeDrawer(); closeCmd(); closeAgent(); }
+});
+</script>
 </body>
 </html>
