@@ -141,7 +141,12 @@
   .term-code{
     margin:0;padding:14px 16px;border-radius:9px;border:1px solid var(--line);
     background:var(--bg);color:var(--ink);font:12.5px/1.65 var(--mono);overflow-x:auto;white-space:pre;
+    direction:ltr;text-align:left;
   }
+  .stat strong, code{direction:ltr;unicode-bidi:embed;display:inline-block}
+  .stat strong{display:block}
+  [dir="rtl"] .arch-tab,[dir="rtl"] .card,[dir="rtl"] .cmd-item{text-align:right}
+  [dir="rtl"] .drawer{border-left:none;border-right:1px solid var(--line)}
   .term-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .pill{font:500 11.5px var(--mono);padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 
@@ -270,7 +275,7 @@
       <a href="https://amz34.github.io/voice-portfolio/" data-i18n="nav_voice">Voice CV</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open command palette"><span class="hide-sm">Search</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="cmdBtn" type="button" aria-label="Open command palette"><span class="hide-sm" data-i18n="nav_search">Search</span><kbd>⌘K</kbd></button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language to Arabic">العربية</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">☀/☾</button>
       <button class="agent-pill" id="agentBtn" type="button" aria-label="Ask my on-device AI agent"><span class="dot"></span><span data-i18n="ask_agent">Ask Agent</span></button>
@@ -338,11 +343,11 @@
     </div>
     <div class="controls">
       <div class="filters" role="group" aria-label="Filter systems by domain" id="filterGroup">
-        <button class="filter-btn active" data-cat="all" type="button">All (17)</button>
-        <button class="filter-btn" data-cat="agents" type="button">AI Agents</button>
-        <button class="filter-btn" data-cat="security" type="button">Security &amp; MCP</button>
-        <button class="filter-btn" data-cat="infra" type="button">Cloud &amp; Infra</button>
-        <button class="filter-btn" data-cat="demos" type="button">Live Demos</button>
+        <button class="filter-btn active" data-cat="all" data-i18n="f_all" type="button">All (17)</button>
+        <button class="filter-btn" data-cat="agents" data-i18n="f_agents" type="button">AI Agents</button>
+        <button class="filter-btn" data-cat="security" data-i18n="f_security" type="button">Security &amp; MCP</button>
+        <button class="filter-btn" data-cat="infra" data-i18n="f_infra" type="button">Cloud &amp; Infra</button>
+        <button class="filter-btn" data-cat="demos" data-i18n="f_demos" type="button">Live Demos</button>
       </div>
       <input class="search-input" id="searchBox" type="search" placeholder="Filter by keyword, Python, RAG, MCP..." aria-label="Search systems">
     </div>
@@ -384,12 +389,12 @@
   </section>
 
   <footer>
-    <span>© 2026 Aamir Zameer · Built from real incidents, not tutorials.</span>
+    <span data-i18n="footer_copy">© 2026 Aamir Zameer · Built from real incidents, not tutorials.</span>
     <div style="display:flex;gap:16px;flex-wrap:wrap">
       <a href="https://github.com/Amz34">GitHub</a>
-      <a href="https://www.linkedin.com/in/aamirzameer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/aamirzameer" data-i18n="ft_li">LinkedIn</a>
       <a href="https://amz34.github.io/ai-can-run/">AI Can Run</a>
-      <a href="https://amz34.github.io/voice-portfolio/">Voice Portfolio</a>
+      <a href="https://amz34.github.io/voice-portfolio/" data-i18n="ft_vp">Voice Portfolio</a>
     </div>
   </footer>
 </main>
@@ -406,13 +411,13 @@
     </div>
     <p id="drawerDesc" style="margin:0;color:var(--muted);font-size:15px"></p>
     <div>
-      <div class="sec-kicker" style="margin-bottom:8px">Architecture Highlights</div>
+      <div class="sec-kicker" style="margin-bottom:8px" data-i18n="drawer_arch_lbl">Architecture Highlights</div>
       <pre class="term-code" id="drawerArch"></pre>
     </div>
     <div class="term-tags" id="drawerTags"></div>
     <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn primary" id="drawerLink" href="#" target="_blank" rel="noopener">Open Repository / Live Demo →</a>
-      <a class="btn" href="https://t.me/AzGem_Bot">Request Similar Build</a>
+      <a class="btn primary" id="drawerLink" href="#" target="_blank" rel="noopener" data-i18n="drawer_open">Open Repository / Live Demo →</a>
+      <a class="btn" href="https://t.me/AzGem_Bot" data-i18n="drawer_req">Request Similar Build</a>
     </div>
   </aside>
 </div>
@@ -433,8 +438,8 @@
   <div class="modal" role="dialog" aria-modal="true" aria-label="On-device Q&amp;A agent">
     <div class="modal-head">
       <div>
-        <strong style="color:var(--ink-strong)">Aamir's On-Device Agent</strong>
-        <div class="sub-meta">Zero backend · Grounded in live portfolio specs</div>
+        <strong style="color:var(--ink-strong)" data-i18n="agent_title">Aamir's On-Device Agent</strong>
+        <div class="sub-meta" data-i18n="agent_sub">Zero backend · Grounded in live portfolio specs</div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <button class="icon-btn" id="voiceOutToggle" type="button" title="Toggle spoken answers">🔊 On</button>
@@ -442,18 +447,18 @@
       </div>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="msg bot">Ask anything about my Sovereign AI architecture, zero-egress security, token cost reduction, SAR 50M+ delivery record, or the 7-Day Audit. Answers run 100% locally in your browser.</div>
+      <div class="msg bot" id="agentWelcome">Ask anything about my Sovereign AI architecture, zero-egress security, token cost reduction, SAR 50M+ delivery record, or the 7-Day Audit. Answers run 100% locally in your browser.</div>
     </div>
     <div class="quick-qs">
-      <button class="quick-q" type="button" data-q="What is the 7-Day Audit?">7-Day Audit?</button>
-      <button class="quick-q" type="button" data-q="How do you prevent data leaks?">Zero-Egress?</button>
-      <button class="quick-q" type="button" data-q="How do you cut AI token spend?">Token Spend?</button>
-      <button class="quick-q" type="button" data-q="How do I contact you?">Contact?</button>
+      <button class="quick-q" type="button" data-q="What is the 7-Day Audit?" data-qar="ما هو تدقيق 7 أيام؟" data-i18n="qq1">7-Day Audit?</button>
+      <button class="quick-q" type="button" data-q="How do you prevent data leaks?" data-qar="كيف تمنع تسرب البيانات؟" data-i18n="qq2">Zero-Egress?</button>
+      <button class="quick-q" type="button" data-q="How do you cut AI token spend?" data-qar="كيف تخفّض تكلفة التوكن؟" data-i18n="qq3">Token Spend?</button>
+      <button class="quick-q" type="button" data-q="How do I contact you?" data-qar="كيف أتواصل معك؟" data-i18n="qq4">Contact?</button>
     </div>
     <form class="chat-form" id="chatForm">
       <button class="icon-btn" id="micBtn" type="button" aria-label="Speak question">🎤</button>
       <input id="chatInput" type="text" placeholder="Ask a question..." autocomplete="off">
-      <button class="btn primary" style="padding:8px 14px" type="submit">Send</button>
+      <button class="btn primary" style="padding:8px 14px" type="submit" data-i18n="send_btn">Send</button>
     </form>
   </div>
 </div>
@@ -535,9 +540,24 @@ document.querySelectorAll("[data-count]").forEach(el => {
 });
 
 // Architecture Explorer
+let curLayer = 0;
 const archTabs = document.getElementById("archTabs");
+function getArchLayers() {
+  return (curLang === "ar" && ARCH_LAYERS_AR) ? ARCH_LAYERS_AR : ARCH_LAYERS;
+}
+function renderArchTabs() {
+  archTabs.innerHTML = "";
+  getArchLayers().forEach((l, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "arch-tab" + (i === curLayer ? " active" : "");
+    b.innerHTML = `<span class="layer-num">${l.num}</span><strong>${l.title}</strong><small>${l.sub}</small>`;
+    b.onclick = () => selectLayer(i);
+    archTabs.appendChild(b);
+  });
+}
 function selectLayer(idx) {
-  const l = ARCH_LAYERS[idx];
+  curLayer = idx;
+  const l = getArchLayers()[idx];
   document.querySelectorAll(".arch-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
   document.getElementById("termPath").textContent = l.path;
   document.getElementById("termTitle").textContent = l.title;
@@ -545,14 +565,6 @@ function selectLayer(idx) {
   document.getElementById("termCode").textContent = l.code;
   document.getElementById("termTags").innerHTML = l.tags.map(t => `<span class="pill">${t}</span>`).join("");
 }
-ARCH_LAYERS.forEach((l, i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "arch-tab";
-  b.innerHTML = `<span class="layer-num">${l.num}</span><strong>${l.title}</strong><small>${l.sub}</small>`;
-  b.onclick = () => selectLayer(i);
-  archTabs.appendChild(b);
-});
-selectLayer(0);
 
 // Render & filter projects
 let activeCat = "all";
@@ -560,25 +572,39 @@ const grid = document.getElementById("projectGrid");
 const resultCount = document.getElementById("resultCount");
 const searchBox = document.getElementById("searchBox");
 
+function projectView(p) {
+  const ar = (curLang === "ar" && PROJECTS_AR[p.title]) || null;
+  return {
+    title: ar ? ar.title : p.title,
+    desc: ar ? ar.desc : p.desc,
+    catLabel: curLang === "ar" ? (CAT_AR[p.cat] || p.cat) : p.cat,
+    tags: p.tags, url: p.url, arch: p.arch
+  };
+}
 function renderProjects() {
   const q = searchBox.value.trim().toLowerCase();
   const list = PROJECTS.filter(p => {
+    const pv = projectView(p);
     const okCat = activeCat === "all" || p.cat === activeCat;
-    const okQ = !q || (p.title + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().includes(q);
+    const okQ = !q || (p.title + " " + p.desc + " " + pv.title + " " + pv.desc + " " + p.tags.join(" ")).toLowerCase().includes(q);
     return okCat && okQ;
   });
-  resultCount.textContent = `Showing ${list.length} system${list.length === 1 ? "" : "s"}`;
+  resultCount.textContent = curLang === "ar"
+    ? `عرض ${list.length} نظام`
+    : `Showing ${list.length} system${list.length === 1 ? "" : "s"}`;
   grid.innerHTML = "";
+  const specLbl = curLang === "ar" ? "المواصفات" : "Spec";
   list.forEach(p => {
+    const pv = projectView(p);
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "card";
     btn.innerHTML = `
       <div>
-        <div class="card-top"><span class="card-cat">${p.cat}</span><span class="card-arrow">↗</span></div>
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
+        <div class="card-top"><span class="card-cat">${pv.catLabel}</span><span class="card-arrow">↗</span></div>
+        <h3>${pv.title}</h3>
+        <p>${pv.desc}</p>
       </div>
-      <div class="card-foot"><span>${p.tags.join(" · ")}</span><span>Spec</span></div>`;
+      <div class="card-foot"><span>${p.tags.join(" · ")}</span><span>${specLbl}</span></div>`;
     btn.onclick = () => openDrawer(p);
     grid.appendChild(btn);
   });
@@ -590,14 +616,14 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   };
 });
 searchBox.oninput = renderProjects;
-renderProjects();
 
 // Drawer
 const drawerBackdrop = document.getElementById("drawerBackdrop");
 function openDrawer(p) {
-  document.getElementById("drawerCat").textContent = p.cat.toUpperCase() + " // ARCHITECTURE SPEC";
-  document.getElementById("drawerTitle").textContent = p.title;
-  document.getElementById("drawerDesc").textContent = p.desc;
+  const pv = projectView(p);
+  document.getElementById("drawerCat").textContent = pv.catLabel.toUpperCase() + (curLang === "ar" ? " // مواصفات معمارية" : " // ARCHITECTURE SPEC");
+  document.getElementById("drawerTitle").textContent = pv.title;
+  document.getElementById("drawerDesc").textContent = pv.desc;
   document.getElementById("drawerArch").textContent = p.arch;
   document.getElementById("drawerTags").innerHTML = p.tags.map(t => `<span class="pill">${t}</span>`).join("");
   document.getElementById("drawerLink").href = p.url;
@@ -655,7 +681,15 @@ agentBackdrop.onclick = e => { if (e.target === agentBackdrop) closeAgent(); };
 
 function replyFor(raw) {
   const q = raw.toLowerCase();
-  if (/audit|price|cost|sar|usd|book|hire/.test(q)) return "The 7-Day Sovereign AI & Agent Reliability Audit is a fixed-scope sprint (SAR 5,500–13,000 / $1,500–$3,500). It covers zero-egress security, token cost reduction, and fail-closed circuit breakers. Message @AzGem_Bot on Telegram or DM 'AUDIT' on LinkedIn to start.";
+  if (curLang === "ar") {
+    if (/تدقيق|سعر|تكلفة|حجز|audit|price|book/.test(q)) return "تدقيق الذكاء الاصطناعي السيادي وموثوقية الوكلاء لمدة 7 أيام برسوم ثابتة حسب النطاق واتفاقية سرية. أرسل عبر تيليغرام @AzGem_Bot أو أرسل AUDIT عبر لينكدإن للحصول على عرض خلال 24 ساعة.";
+    if (/تسرب|عزل|سرية|أمن|سعود|إمارات|leak|zero|egress/.test(q)) return "يحفظ نظام zeroegress المستندات السرية والعقود داخل بيئتك المحلية عبر عزل كامل للاتصالات الصادرة وخزائن مشفّرة وسجلات تدقيق قابلة للمراجعة.";
+    if (/توكن|فاتورة|ذاكرة|token|mcp|cache/.test(q)) return "تقفز فاتورة التوكن عندما تحمّل الوكلاء عشرات الأدوات في كل خطوة. يقوم mcp-router بتحميل الأداة المطلوبة فقط، ويحفظ akv-cache-engine البادئات الثابتة لرفع كفاءة الكاش.";
+    if (/صوت|سيرة|voice|cv/.test(q)) return "السيرة الصوتية والمرئية الكاملة بالعربية والإنجليزية متاحة مباشرة على amz34.github.io/voice-portfolio/ بدون أي خادم خلفي.";
+    if (/تواصل|تيليغرام|لينكدإن|contact|telegram/.test(q)) return "أسرع وسيلة: تيليغرام @AzGem_Bot أو رسالة AUDIT عبر لينكدإن (linkedin.com/in/aamirzameer).";
+    return "تم تنفيذ بنية تحتية بقيمة تتجاوز 50 مليون ريال وبناء 17 نظام ذكاء اصطناعي وأمن سيبراني جاهز للإنتاج. اسألني عن تدقيق 7 أيام أو عزل البيانات أو خفض تكلفة التوكن.";
+  }
+  if (/audit|price|cost|sar|usd|book|hire/.test(q)) return "The 7-Day Sovereign AI & Agent Reliability Audit is a fixed-scope sprint (scope-based fixed fee, NDA-ready). Message @AzGem_Bot on Telegram or DM 'AUDIT' on LinkedIn to start.";
   if (/leak|zero|egress|privacy|security|ksa|saudi|uae/.test(q)) return "ZeroEgress keeps confidential PDFs, contracts, and logs strictly inside your local or VPC perimeter using socket-level outbound isolation, encrypted vaults, and auditable verification logs — built for KSA/UAE enterprise compliance.";
   if (/token|bill|spend|cache|mcp|router|cost/.test(q)) return "Token bills spike when agents inject 30+ MCP tool schemas every turn. mcp-router lazy-loads only the exact tool needed and akv-cache-engine pins static prefixes to protect KV cache hit rates.";
   if (/voice|arabic|cv|resume/.test(q)) return "My full bilingual English & Arabic Voice Portfolio with Voice CV and Video CV is live at amz34.github.io/voice-portfolio/ — zero backend required.";
@@ -676,7 +710,10 @@ document.getElementById("chatForm").onsubmit = e => {
   setTimeout(() => addMsg(replyFor(v), "bot"), 140);
 };
 document.querySelectorAll(".quick-q").forEach(b => {
-  b.onclick = () => { const q = b.dataset.q; addMsg(q, "user"); setTimeout(() => addMsg(replyFor(q), "bot"), 140); };
+  b.onclick = () => {
+    const q = (curLang === "ar" && b.dataset.qar) ? b.dataset.qar : b.dataset.q;
+    addMsg(q, "user"); setTimeout(() => addMsg(replyFor(q), "bot"), 140);
+  };
 });
 document.getElementById("micBtn").onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -692,9 +729,59 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeDrawer(); closeCmd(); closeAgent(); }
 });
 // Complete EN / AR RTL Language Switcher
+const CAT_AR = { agents: "وكلاء الذكاء", security: "الأمن وMCP", infra: "السحابة والبنية", demos: "عروض حية" };
+const ARCH_LAYERS_AR = [
+  {
+    num:"الطبقة 01", title:"حدود العزل السيادي الصفرية", sub:"خزائن محلية ومنع خروج البيانات",
+    path:"layer-01 // zeroegress-boundary.spec",
+    desc:"لا تغادر المستندات المؤسسية السرية (العقود، جداول الكميات، سجلات السلامة، التقارير المالية) محيطك أبداً. يمر كل استدعاء عبر فحص صارم يمنع أي اتصال خارجي.",
+    code:"[Client Docs] -> [Sensitivity Gate] -> [Encrypted Local Vault]\n                                           |\n                  outbound BLOCKED <-------+-------> [Audit Log]",
+    tags:["عزل كامل","خزائن محلية","متوافق رقابياً","السعودية / الإمارات"]
+  },
+  {
+    num:"الطبقة 02", title:"توجيه أدوات MCP عند الطلب", sub:"تقليص التضخّم وتثبيت الكاش",
+    path:"layer-02 // mcp-router-runtime.spec",
+    desc:"بدلاً من تحميل أكثر من 30 مخطط أداة في كل خطوة، يقوم mcp-router بتحميل الأداة المطلوبة فقط ويثبّت البادئات الثابتة لرفع كفاءة التخزين المؤقت.",
+    code:"[User Task] -> [mcp-router (<1ms)] -> [Minimal Tool Schema]\n                                            |\n[Static Prefix Pin] -> [AKV Cache Hit] -> [Deterministic Output]",
+    tags:["MCP Router","كفاءة الكاش","استجابة فورية","ضبط التوكن"]
+  },
+  {
+    num:"الطبقة 03", title:"بوابات الموثوقية الصارمة", sub:"قواطع حماية وإمكانية التراجع",
+    path:"layer-03 // reliability-gates.spec",
+    desc:"تمر كل عملية كتابة خارجية عبر فحص المخطط، حدود إعادة المحاولة، ومنع التكرار مع سجل تدقيق فوري. يتوقف الفشل بأمان مع تراجع تلقائي دون إتلاف البيانات.",
+    code:"[Draft/Action] -> [Pre-Flight Gate] --(PASS)--> [Execute + Receipt]\n                        |\n                     (FAIL) -> [Block + Audit Event + Alert]",
+    tags:["حماية صارمة","تنفيذ آمن","تراجع تلقائي","مراقبة شاملة"]
+  },
+  {
+    num:"الطبقة 04", title:"تشغيل ذاتي مستمر بتكلفة رشيقة", sub:"بيئة 2 OCPU · 12 GB ARM",
+    path:"layer-04 // lean-ops-envelope.spec",
+    desc:"حراس صحة تلقائيون، ضبط الذاكرة، تنظيف العمليات العالقة، وعزل المهام المجدولة للحفاظ على استقرار المنظومة 24/7 على خادم ARM رشيق.",
+    code:"[systemd + smart-cron-runner] -> [Bounded Timeouts + Nice]\n            |\n[Health Watchdog] -> [Auto-Recover] -> [Telegram Alert]",
+    tags:["Oracle ARM","Systemd","مراقبة ذاتية","تكلفة منخفضة"]
+  }
+];
+const PROJECTS_AR = {
+  "Ultra Agentic RAG": { title: "Ultra Agentic RAG — بحث هجين ذكي", desc: "محرك بحث هجين بلا متجهات تقليدية يجمع بين أشجار المستندات الهرمية وشبكة المعرفة والتقييم الذاتي التصحيحي (CRAG) لنتائج موثّقة بدون هلوسة." },
+  "Aone Teammate Mesh": { title: "Aone Teammate Mesh — شبكة زملاء الذكاء", desc: "بيئة تشغيل لوكلاء مستمرين بذاكرة SQLite دائمة ومساحات عمل معزولة وتفويض مباشر مع بوابات موافقة بشرية." },
+  "MCP Zero-Trust Firewall": { title: "جدار حماية MCP الصفري", desc: "وكيل حماية ومراقبة لبروتوكول MCP يمنع سرقة الرموز وحقن الأوامر وتضخم السياق عبر Notion وSlack وJira وGitHub." },
+  "Enterprise n8n Mesh": { title: "شبكة n8n المؤسسية عالية التوافر", desc: "معمارية عالية التوافر باستخدام PostgreSQL 16 وRedis 7 بوضع الطوابير مع عمال منفصلين ومراقبة SRE للأتمتة المؤسسية." },
+  "Infra Purge Debugger": { title: "مصحّح ومفحّص البنية التحتية", desc: "أداة تشخيص ذكية تستخدم Chromium CDP وفحص AST لاكتشاف الأسباب الجذرية والتحقق من نظافة الكود تلقائياً." },
+  "TalentProof Protocol": { title: "بروتوكول TalentProof للتوظيف الموثّق", desc: "منظومة توثيق قدرات المطورين ومكافحة السير العشوائية مع عقود ضمان مرتبطة باجتياز الاختبارات الفعلية." },
+  "Enterprise Cloud & AI CoE": { title: "مركز تميز السحابة والذكاء السيادي", desc: "معمارية مرجعية وبنية ككود وبحيرة بيانات سيادية متوافقة مع معايير القطاع الصناعي في المملكة (OCI وRedpanda وRAG محلي)." },
+  "rekit — Static Analysis & MCP": { title: "rekit — التحليل الثابت وMCP", desc: "أداة سطر أوامر وخادم MCP للقراءة فقط لفرز الملفات واستخراج مؤشرات الاختراق والتفكيك باستخدام Ghidra." },
+  "AI Can Run": { title: "AI Can Run — فحص توافق الأجهزة", desc: "أداة تعمل 100% داخل المتصفح لاكتشاف قدرات جهازك وترتيب النماذج المفتوحة التي يمكنك تشغيلها فعلياً." },
+  "Self-Hosted Agent Stack": { title: "حزمة الوكلاء الذاتية الاستضافة", desc: "دليل عملي لتشغيل وكلاء الذكاء 24/7 على خادم ARM مجاني: حراس مراقبة وضبط zram وتنظيف العمليات والتعافي التلقائي." },
+  "LinkedIn Autopilot": { title: "LinkedIn Autopilot — أتمتة محكومة", desc: "بوابة جودة مؤسسية بحد أقصى 4 منشورات يومياً ومنع التكرار لمدة 30 يوماً وتوليد ملفات PDF متجاوبة مع موافقة بشرية." },
+  "Multi-Agent Research Pipeline": { title: "خط أبحاث متعدد الوكلاء", desc: "تنسيق مرن للباحثين والمراجعين والكتّاب بحالة قابلة للاستئناف، فلا يضطر النظام لإعادة العمل عند تعثر أي مرحلة." },
+  "Hermes Slack Agents": { title: "وكلاء Hermes المعزولون لكل عميل", desc: "بوابة واحدة مع بوت وذاكرة معزولة تماماً لكل عميل، باستضافة ذاتية وبدون رسوم شهرية لكل مستخدم." },
+  "Voice Portfolio": { title: "السيرة التفاعلية الصوتية", desc: "موقع شخصي ناطق يجيب بصوت عالٍ بالعربية والإنجليزية مع سيرة صوتية ومرئية وقابلة للتحميل دون خادم خلفي." },
+  "Sovereign Agent Swarm": { title: "سرب الوكلاء السيادي متعدد الآراء", desc: "منظومة نقاش من 4 أدوار متخصصة (استراتيجي، مهندس SRE، فريق أحمر بصلاحية نقض VETO، ومعماري رئيسي) لاتخاذ قرارات موثّقة." },
+  "Autonomous Deep Research Engine": { title: "محرك الأبحاث العميقة الذاتي", desc: "يرصد إشارات Hacker News وarXiv لإنتاج أوراق تقنية موثّقة بمخططات معمارية وملفات PDF جاهزة للنشر." },
+  "Algorithmic Vault & LeetCode Fleet": { title: "خزينة الخوارزميات ومحرك LeetCode", desc: "محرك خوارزميات متعدد اللغات (Python وRust وC++) مع تنفيذ اختبارات فورية وتحديث مستمر لمؤشرات الأداء." }
+};
 const I18N = {
   en: {
-    lang_btn: "العربية",
+    lang_btn: "العربية", nav_search: "Search",
     nav_arch: "Architecture", nav_sys: "Systems", nav_audit: "7-Day Audit", nav_voice: "Voice CV", ask_agent: "Ask Agent",
     eyebrow: "Zero-Egress · Token-Efficient · Production Verified",
     hero_title: 'Production AI Agents &amp; <em>Sovereign Infra</em>',
@@ -704,6 +791,8 @@ const I18N = {
     stat1: "Infra delivered", stat2: "Production systems", stat3: "Outbound data leaks", stat4: "Autonomous uptime",
     arch_kicker: "System Design Topology", arch_title: "How the Stack Runs in Production", arch_sub: "Click any layer to inspect guardrails & runtime spec",
     sys_kicker: "Selected Work · Interactive", sys_title: "17 Production Systems & Open-Source Tools",
+    f_all: "All (17)", f_agents: "AI Agents", f_security: "Security & MCP", f_infra: "Cloud & Infra", f_demos: "Live Demos",
+    search_ph: "Filter by keyword, Python, RAG, MCP...",
     audit_kicker: "Fixed-Scope Diagnostic", audit_title: "7-Day Sovereign AI & Agent Reliability Audit",
     audit_desc: "Built for KSA/UAE enterprises blocking cloud AI on compliance, and global engineering teams watching agent token bills and silent failures climb.",
     audit_p1: "Map data boundaries, outbound egress leaks, and zero-trust isolation gaps using <code>zeroegress</code> patterns.",
@@ -711,10 +800,15 @@ const I18N = {
     audit_p3: "Deliver fail-closed circuit breakers, rollback-safe execution gates, and a concrete executive rollout roadmap.",
     audit_p4: "Zero lock-in: runnable architecture specs, verified checks, and implementation-ready code.",
     audit_badge: "Enterprise Diagnostic", audit_price: "Scope-Based Fixed Fee", audit_meta: "Fixed 7-day scope · NDA-ready · Proposal in 24h",
-    audit_btn1: "Start via Telegram (@AzGem_Bot) →", audit_btn2: 'DM "AUDIT" on LinkedIn', audit_btn3: "Open Voice CV (EN / العربية)"
+    audit_btn1: "Start via Telegram (@AzGem_Bot) →", audit_btn2: 'DM "AUDIT" on LinkedIn', audit_btn3: "Open Voice CV (EN / العربية)",
+    footer_copy: "© 2026 Aamir Zameer · Built from real incidents, not tutorials.", ft_li: "LinkedIn", ft_vp: "Voice Portfolio",
+    drawer_arch_lbl: "Architecture Highlights", drawer_open: "Open Repository / Live Demo →", drawer_req: "Request Similar Build",
+    agent_title: "Aamir's On-Device Agent", agent_sub: "Zero backend · Grounded in live portfolio specs",
+    agent_welcome: "Ask anything about my Sovereign AI architecture, zero-egress security, token cost reduction, SAR 50M+ delivery record, or the 7-Day Audit. Answers run 100% locally in your browser.",
+    qq1: "7-Day Audit?", qq2: "Zero-Egress?", qq3: "Token Spend?", qq4: "Contact?", send_btn: "Send", chat_ph: "Ask a question...", cmd_ph: "Jump to any system, audit, voice agent, or theme..."
   },
   ar: {
-    lang_btn: "English",
+    lang_btn: "English", nav_search: "بحث",
     nav_arch: "البنية", nav_sys: "الأنظمة", nav_audit: "تدقيق 7 أيام", nav_voice: "السيرة الصوتية", ask_agent: "اسأل المساعد",
     eyebrow: "عزل كامل للبيانات · كفاءة التوكن · جاهز للإنتاج",
     hero_title: 'وكلاء ذكاء اصطناعي <em>وبنية تحتية سيادية</em>',
@@ -724,6 +818,8 @@ const I18N = {
     stat1: "بنية تحتية منفّذة", stat2: "أنظمة إنتاجية", stat3: "تسرّب بيانات خارجي", stat4: "تشغيل ذاتي مستمر",
     arch_kicker: "مخطط تصميم النظام", arch_title: "كيف تعمل المنظومة في بيئة الإنتاج", arch_sub: "اضغط على أي طبقة لاستعراض الضوابط والمواصفات",
     sys_kicker: "الأعمال المختارة · تفاعلي", sys_title: "17 نظاماً إنتاجياً وأداة مفتوحة المصدر",
+    f_all: "الكل (17)", f_agents: "وكلاء الذكاء", f_security: "الأمن وMCP", f_infra: "السحابة والبنية", f_demos: "عروض حية",
+    search_ph: "ابحث بكلمة مفتاحية: Python, RAG, MCP...",
     audit_kicker: "تشخيص محدد النطاق", audit_title: "تدقيق الذكاء الاصطناعي السيادي وموثوقية الوكلاء خلال 7 أيام",
     audit_desc: "مصمّم للمؤسسات في السعودية والإمارات التي تعلّق الذكاء الاصطناعي السحابي بسبب الامتثال، وللفرق الهندسية التي تواجه ارتفاع تكلفة التوكن والأعطال الصامتة.",
     audit_p1: "رسم حدود البيانات وكشف ثغرات خروج البيانات وفجوات العزل الصفري باستخدام أنماط <code>zeroegress</code>.",
@@ -731,7 +827,12 @@ const I18N = {
     audit_p3: "تسليم قواطع حماية صارمة وبوابات تنفيذ قابلة للتراجع وخارطة طريق تنفيذية واضحة.",
     audit_p4: "بدون أي تقييد بمورّد: مواصفات معمارية قابلة للتشغيل واختبارات موثّقة وكود جاهز للتطبيق.",
     audit_badge: "تشخيص مؤسسي", audit_price: "رسوم ثابتة حسب النطاق", audit_meta: "نطاق محدد 7 أيام · اتفاقية سرية · عرض خلال 24 ساعة",
-    audit_btn1: "ابدأ عبر تيليغرام (‎@AzGem_Bot) ←", audit_btn2: 'أرسل "AUDIT" عبر لينكدإن', audit_btn3: "افتح السيرة الصوتية (EN / العربية)"
+    audit_btn1: "ابدأ عبر تيليغرام (‎@AzGem_Bot) ←", audit_btn2: 'أرسل "AUDIT" عبر لينكدإن', audit_btn3: "افتح السيرة الصوتية (EN / العربية)",
+    footer_copy: "© 2026 عامر ضمير · مبني من تجارب إنتاجية حقيقية، وليس مجرد شروحات.", ft_li: "لينكدإن", ft_vp: "السيرة الصوتية",
+    drawer_arch_lbl: "أبرز مكونات المعمارية", drawer_open: "افتح المستودع / العرض الحي ←", drawer_req: "اطلب بناء نظام مشابه",
+    agent_title: "مساعد عامر المحلي", agent_sub: "بدون خادم خلفي · مبني على مواصفات المشاريع الفعلية",
+    agent_welcome: "اسألني عن معمارية الذكاء السيادي، العزل الصفري للبيانات، خفض تكلفة التوكن، خبرة 50+ مليون ريال، أو تدقيق 7 أيام. الإجابات تعمل محلياً في متصفحك.",
+    qq1: "تدقيق 7 أيام؟", qq2: "عزل البيانات؟", qq3: "تكلفة التوكن؟", qq4: "التواصل؟", send_btn: "إرسال", chat_ph: "اكتب سؤالك...", cmd_ph: "انتقل إلى أي نظام أو عرض أو تدقيق أو وضع العرض..."
   }
 };
 let curLang = localStorage.getItem("az_lang") === "ar" ? "ar" : "en";
@@ -743,6 +844,10 @@ function applyLang(lang) {
   root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   document.getElementById("langBtn").textContent = dict.lang_btn;
   document.getElementById("auditLangBtn").textContent = lang === "ar" ? "English" : "العربية";
+  searchBox.placeholder = dict.search_ph;
+  chatInput.placeholder = dict.chat_ph;
+  cmdInput.placeholder = dict.cmd_ph;
+  document.getElementById("agentWelcome").textContent = dict.agent_welcome;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.getAttribute("data-i18n");
     if (dict[k]) el.textContent = dict[k];
@@ -751,6 +856,9 @@ function applyLang(lang) {
     const k = el.getAttribute("data-i18n-html");
     if (dict[k]) el.innerHTML = dict[k];
   });
+  renderArchTabs();
+  selectLayer(curLayer);
+  renderProjects();
 }
 const toggleLang = () => applyLang(curLang === "en" ? "ar" : "en");
 document.getElementById("langBtn").onclick = toggleLang;
