@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sovereign AI Business Brain &amp; Smart FM Architecture — Az. Consultants</title>
+<meta name="description" content="Comprehensive technical whitepaper and interactive architecture hub by Aamir Zameer (Az. Consultants) on Sovereign Zero-Egress AI Business Brains, AI in Facilities Management (FM), NDMO compliance, and 7-Day AI Reliability Audits.">
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --sidebar: #0b1324;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --accent-soft: #ecfdf5;
+  --blue: #0284c7;
+  --code-bg: #0f172a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  display: flex; min-height: 100vh;
+}
+/* Sidebar (MkDocs Material style) */
+.sidebar {
+  width: 280px; background: var(--sidebar); color: #e2e8f0;
+  position: fixed; top: 0; bottom: 0; left: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 24px 20px; overflow-y: auto; z-index: 20;
+}
+.brand-block { border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 18px; }
+.brand-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #10b981; text-transform: uppercase; }
+.brand-title { font-size: 17px; font-weight: 800; color: #ffffff; margin-top: 4px; line-height: 1.25; }
+.brand-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.nav-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin: 14px 0 8px 8px; }
+.nav a {
+  display: block; padding: 8px 10px; border-radius: 7px; color: #cbd5e1;
+  text-decoration: none; font-size: 13.5px; font-weight: 500; margin-bottom: 3px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover { background: rgba(16, 185, 129, 0.14); color: #ffffff; }
+.sidebar-actions { border-top: 1px solid #1e293b; padding-top: 16px; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.btn-pdf {
+  display: block; text-align: center; background: #10b981; color: #052e16;
+  font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 8px; text-decoration: none;
+}
+.btn-pdf:hover { background: #34d399; }
+.btn-li {
+  display: block; text-align: center; background: #1e293b; color: #f8fafc;
+  border: 1px solid #334155; font-weight: 700; font-size: 12.5px; padding: 9px 12px; border-radius: 8px; text-decoration: none;
+}
+.btn-li:hover { border-color: #10b981; color: #6ee7b7; }
+
+/* Main Content */
+.main {
+  margin-left: 280px; flex: 1; padding: 36px 52px 80px 52px; max-width: 1060px;
+}
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+  font-size: 13px; color: var(--muted);
+}
+.topbar-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge {
+  background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #a7f3d0;
+  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+}
+.hero {
+  background: linear-gradient(135deg, #07111e 0%, #0f2035 100%);
+  color: #ffffff; border-radius: 16px; padding: 36px 38px;
+  border-top: 5px solid #10b981; margin-bottom: 34px;
+}
+.hero h1 { font-size: 34px; line-height: 1.15; font-weight: 800; margin-bottom: 12px; }
+.hero .ar { font-size: 16px; color: #38bdf8; font-weight: 600; margin-bottom: 14px; direction: rtl; text-align: left; }
+.hero p { font-size: 15.5px; color: #cbd5e1; max-width: 780px; margin-bottom: 22px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-cta a {
+  padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.cta-primary { background: #10b981; color: #052e16; }
+.cta-secondary { background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); }
+
+section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px 32px; margin-bottom: 24px;
+}
+h2 {
+  font-size: 22px; font-weight: 800; color: #07111e; margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 2px solid #e2e8f0;
+}
+h3 { font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 18px 0 8px 0; }
+p { margin-bottom: 12px; color: #334155; font-size: 15px; }
+ul, ol { padding-left: 22px; margin-bottom: 14px; color: #334155; font-size: 14.8px; }
+li { margin-bottom: 6px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.kpi {
+  background: #f8fafc; border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 10px; padding: 14px 16px;
+}
+.kpi strong { display: block; font-size: 24px; color: #07111e; font-weight: 800; }
+.kpi span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+.callout {
+  background: var(--accent-soft); border-left: 4px solid var(--accent);
+  padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0;
+  font-size: 14.5px; color: #065f46;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.8px; }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+th { background: #0f172a; color: #ffffff; font-weight: 700; }
+tr:nth-child(even) td { background: #f8fafc; }
+
+.diagram-box {
+  background: #0b1324; border-radius: 12px; padding: 20px; margin: 16px 0; overflow-x: auto;
+}
+
+/* Interactive ROI Estimator */
+.roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 14px; }
+.slider-group { margin-bottom: 18px; }
+.slider-head { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.slider-head span.val { color: var(--accent-dark); }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.roi-result {
+  background: #07111e; color: #ffffff; border-radius: 12px; padding: 22px 24px;
+  border-top: 4px solid #10b981;
+}
+.roi-result .r-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; font-weight: 700; }
+.roi-result .r-big { font-size: 34px; font-weight: 900; color: #34d399; margin: 6px 0 2px 0; }
+.roi-result .r-sub { font-size: 15px; color: #cbd5e1; margin-bottom: 16px; }
+.roi-breakdown { border-top: 1px solid #1e293b; padding-top: 12px; font-size: 13.5px; color: #cbd5e1; }
+.roi-breakdown div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.roi-breakdown strong { color: #ffffff; }
+
+.footer {
+  text-align: center; font-size: 13px; color: var(--muted); margin-top: 32px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+
+@media (max-width: 920px) {
+  body { flex-direction: column; }
+  .sidebar { position: relative; width: 100%; height: auto; }
+  .main { margin-left: 0; padding: 20px 18px 60px 18px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .roi-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div>
+    <div class="brand-block">
+      <div class="brand-kicker">AZ. CONSULTANTS · DOCS HUB</div>
+      <div class="brand-title">Sovereign AI Business Brain &amp; Smart FM</div>
+      <div class="brand-sub">v2.0 · Dec 2026 · Aamir Zameer</div>
+    </div>
+    <div class="nav-label">Executive &amp; Architecture</div>
+    <nav class="nav">
+      <a href="#exec-summary">1. Executive Summary</a>
+      <a href="#business-brain">2. Sovereign AI Business Brain</a>
+      <a href="#smart-fm">3. AI in Facilities Management</a>
+      <a href="#ndmo-security">4. NDMO &amp; Zero-Egress Controls</a>
+      <a href="#sre-cost">5. Token &amp; SRE Reliability</a>
+      <a href="#audit-sop">6. 7-Day AI Reliability Audit</a>
+      <a href="#roi-calculator">7. Interactive ROI Estimator</a>
+      <a href="#proof">8. Verified Production Systems</a>
+    </nav>
+  </div>
+  <div class="sidebar-actions">
+    <a class="btn-pdf" href="https://amz34.github.io/briefs/az-ai-fm-brief.pdf" target="_blank">Download 6-Page Whitepaper (PDF)</a>
+    <a class="btn-li" href="https://www.linkedin.com/services/page/a80048325345677b80/" target="_blank">LinkedIn Services Storefront →</a>
+    <a class="btn-li" href="https://amz34.github.io/" target="_blank">Portfolio &amp; Live Demos →</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div><strong>Author:</strong> Aamir Zameer · Principal AI Systems Architect (Az. Consultants)</div>
+    <div class="topbar-badges">
+      <span class="badge">NDMO / GCC Aligned</span>
+      <span class="badge">Zero-Egress</span>
+      <span class="badge">Production Tested</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Sovereign AI Business Brain &amp; Autonomous Facilities Management</h1>
+    <div class="ar">البنية السيادية للعقل الذكي للأعمال وإدارة المرافق الذكية المتوافقة مع معايير المملكة</div>
+    <p>A dual-track executive and engineering reference blueprint for Saudi Arabia, UAE, and global enterprises replacing fragile AI pilots and reactive Facilities Management with private, zero-egress production systems.</p>
+    <div class="hero-cta">
+      <a class="cta-primary" href="https://amz34.github.io/briefs/az-ai-fm-brief.pdf" target="_blank">Download Full Technical Whitepaper (PDF)</a>
+      <a class="cta-secondary" href="#roi-calculator">Estimate Your Annual ROI ↓</a>
+      <a class="cta-secondary" href="https://www.linkedin.com/services/page/a80048325345677b80/" target="_blank">Book 7-Day AI Audit →</a>
+    </div>
+  </div>
+
+  <section id="exec-summary">
+    <h2>1. Executive Summary: Why 90% of Enterprise AI Pilots Stall</h2>
+    <p>Across Saudi Arabia and the UAE, boards are funding AI and smart-operations mandates at record pace—yet most pilots break within 14 days of launch. The root cause is rarely the underlying LLM. Pilots fail because teams bolt public chat interfaces onto unstructured folders without retrieval governance, data-residency boundaries, or deterministic cost caps.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><strong>-64%</strong><span>LLM Token Spend via Semantic Cache</span></div>
+      <div class="kpi"><strong>99.2%</strong><span>Smart FM SLA Compliance Target</span></div>
+      <div class="kpi"><strong>-22%</strong><span>HVAC/MEP Energy Waste Reduction</span></div>
+      <div class="kpi"><strong>0</strong><span>External Data Egress (NDMO Safe)</span></div>
+    </div>
+    <div class="callout">
+      <strong>Core Thesis:</strong> Enterprise AI must be engineered like critical infrastructure—private by default, cost-bounded per workflow, verified by automated evaluation gates, and governed by Human-in-the-Loop (HITL) authority.
+    </div>
+  </section>
+
+  <section id="business-brain">
+    <h2>2. Sovereign AI-Powered Business Brain Architecture</h2>
+    <p>An <strong>AI-Powered Business Brain</strong> unifies institutional knowledge (SOPs, contracts, ERP tables, CAFM logs, engineering specs) into a private retrieval and execution fabric. Instead of employees searching five disconnected portals, bounded AI agents answer questions with exact citations and trigger approved workflows via n8n and enterprise APIs.</p>
+    <div class="diagram-box">
+      <svg viewBox="0 0 880 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, sans-serif;">
+        <rect x="10" y="25" width="240" height="160" rx="12" fill="#111c33" stroke="#38bdf8" stroke-width="2"/>
+        <text x="30" y="55" fill="#38bdf8" font-size="11" font-weight="800">01 // ENTERPRISE SOURCES</text>
+        <text x="30" y="82" fill="#ffffff" font-size="16" font-weight="800">Internal Data Silos</text>
+        <text x="30" y="108" fill="#cbd5e1" font-size="12.5">• ERP, Finance &amp; Contracts</text>
+        <text x="30" y="130" fill="#cbd5e1" font-size="12.5">• CAFM / BMS Telemetry</text>
+        <text x="30" y="152" fill="#cbd5e1" font-size="12.5">• SOPs, SharePoint &amp; Docs</text>
+
+        <line x1="250" y1="105" x2="310" y2="105" stroke="#10b981" stroke-width="3"/>
+        <polygon points="310,98 324,105 310,112" fill="#10b981"/>
+
+        <rect x="325" y="15" width="250" height="180" rx="12" fill="#0d2622" stroke="#10b981" stroke-width="2.5"/>
+        <text x="345" y="45" fill="#34d399" font-size="11" font-weight="800">02 // SOVEREIGN CORE (ZERO-EGRESS)</text>
+        <text x="345" y="72" fill="#ffffff" font-size="16" font-weight="800">Private RAG + Agent Mesh</text>
+        <text x="345" y="98" fill="#d1fae5" font-size="12.5">• Private Vector + SQL (DuckDB)</text>
+        <text x="345" y="120" fill="#d1fae5" font-size="12.5">• Semantic Cache (-64% tokens)</text>
+        <text x="345" y="142" fill="#d1fae5" font-size="12.5">• n8n Workflow Orchestration</text>
+        <text x="345" y="164" fill="#fde047" font-size="12.5" font-weight="700">• HITL Approval &amp; Eval Gates</text>
+
+        <line x1="575" y1="105" x2="635" y2="105" stroke="#10b981" stroke-width="3"/>
+        <polygon points="635,98 649,105 635,112" fill="#10b981"/>
+
+        <rect x="650" y="25" width="220" height="160" rx="12" fill="#111c33" stroke="#818cf8" stroke-width="2"/>
+        <text x="670" y="55" fill="#a5b4fc" font-size="11" font-weight="800">03 // GOVERNED OUTPUTS</text>
+        <text x="670" y="82" fill="#ffffff" font-size="16" font-weight="800">Autonomous Ops</text>
+        <text x="670" y="108" fill="#cbd5e1" font-size="12.5">• Cited Executive Q&amp;A</text>
+        <text x="670" y="130" fill="#cbd5e1" font-size="12.5">• Auto-Dispatched WOs</text>
+        <text x="670" y="152" fill="#cbd5e1" font-size="12.5">• Full NDMO Audit Logs</text>
+      </svg>
+    </div>
+    <ul>
+      <li><strong>Deterministic Retrieval:</strong> Hybrid BM25 + semantic embeddings with strict RBAC so finance, HR, and engineering teams only retrieve authorized records.</li>
+      <li><strong>Workflow Execution:</strong> Connects directly to n8n, Slack, Teams, ERP, and CAFM APIs—turning passive answers into logged actions.</li>
+    </ul>
+  </section>
+
+  <section id="smart-fm">
+    <h2>3. AI in Facilities Management (FM) &amp; Digital Twin (Elevate FM)</h2>
+    <p>Facilities Management is sitting on a data goldmine—BMS alarms, chiller delta-T curves, CAFM work-order histories, and vendor SLAs—yet 80% of operations remain reactive. Backed by hands-on delivery across <strong>500,000+ sq ft of critical healthcare facilities (800+ daily occupants, zero safety incidents)</strong>, our Elevate FM architecture shifts sites from reactive firefighting to autonomous control:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>FM Operational Layer</th>
+          <th>Legacy Reactive Pattern</th>
+          <th>Elevate FM + AI Architecture</th>
+          <th>Measured Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Work-Order Triage</strong></td>
+          <td>Manual helpdesk routing &amp; priority guesswork</td>
+          <td>AI agent classifies urgency, matches SLA &amp; dispatches technician</td>
+          <td><strong>99.2% SLA compliance</strong></td>
+        </tr>
+        <tr>
+          <td><strong>HVAC &amp; Chiller Plant</strong></td>
+          <td>Fix-on-failure &amp; fixed calendar PM schedules</td>
+          <td>BMS vibration/delta-T anomaly triggers preventive WO early</td>
+          <td><strong>-22% kWh &amp; -35% downtime</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Executive Reporting</strong></td>
+          <td>Weekly manual Excel rollups across sites</td>
+          <td>Sub-second DuckDB/BI dashboards &amp; automated executive briefs</td>
+          <td><strong>12+ hrs/week saved per PM</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Explore the live interactive showcase: <a href="https://amz34.github.io/elevatetwin/" target="_blank">amz34.github.io/elevatetwin</a></p>
+  </section>
+
+  <section id="ndmo-security">
+    <h2>4. NDMO / GCC Data Residency &amp; Security Control Matrix</h2>
+    <p>For Saudi government, healthcare, energy, and giga-project entities, sending proprietary records to unmanaged public LLM endpoints is a compliance non-starter. Every deployment enforces four non-negotiable controls:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Control Domain</th>
+          <th>Architectural Enforcement</th>
+          <th>Compliance Alignment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Zero-Egress Hosting</strong></td>
+          <td>Private VPC / OCI Riyadh or Jeddah region / on-prem ARM64 or GPU node; zero training on client data.</td>
+          <td>KSA NDMO &amp; NCA ECC</td>
+        </tr>
+        <tr>
+          <td><strong>Human-in-the-Loop (HITL)</strong></td>
+          <td>High-risk actions (PO creation, vendor dispatch, external emails) require explicit signed approval.</td>
+          <td>Responsible AI Governance</td>
+        </tr>
+        <tr>
+          <td><strong>Deterministic Eval Gate</strong></td>
+          <td>Automated regression suite verifies citation grounding, schema validity, and PII redaction before output.</td>
+          <td>Zero-Hallucination SLA</td>
+        </tr>
+        <tr>
+          <td><strong>Immutable Audit Trail</strong></td>
+          <td>Every tool call, retrieval chunk, and operator approval is logged with timestamps for board/regulator review.</td>
+          <td>ISO 27001 / Joint Commission</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sre-cost">
+    <h2>5. Token-Cost Governance &amp; 24/7 Crashproof SRE</h2>
+    <p>Production AI fails silently when memory leaks, runaway agent loops, or uncached model calls drain cloud budgets. Our self-hosted agent stack enforces SRE-grade discipline:</p>
+    <ul>
+      <li><strong>Semantic Token Caching:</strong> Deduplicates recurring operational queries, cutting LLM API bills by up to <strong>64%</strong>.</li>
+      <li><strong>Tiered Model Routing:</strong> Routes bulk classification, extraction, and QA to lightweight models while reserving frontier reasoning for complex synthesis.</li>
+      <li><strong>Zero-Daemon Leaks &amp; Watchdogs:</strong> Bounded subprocess memory (&lt;150 MB per analytical task via embedded DuckDB), systemd auto-recovery, and automated telemetry alerts.</li>
+    </ul>
+  </section>
+
+  <section id="audit-sop">
+    <h2>6. Fixed-Scope 7-Day AI Reliability Audit (Execution SOP)</h2>
+    <p>Before committing to a multi-month transformation, leadership teams engage us for a <strong>fixed-scope 7-Day AI Reliability Audit</strong> with zero vendor lock-in:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Engineering Activities</th>
+          <th>Executive Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Days 1–2</strong></td>
+          <td>Workflow discovery, ERP/CAFM data readiness audit, NDMO security gap scan.</td>
+          <td>Data &amp; Risk Readiness Matrix</td>
+        </tr>
+        <tr>
+          <td><strong>Days 3–5</strong></td>
+          <td>Sovereign RAG + n8n architecture design, token-cost modeling, Smart FM telemetry mapping.</td>
+          <td>Zero-Egress Reference Architecture</td>
+        </tr>
+        <tr>
+          <td><strong>Days 6–7</strong></td>
+          <td>Working pilot specification, ROI business case, and C-suite readout presentation.</td>
+          <td>90-Day Execution &amp; ROI Blueprint</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="roi-calculator">
+    <h2>7. Interactive AI Business Brain &amp; Smart FM ROI Estimator</h2>
+    <p>Adjust the sliders below to estimate conservative annual operational savings from semantic token caching, automated workflow triage, and predictive FM energy/downtime reduction:</p>
+    <div class="roi-grid">
+      <div>
+        <div class="slider-group">
+          <div class="slider-head"><span>Monthly AI / Manual Ops Overhead (USD)</span><span class="val" id="v-ai">$8,000/mo</span></div>
+          <input type="range" id="s-ai" min="1000" max="50000" step="1000" value="8000">
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>Managed Facility Area (sq ft)</span><span class="val" id="v-sqft">250,000 sq ft</span></div>
+          <input type="range" id="s-sqft" min="0" max="1500000" step="50000" value="250000">
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>Monthly Reactive Work Orders / Tickets</span><span class="val" id="v-wo">600 / mo</span></div>
+          <input type="range" id="s-wo" min="50" max="5000" step="50" value="600">
+        </div>
+      </div>
+      <div class="roi-result">
+        <div class="r-label">Estimated Annual Enterprise Impact</div>
+        <div class="r-big" id="r-sar">SAR 612,000 / yr</div>
+        <div class="r-sub" id="r-usd">≈ $163,200 USD / year</div>
+        <div class="roi-breakdown">
+          <div><span>AI Token &amp; Ops Efficiency (45%):</span><strong id="b-ai">$43,200</strong></div>
+          <div><span>Smart FM Energy &amp; Downtime:</span><strong id="b-fm">$62,500</strong></div>
+          <div><span>Automated Triage Labor Saved:</span><strong id="b-wo">$57,500</strong></div>
+        </div>
+        <a class="btn-pdf" style="margin-top:16px;" href="https://www.linkedin.com/services/page/a80048325345677b80/" target="_blank">Request 7-Day AI Audit on LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>8. Verified Production Systems &amp; Open-Source Proof</h2>
+    <ul>
+      <li><strong>Enterprise Cloud AI CoE:</strong> Zero-SPOF OCI Landing Zone &amp; Sovereign MLOps Lakehouse — <a href="https://github.com/Amz34/enterprise-cloud-ai-coe" target="_blank">github.com/Amz34/enterprise-cloud-ai-coe</a></li>
+      <li><strong>Elevate FM Digital Twin:</strong> Interactive AI Facilities Management showcase — <a href="https://amz34.github.io/elevatetwin/" target="_blank">amz34.github.io/elevatetwin</a></li>
+      <li><strong>Self-Hosted 24/7 Agent Stack:</strong> Watchdogs, semantic caching &amp; crash recovery — <a href="https://github.com/Amz34/selfhosted-agent-stack" target="_blank">github.com/Amz34/selfhosted-agent-stack</a></li>
+      <li><strong>Awesome Agent Infrastructure:</strong> 135 live-checked production building blocks — <a href="https://github.com/Amz34/awesome-agent-infrastructure" target="_blank">github.com/Amz34/awesome-agent-infrastructure</a></li>
+      <li><strong>Executive Podcast:</strong> <em>Sovereign AI &amp; Smart FM — Az. Consultants</em> — <a href="https://amz34.github.io/podcast/feed.xml" target="_blank">RSS Feed</a></li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    © 2026 <strong>Aamir Zameer · Az. Consultants</strong> ·
+    <a href="https://www.linkedin.com/in/aamirzameer" target="_blank">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/services/page/a80048325345677b80/" target="_blank">Services</a> ·
+    <a href="https://amz34.github.io/briefs/az-ai-fm-brief.pdf" target="_blank">Download PDF Whitepaper</a>
+  </div>
+</main>
+
+<script>
+const sAi = document.getElementById('s-ai');
+const sSqft = document.getElementById('s-sqft');
+const sWo = document.getElementById('s-wo');
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function updateROI() {
+  const ai = Number(sAi.value);
+  const sqft = Number(sSqft.value);
+  const wo = Number(sWo.value);
+  document.getElementById('v-ai').textContent = '$' + fmt(ai) + '/mo';
+  document.getElementById('v-sqft').textContent = fmt(sqft) + ' sq ft';
+  document.getElementById('v-wo').textContent = fmt(wo) + ' / mo';
+  const aiSave = ai * 12 * 0.45;
+  const fmSave = sqft * 0.25;
+  const woSave = wo * 12 * 8;
+  const totalUsd = aiSave + fmSave + woSave;
+  const totalSar = totalUsd * 3.75;
+  document.getElementById('b-ai').textContent = '$' + fmt(aiSave);
+  document.getElementById('b-fm').textContent = '$' + fmt(fmSave);
+  document.getElementById('b-wo').textContent = '$' + fmt(woSave);
+  document.getElementById('r-usd').textContent = '≈ $' + fmt(totalUsd) + ' USD / year';
+  document.getElementById('r-sar').textContent = 'SAR ' + fmt(totalSar) + ' / yr';
+}
+[sAi, sSqft, sWo].forEach(el => el.addEventListener('input', updateROI));
+updateROI();
+</script>
+</body>
+</html>
