@@ -1,0 +1,18 @@
+# Aamir Zameer — Production AI Agents & Sovereign Infra
+
+> Principal AI Systems Architect delivering zero-egress AI systems, token-efficient agent meshes, and SAR 50M+ infrastructure across KSA, UAE, and Global markets.
+
+## Core Offerings
+- [Portfolio & Overview](https://amz34.github.io/): Production AI Agents, Sovereign Infrastructure, Technical Advisory, Executive Training, and 7-Day AI Reliability Audits.
+- [GitHub Profile](https://github.com/Amz34): Open-source repositories, infrastructure tooling, and engineering projects.
+- [LinkedIn Profile](https://www.linkedin.com/in/aamirzameer): Executive background, advisory updates, and contact.
+
+## Key Capabilities
+- Sovereign AI & Zero-Egress Infrastructure
+- Production AI Agents & MCP Security
+- Oracle Cloud (ARM64) & Python Systems Architecture
+- 7-Day AI Reliability Audits & Executive Training
+
+## Site Index
+- [Sitemap](https://amz34.github.io/sitemap.xml): Canonical URL index.
+- [Robots](https://amz34.github.io/robots.txt): Crawler directives.
