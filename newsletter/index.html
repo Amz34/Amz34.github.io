@@ -5,9 +5,16 @@
   <div style="max-width:640px;margin:0 auto;">
     <div style="background:#000000;border-radius:12px;padding:22px 24px;margin-bottom:22px;">
       <div style="background:#10b981;color:#000000;font-size:24px;font-weight:900;padding:10px 16px;border-radius:6px;margin-bottom:10px;">Sovereign AI &amp; Smart FM &rarr;</div>
-      <div style="font-size:13px;color:#a1a1aa;">By <strong style="color:#ffffff;">Aamir Zameer</strong> &middot; Mon [BUILD] &middot; Tue Trend &middot; Fri Take &middot; <a href="https://aamirzameer.substack.com/subscribe" style="color:#10b981;font-weight:700;">Subscribe Free</a> &middot; <a href="https://amz34.github.io/podcast/feed.xml" style="color:#eab308;font-weight:700;">5-Min Podcast RSS</a></div>
+      <div style="font-size:13px;color:#a1a1aa;">By <strong style="color:#ffffff;">Aamir Zameer</strong> &middot; Mon [BUILD] &middot; Tue Trend &middot; Fri Take &middot; <a href="https://aamirzameer.substack.com/subscribe" style="color:#10b981;font-weight:700;">Subscribe Free</a> &middot; <a href="https://amz34.github.io/podcast/feed.xml" style="color:#eab308;font-weight:700;">5-Min Podcast</a></div>
     </div>
-    <div id="voteBanner" style="display:none;background:#ecfdf5;border:1.5px solid #10b981;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px;font-weight:700;color:#065f46;"></div>
+    <div id="voteBanner" style="display:none;background:#ffffff;border:2px solid #10b981;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 4px 14px rgba(16,185,129,0.12);">
+      <div id="voteTitle" style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px;"></div>
+      <div style="font-size:14px;color:#3f3f46;margin-bottom:14px;line-height:1.5;">Get next Monday's winning deep-dive + 5-min executive audio briefing delivered automatically ($0, zero spam).</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://aamirzameer.substack.com/subscribe" target="_blank" rel="noopener" style="display:inline-block;background:#10b981;color:#000000;font-size:13px;font-weight:800;padding:10px 16px;border-radius:8px;text-decoration:none;">Subscribe Free on Substack &rarr;</a>
+        <a href="https://amz34.github.io/podcast/feed.xml" target="_blank" rel="noopener" style="display:inline-block;background:#000000;color:#eab308;font-size:13px;font-weight:800;padding:10px 16px;border-radius:8px;text-decoration:none;">&#9654; Follow 5-Min Podcast</a>
+      </div>
+    </div>
     <a href="./issue-01/" style="display:block;background:#ffffff;border:1.5px solid #18181b;border-radius:10px;padding:18px 20px;margin-bottom:14px;text-decoration:none;color:#18181b;"><div style="font-size:12px;color:#0f766e;font-weight:800;margin-bottom:4px;">ISSUE #01 &middot; 2026-12-23 &middot; TREND</div><div style="font-family:Georgia,serif;font-size:20px;font-weight:700;margin-bottom:6px;">cloudflare reports 3,000% jump in</div><div style="font-size:14px;color:#52525b;">cloudflare reports 3,000% jump in — Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off. Includes Zero-Egress Sover</div></a>
     <div style="text-align:center;margin-top:24px;font-size:13px;color:#52525b;"><a href="https://amz34.github.io/" style="color:#0f766e;font-weight:700;">&larr; Back to amz34.github.io</a></div>
   </div>
@@ -15,8 +22,9 @@
     const p = new URLSearchParams(location.search);
     if (p.get('vote')) {
       const b = document.getElementById('voteBanner');
+      const t = document.getElementById('voteTitle');
       b.style.display = 'block';
-      b.textContent = 'Vote recorded (' + p.get('vote') + ') — thank you! Subscribe on Substack so you get next Monday\'s deep-dive automatically.';
+      t.textContent = 'Vote recorded (' + p.get('vote') + ') — thank you!';
     }
   </script>
 </body></html>
