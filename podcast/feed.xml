@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sovereign AI &amp; Smart FM — Az. Consultants</title>
+    <link>https://amz34.github.io/</link>
+    <language>en-us</language>
+    <copyright>Copyright 2026 Aamir Zameer — Az. Consultants</copyright>
+    <atom:link href="https://amz34.github.io/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Executive technical briefings by Aamir Zameer (Principal AI Systems Architect, Az. Consultants) on AI-Powered Business Brains, Sovereign Zero-Egress AI Infrastructure, n8n/RAG Automation, and AI in Facilities Management (FM) across KSA, UAE, and Global enterprises.</description>
+    <itunes:author>Aamir Zameer · Az. Consultants</itunes:author>
+    <itunes:summary>Production AI Business Brains, Zero-Egress Sovereign Infra, and AI in Facilities Management (FM) briefings for enterprise leaders.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:owner>
+      <itunes:name>Aamir Zameer</itunes:name>
+      <itunes:email>azengineeringapp@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Technology"/>
+    <itunes:category text="Business">
+      <itunes:category text="Management"/>
+    </itunes:category>
+    <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
+    <item>
+      <title>EP 01: Building a Sovereign AI Business Brain &amp; Autonomous Smart FM</title>
+      <description>Why 90% of enterprise AI pilots stall in week two, and how KSA and UAE organizations deploy private, zero-egress AI Business Brains (RAG, AI agents, n8n) and predictive AI in Facilities Management with a 7-Day AI Reliability Audit.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep01-2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 10:15:30 +0000</pubDate>
+      <enclosure url="https://amz34.github.io/podcast/ep01-sovereign-ai-business-brain.mp3" length="2426297" type="audio/mpeg"/>
+      <itunes:duration>00:01:41</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>1</itunes:episode>
+    </item>
+  </channel>
+</rss>
