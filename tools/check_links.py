@@ -33,10 +33,16 @@ REPO_URL_RE = re.compile(r"https://github\.com/Amz34/[A-Za-z0-9._-]+")
 PAGES_URL_RE = re.compile(r"https://amz34\.github\.io(/[A-Za-z0-9._/-]*)?")
 SHIPPED_FILES = ("index.html", "README.md")
 
-HTML_REMOTE_RE = re.compile(r'(?:href|src)="(https?://[^"]+)"')
-HTML_LOCAL_RE = re.compile(r'(?:href|src)="((?!https?:|//|#|mailto:)[^"]+)"')
-MD_REMOTE_RE = re.compile(r"\]\((https?://[^)\s]+)\)")
-MD_LOCAL_RE = re.compile(r"\]\((?!https?:|//|#|mailto:)([^)\s]+)\)")
+HTML_REMOTE_RE = re.compile(r'(?:href|src)="(https?://[^"]+)"', re.IGNORECASE)
+HTML_LOCAL_RE = re.compile(
+    r'(?:href|src)="((?!https?:|//|#|mailto:|data:|tel:|javascript:|blob:)[^"]+)"',
+    re.IGNORECASE,
+)
+MD_REMOTE_RE = re.compile(r"\]\((https?://[^)\s]+)\)", re.IGNORECASE)
+MD_LOCAL_RE = re.compile(
+    r"\]\((?!https?:|//|#|mailto:|data:|tel:|javascript:|blob:)([^)\s]+)\)",
+    re.IGNORECASE,
+)
 
 # Statuses that mean "a visitor cannot open this".
 DEAD_STATUS = {400, 401, 403, 404, 410, 451}
@@ -132,7 +138,9 @@ def check(root: str) -> int:
 
 def selftest() -> int:
     """Prove the guard both ways: a healthy tree passes, a dead link is caught."""
-    healthy = """<!DOCTYPE html><html><body>
+    healthy = """<!DOCTYPE html><html><head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+</head><body>
 <a href="https://github.com/Amz34/Amz34.github.io">this repository</a>
 <a href="https://amz34.github.io/">home</a>
 <img src="assets/og-card.png" alt="card">
