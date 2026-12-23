@@ -1,0 +1,40 @@
+show:
+  title: Sovereign AI & Smart FM — Az. Consultants
+  link: https://amz34.github.io/
+  language: en-us
+  copyright: Copyright 2026 Aamir Zameer — Az. Consultants
+  feed_url: https://amz34.github.io/podcast/feed.xml
+  description: Executive technical briefings by Aamir Zameer (Principal AI Systems
+    Architect, Az. Consultants) on AI-Powered Business Brains, Sovereign Zero-Egress
+    AI Infrastructure, n8n/RAG Automation, and AI in Facilities Management (FM) across
+    KSA, UAE, and Global enterprises.
+  author: Aamir Zameer · Az. Consultants
+  summary: Production AI Business Brains, Zero-Egress Sovereign Infra, and AI in Facilities
+    Management (FM) briefings for enterprise leaders.
+  owner_name: Aamir Zameer
+  owner_email: azengineeringapp@gmail.com
+  cover_url: https://amz34.github.io/podcast/cover.jpg
+episodes:
+- number: 1
+  slug: ep01-sovereign-ai-business-brain
+  guid: az-consultants-ep01-2026-12-23
+  title: 'EP 01: Building a Sovereign AI Business Brain & Autonomous Smart FM'
+  description: Why 90% of enterprise AI pilots stall in week two, and how KSA and
+    UAE organizations deploy private, zero-egress AI Business Brains (RAG, AI agents,
+    n8n) and predictive AI in Facilities Management with a 7-Day AI Reliability Audit.
+  pub_date: Wed, 23 Dec 2026 11:27:35 +0000
+  enclosure_url: https://amz34.github.io/podcast/ep01-sovereign-ai-business-brain.mp3
+  length_bytes: 2334137
+  duration: 00:01:37
+  voice: ryan_uk
+- number: 2
+  slug: ep02-zero-egress-rag-ndmo-ksa
+  guid: az-consultants-ep02-2026-12-23
+  title: 'EP 02: Zero-Egress Enterprise RAG for KSA NDMO & GCC Compliance'
+  description: How Saudi and UAE enterprises run private document retrieval across
+    ERP, contracts, and SOPs without sending a single byte to public model APIs.
+  pub_date: Wed, 23 Dec 2026 12:32:32 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep02/ep02-zero-egress-rag-ndmo-ksa.mp3
+  length_bytes: 1956093
+  duration: 00:01:21
+  voice: ryan_uk

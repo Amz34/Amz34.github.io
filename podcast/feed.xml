@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 02: Zero-Egress Enterprise RAG for KSA NDMO &amp; GCC Compliance</title>
+      <description>How Saudi and UAE enterprises run private document retrieval across ERP, contracts, and SOPs without sending a single byte to public model APIs.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep02-2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 12:32:32 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep02/ep02-zero-egress-rag-ndmo-ksa.mp3" length="1956093" type="audio/mpeg"/>
+      <itunes:duration>00:01:21</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>2</itunes:episode>
+    </item>
+    <item>
       <title>EP 01: Building a Sovereign AI Business Brain &amp; Autonomous Smart FM</title>
       <description>Why 90% of enterprise AI pilots stall in week two, and how KSA and UAE organizations deploy private, zero-egress AI Business Brains (RAG, AI agents, n8n) and predictive AI in Facilities Management with a 7-Day AI Reliability Audit.</description>
       <link>https://amz34.github.io/</link>
