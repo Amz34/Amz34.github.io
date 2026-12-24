@@ -38,3 +38,14 @@ episodes:
   length_bytes: 1956093
   duration: 00:01:21
   voice: ryan_uk
+- number: 3
+  slug: ep03-predictive-hvac-mep-smart-fm
+  guid: az-consultants-ep03-2026-12-24
+  title: 'EP 03: From Reactive Breakdowns to Predictive HVAC & MEP in Smart FM'
+  description: Turning existing BMS telemetry and CAFM work-order history into automated
+    chiller fault prediction and SLA-compliant dispatch.
+  pub_date: Thu, 24 Dec 2026 06:09:37 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep03/ep03-predictive-hvac-mep-smart-fm.mp3
+  length_bytes: 7370336
+  duration: 00:05:07
+  voice: ryan_uk

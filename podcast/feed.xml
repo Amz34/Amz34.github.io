@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 03: From Reactive Breakdowns to Predictive HVAC &amp; MEP in Smart FM</title>
+      <description>Turning existing BMS telemetry and CAFM work-order history into automated chiller fault prediction and SLA-compliant dispatch.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep03-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 06:09:37 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep03/ep03-predictive-hvac-mep-smart-fm.mp3" length="7370336" type="audio/mpeg"/>
+      <itunes:duration>00:05:07</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>3</itunes:episode>
+    </item>
+    <item>
       <title>EP 02: Zero-Egress Enterprise RAG for KSA NDMO &amp; GCC Compliance</title>
       <description>How Saudi and UAE enterprises run private document retrieval across ERP, contracts, and SOPs without sending a single byte to public model APIs.</description>
       <link>https://amz34.github.io/</link>
