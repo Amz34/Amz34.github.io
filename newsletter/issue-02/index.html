@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='30' fill='%2310b981'%3EAz%3C/text%3E%3C/svg%3E">
+  <title>Issue #02: cap the token loop — Sovereign AI &amp; Smart FM</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#18181b;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Why unbounded agents burn cash and how three guardrails stop them.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;padding:20px 10px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#faf6ed;border-radius:12px;overflow:hidden;">
+
+        <tr>
+          <td style="padding:12px 24px 8px;text-align:right;font-size:12px;color:#52525b;background:#ffffff;">
+            Issue #02 &middot; December 25, 2026 &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/issue-02/" style="color:#18181b;text-decoration:underline;">Web edition</a> &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/" style="color:#18181b;text-decoration:underline;">All issues</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#ffffff;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#000000;border-radius:12px;">
+              <tr>
+                <td style="padding:20px 24px 10px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#10b981;border-radius:6px;">
+                    <tr>
+                      <td style="padding:10px 16px;font-size:25px;font-weight:900;color:#000000;letter-spacing:-0.02em;">
+                        Sovereign AI &amp; Smart FM &rarr;
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:4px 24px 16px;font-size:13px;color:#a1a1aa;">
+                  <span style="display:inline-block;width:10px;height:10px;background:#eab308;border-radius:2px;margin-right:8px;vertical-align:middle;"></span>
+                  By <strong style="color:#ffffff;">Aamir Zameer</strong> &middot; Principal AI Systems Architect, Az. Consultants
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:16px 24px 18px;background:#faf6ed;font-size:15px;line-height:1.65;color:#18181b;">
+            <div style="margin:0 0 16px;">
+              <a href="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep04/ep04-bounded-ai-agents-cost-caps.mp3" style="display:inline-block;background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;">
+                &#9654; Listen to the 5-min audio edition (EP 04) &rarr;
+              </a>
+            </div>
+            <p style="margin:0 0 12px;">The top verified signal hitting engineering desks today comes from <strong>TechCrunch AI</strong>:</p>
+            <p style="margin:0 0 12px;"><strong><a href="https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/" style="color:#0f766e;text-decoration:underline;">In defense of OpenAI’s anti-capitalist poet AI agents</a></strong></p>
+            <p style="margin:0 0 12px;">TechCrunch AI recently defended OpenAI&#x27;s anti-capitalist poet agents, highlighting how creative, open-ended loops can surprise us. In production engineering, however, an unbounded agent is just a runaway billing incident waiting for 3:00 AM. When a nightly workflow retries a failing tool call without a ceiling, it does not write poetry; it burns through your inference budget in minutes. Autonomy without hard boundaries is not intelligence—it is an unmonitored while-true loop with a credit card attached.</p>
+            <p style="margin:0;">Most teams treat token spend as an observability problem, checking dashboards after the invoice spikes. By then, the damage is already done. True reliability comes from treating compute and side effects as scarce, strictly budgeted resources. Across our nightly automation pipelines, we cut inference spend by over 70% not by weakening our models, but by wrapping every agentic worker in deterministic execution guardrails that enforce hard stops, smart routing, and human checkpoints before anything leaves the sandbox.</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    The Three-Layer Bounded Agent Stack
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    First, every scheduled agent run acquires an exclusive flock lockfile on disk and starts a strict wall-clock and max-iteration timer. If a previous run hung on a flaky API or a slow subprocess, the new cron exits cleanly instead of piling up duplicate workers. When an agent hits its iteration cap, it writes a deterministic checkpoint to SQLite and halts, allowing clean crash recovery on the next cycle without re-running completed steps.
+                  </p>
+                  <div style="margin:14px 0;text-align:center;">
+                    <img src="https://github.com/Amz34/Amz34.github.io/releases/download/newsletter-assets/issue-02-take-058a2434.jpg" alt="Bounded AI Agents &amp; Cost Caps" width="520" fetchpriority="high" decoding="async" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;border:1px solid #e4e4e7;" />
+                    <div style="font-size:11px;color:#71717a;margin-top:6px;font-style:italic;">Source visual: TechCrunch AI</div>
+                  </div>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    Second, we route every subtask through a FinOps model router: local lightweight models handle classification and log parsing, fast flash-tier models execute standard code edits, and frontier pro-tier models are reserved strictly for architectural planning and complex debugging. Third, any external write—sending an email, merging a pull request, or publishing a post—pauses behind a one-tap human approval gate, ensuring zero unintended side effects.
+                  </p>
+                  <p style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:0.04em;">
+                    3-Step Implementation Pattern
+                  </p>
+                  <ol style="margin:0 0 14px;padding-left:20px;font-size:15px;color:#18181b;">
+                    <li style="margin:0 0 8px;line-height:1.6;">Acquire a flock lockfile and enforce a hard max-iteration and wall-clock cap.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Route tasks through a FinOps tiering layer: local -&gt; flash -&gt; pro.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Gate all external writes behind a deterministic one-tap human approval.</li>
+                  </ol>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    <strong>My take:</strong> Bound the loop first, route by task complexity second, and never let an unattended agent execute irreversible external writes.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              Why Deterministic Recovery Beats Blind Retries
+            </h2>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              When an agent crashes mid-workflow, naive frameworks restart from step zero, re-paying for every token already consumed. By persisting state transitions to a local journal after each bounded step, recovery becomes a simple resume operation. The agent reads the last committed checkpoint, skips verified work, and picks up exactly where it stopped. This single pattern eliminates duplicate API calls, prevents corrupted partial outputs, and keeps nightly batch jobs predictable.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              Cost caps also force cleaner engineering. When an agent only has twelve iterations to diagnose a failing test or summarize a build log, you cannot rely on sprawling, unfocused context windows. You are forced to give it sharp tools, concise state snapshots, and clear exit criteria. The result is a system that is simultaneously cheaper to operate, faster to debug, and far more resilient under real-world infrastructure load.
+            </p>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f5;border-radius:8px;margin:14px 0;">
+              <tr>
+                <td width="48%" style="padding:14px 16px;vertical-align:middle;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #d4d4d8;border-radius:6px;">
+                    <tr><td style="padding:10px 12px;font-size:12px;line-height:1.55;color:#18181b;">
+                      <strong style="color:#0f766e;">3-Layer Agent Safety Stack</strong><br />
+                      1. Flock lockfile + max-iteration wall-clock cap<br />2. FinOps model router (local -&gt; flash -&gt; pro)<br />3. 1-tap human approval gate on external writes
+                    </td></tr>
+                  </table>
+                </td>
+                <td width="52%" style="padding:14px 16px;vertical-align:middle;font-size:14px;line-height:1.5;color:#18181b;">
+                  <strong>Measured impact:</strong> Zero runaway token loops, 70%+ lower inference spend, and deterministic crash recovery across nightly workflows.
+                </td>
+              </tr>
+            </table>
+            <p style="margin:0;font-size:15px;line-height:1.6;">
+              <strong>My take:</strong> Checkpointed state turns expensive agent crashes into cheap, deterministic resumes.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <div style="display:inline-block;background:#fef08a;color:#18181b;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    FREE GIVEAWAY &middot; 5-POINT CHECKLIST
+                  </div>
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    Now check your own AI
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">Run these <strong>5 quick checks</strong> with your engineering or FM lead this week:</p>
+                  <ol style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.65;">
+                    <li style="margin-bottom:6px;"><strong>Hard ceilings:</strong> Enforce wall-clock timeouts, max loop counts, and flock lockfiles in code—never in prose prompts.</li>
+<li style="margin-bottom:6px;"><strong>Tiered routing:</strong> Send classification and extraction to local models; reserve frontier models for synthesis.</li>
+<li style="margin-bottom:6px;"><strong>Write isolation:</strong> Separate read-only research tools from email, git push, or database mutation tools.</li>
+<li style="margin-bottom:6px;"><strong>Human tripwire:</strong> Require explicit 1-tap approval before any agent emails external contacts or modifies prod.</li>
+<li style="margin-bottom:6px;"><strong>Audit ledger:</strong> Log every tool invocation, token count, and exit status to an append-only JSONL ledger.</li>
+                  </ol>
+                  <p style="margin:0;font-size:14px;color:#52525b;">
+                    Explore live architectures at <a href="https://amz34.github.io/" style="color:#0f766e;font-weight:700;">amz34.github.io</a> · <a href="https://aamirzameer.substack.com/subscribe" style="color:#0f766e;font-weight:700;">Subscribe Free on Substack</a>.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              What you missed
+            </h2>
+            <ul style="margin:0;padding-left:20px;font-size:15px;color:#18181b;">
+              <li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Why tech made us feel insane this year</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Popular to-do app Things now works with ChatGPT and Claude</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Inside Anthropic, AI agents run the show and humans try to catch up</a></li>
+            </ul>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:20px 22px 18px;">
+                  <div style="display:inline-block;background:#10b981;color:#000000;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    WEEKLY REMOTE AI &amp; CONTRACT RADAR &middot; FRESH &le;7D
+                  </div>
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;color:#18181b;">
+                    Live Remote AI, Agent &amp; Consulting Opportunities
+                  </h2>
+                  <ul style="margin:0 0 12px;padding-left:18px;font-size:14px;color:#18181b;">
+                    <li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/171455-engineering-manager-distributed-systems-python-go-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Engineering Manager - Distributed Systems, Python / Go</a> <span style="color:#52525b;font-size:13px;">&mdash; Canonical (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/171318-senior-ai-software-engineer-product" style="color:#0f766e;font-weight:700;text-decoration:underline;">Senior AI Software Engineer, Product</a> <span style="color:#52525b;font-size:13px;">&mdash; brightwheel (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/171288-architect-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Architect</a> <span style="color:#52525b;font-size:13px;">&mdash; Twilio (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/171442-senior-software-engineer-data-focused" style="color:#0f766e;font-weight:700;text-decoration:underline;">Senior Software Engineer – Data Focused</a> <span style="color:#52525b;font-size:13px;">&mdash; Attain Talent (Jobicy)</span></li>
+                  </ul>
+                  <div style="background:#faf6ed;border:1px solid #e4e4e7;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;color:#3f3f46;">
+                    <strong>Live Freelance Marketplaces (Last 7d):</strong> <a href="https://www.upwork.com/nx/search/jobs/?q=AI%20agent%20OR%20RAG%20OR%20n8n&amp;sort=recency" style="color:#0f766e;font-weight:700;text-decoration:underline;">Upwork: AI Agents, RAG &amp; n8n Contracts (Newest)</a> &middot; <a href="https://www.freelancer.com/jobs/artificial-intelligence-automation/?sort=latest" style="color:#0f766e;font-weight:700;text-decoration:underline;">Freelancer: Remote AI &amp; Automation Projects (Latest)</a> &middot; <a href="https://www.fiverr.com/categories/programming-tech/ai-coding-development" style="color:#0f766e;font-weight:700;text-decoration:underline;">Fiverr Pro: AI Agents &amp; Workflow Automation Gigs</a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#07111e;border:1.5px solid #10b981;border-radius:10px;">
+              <tr>
+                <td style="padding:18px 22px;color:#f8fafc;">
+                  <div style="font-size:14px;font-weight:800;color:#eab308;margin-bottom:4px;">Know 1 engineer, FM lead, or founder who needs this?</div>
+                  <div style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">Forward this issue so they get next week's architecture blueprint + fresh remote AI opportunities ($0, 3x/week).</div>
+                  <a href="mailto:?subject=Worth%20reading%3A%20cap%20the%20token%20loop%20%28Sovereign%20AI%20%26%20Smart%20FM%29&body=Thought%20you%27d%20find%20this%20useful%20%E2%80%94%20fresh%20AI%20architecture%20breakdown%20%2B%20this%20week%27s%20remote%20AI/contract%20opportunities%3A%0Ahttps%3A//amz34.github.io/newsletter/issue-02/%0A%0ASubscribe%20free%3A%20https%3A//aamirzameer.substack.com/subscribe" style="display:inline-block;background:#10b981;color:#000000;font-size:13px;font-weight:800;padding:9px 16px;border-radius:7px;text-decoration:none;margin-right:10px;">Forward to a Colleague &rarr;</a>
+                  <a href="https://aamirzameer.substack.com/subscribe" style="display:inline-block;color:#eab308;font-size:13px;font-weight:700;text-decoration:underline;">Subscribe Free on Substack</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 20px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 20px;">
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#18181b;">
+                    The bottom line
+                  </h2>
+                  <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                    Creative agents are fun demos, but production systems demand hard ceilings: lockfiles, tiered routing, and human-gated writes.
+                  </p>
+                  <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#18181b;">
+                    Which deep-dive should we publish next Monday? (1-click vote)
+                  </p>
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:16px;">
+                    <tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=rag&issue=2" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Zero-egress RAG (NDMO / GCC compliance)</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=smartfm&issue=2" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Predictive HVAC &amp; MEP in Smart FM</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=agents&issue=2" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Bounded AI agents with hard token caps</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=pmo&issue=2" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">AI-Powered PMO (Primavera P6 risk radar)</a></td></tr>
+                  </table>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    Until next time,<br />
+                    <strong style="background:#fef08a;padding:1px 6px;border-radius:3px;">Aamir Zameer</strong>
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-radius:12px;overflow:hidden;">
+              <tr>
+                <td align="center" style="background:#10b981;padding:11px 16px;font-size:13px;font-weight:800;">
+                  <a href="https://aamirzameer.substack.com/subscribe" style="color:#000000;text-decoration:none;margin:0 10px;">Substack</a> &middot;
+                  <a href="https://open.spotify.com/show/1HAMlJUiOmDC3wVhhpURz6" style="color:#000000;text-decoration:none;margin:0 10px;">5-Min Podcast</a> &middot;
+                  <a href="https://www.linkedin.com/in/aamirzameer" style="color:#000000;text-decoration:none;margin:0 10px;">LinkedIn</a> &middot;
+                  <a href="https://github.com/Amz34" style="color:#000000;text-decoration:none;margin:0 10px;">GitHub</a>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="background:#000000;padding:18px 20px;font-size:12px;color:#a1a1aa;line-height:1.7;">
+                  <div><strong style="color:#ffffff;">Sovereign AI &amp; Smart FM</strong> &middot; Az. Consultants</div>
+                  <div style="margin-top:4px;">Update your email preferences or <a href="mailto:azengineeringapp@gmail.com?subject=Unsubscribe" style="color:#10b981;text-decoration:underline;">unsubscribe here</a></div>
+                  <div style="margin-top:4px;">&copy; 2026 Aamir Zameer &middot; <a href="https://amz34.github.io/" style="color:#eab308;text-decoration:underline;">amz34.github.io</a></div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
