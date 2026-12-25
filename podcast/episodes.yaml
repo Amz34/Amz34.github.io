@@ -49,3 +49,14 @@ episodes:
   length_bytes: 7370336
   duration: 00:05:07
   voice: ryan_uk
+- number: 4
+  slug: ep04-bounded-ai-agents-cost-caps
+  guid: az-consultants-ep04-2026-12-25
+  title: 'EP 04: Bounded AI Agents — Cost Caps, Human-in-the-Loop & Zero Runaway Loops'
+  description: Why unconstrained autonomous agents fail in production and how deterministic
+    state machines, token budgets, and approval gates make them enterprise-safe.
+  pub_date: Fri, 25 Dec 2026 06:12:28 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep04/ep04-bounded-ai-agents-cost-caps.mp3
+  length_bytes: 8235511
+  duration: 00:05:43
+  voice: ryan_uk

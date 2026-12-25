@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 04: Bounded AI Agents — Cost Caps, Human-in-the-Loop &amp; Zero Runaway Loops</title>
+      <description>Why unconstrained autonomous agents fail in production and how deterministic state machines, token budgets, and approval gates make them enterprise-safe.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep04-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 06:12:28 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep04/ep04-bounded-ai-agents-cost-caps.mp3" length="8235511" type="audio/mpeg"/>
+      <itunes:duration>00:05:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>4</itunes:episode>
+    </item>
+    <item>
       <title>EP 03: From Reactive Breakdowns to Predictive HVAC &amp; MEP in Smart FM</title>
       <description>Turning existing BMS telemetry and CAFM work-order history into automated chiller fault prediction and SLA-compliant dispatch.</description>
       <link>https://amz34.github.io/</link>
