@@ -60,3 +60,14 @@ episodes:
   length_bytes: 8235511
   duration: 00:05:43
   voice: ryan_uk
+- number: 5
+  slug: ep05-ai-pmo-primavera-p6-risk-radar
+  guid: az-consultants-ep05-2026-12-28
+  title: 'EP 05: AI-Powered PMO — Automated Schedule Health & Delay Radar for Mega-Projects'
+  description: How capital project leaders pair Primavera P6 schedules with automated
+    critical-path diagnostics and executive exception briefings.
+  pub_date: Mon, 28 Dec 2026 06:09:59 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep05/ep05-ai-pmo-primavera-p6-risk-radar.mp3
+  length_bytes: 7864991
+  duration: 00:05:28
+  voice: ryan_uk

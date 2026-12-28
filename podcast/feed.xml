@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 05: AI-Powered PMO — Automated Schedule Health &amp; Delay Radar for Mega-Projects</title>
+      <description>How capital project leaders pair Primavera P6 schedules with automated critical-path diagnostics and executive exception briefings.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep05-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 06:09:59 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep05/ep05-ai-pmo-primavera-p6-risk-radar.mp3" length="7864991" type="audio/mpeg"/>
+      <itunes:duration>00:05:28</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>5</itunes:episode>
+    </item>
+    <item>
       <title>EP 04: Bounded AI Agents — Cost Caps, Human-in-the-Loop &amp; Zero Runaway Loops</title>
       <description>Why unconstrained autonomous agents fail in production and how deterministic state machines, token budgets, and approval gates make them enterprise-safe.</description>
       <link>https://amz34.github.io/</link>
