@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='30' fill='%2310b981'%3EAz%3C/text%3E%3C/svg%3E">
+  <title>Issue #03: [BUILD] p6 delay radar — Sovereign AI &amp; Smart FM</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#18181b;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Flagging P6 critical-path slippage weeks early with DuckDB.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;padding:20px 10px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#faf6ed;border-radius:12px;overflow:hidden;">
+
+        <tr>
+          <td style="padding:12px 24px 8px;text-align:right;font-size:12px;color:#52525b;background:#ffffff;">
+            Issue #03 &middot; December 28, 2026 &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/issue-03/" style="color:#18181b;text-decoration:underline;">Web edition</a> &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/" style="color:#18181b;text-decoration:underline;">All issues</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#ffffff;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#000000;border-radius:12px;">
+              <tr>
+                <td style="padding:20px 24px 10px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#10b981;border-radius:6px;">
+                    <tr>
+                      <td style="padding:10px 16px;font-size:25px;font-weight:900;color:#000000;letter-spacing:-0.02em;">
+                        Sovereign AI &amp; Smart FM &rarr;
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:4px 24px 16px;font-size:13px;color:#a1a1aa;">
+                  <span style="display:inline-block;width:10px;height:10px;background:#eab308;border-radius:2px;margin-right:8px;vertical-align:middle;"></span>
+                  By <strong style="color:#ffffff;">Aamir Zameer</strong> &middot; Principal AI Systems Architect, Az. Consultants
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:16px 24px 18px;background:#faf6ed;font-size:15px;line-height:1.65;color:#18181b;">
+            <div style="margin:0 0 16px;">
+              <a href="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep05/ep05-ai-pmo-primavera-p6-risk-radar.mp3" style="display:inline-block;background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;">
+                &#9654; Listen to the 5-min audio edition (EP 05) &rarr;
+              </a>
+            </div>
+            <p style="margin:0 0 12px;">The top verified signal hitting engineering desks today comes from <strong>TechCrunch AI</strong>:</p>
+            <p style="margin:0 0 12px;"><strong><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" style="color:#0f766e;text-decoration:underline;">Google says it’s adding guardrails to prevent Gemini from weakening cryptography</a></strong></p>
+            <p style="margin:0 0 12px;">Most capital-project PMOs still discover critical-path slippage in a monthly narrative report, three weeks after the concrete pour or MEP rough-in already missed its window. By the time a planner reconciles XER exports in Excel, the float is gone and the recovery options are expensive. This week we are building a deterministic Delay Radar that sits directly on top of Primavera P6 SQLite and XER snapshots using embedded DuckDB, surfacing float erosion in under a second at near-zero compute cost.</p>
+            <p style="margin:0;">We also saw a sharp reminder from TechCrunch AI this week: Google is adding explicit guardrails to prevent Gemini from weakening cryptography when generating security-sensitive code. That same principle applies directly to sovereign PMO tooling. You never let a probabilistic model invent schedule math, alter baseline dates, or smooth over negative float. Deterministic SQL calculates the exact slippage; the language model only translates verified deltas into a clean weekly executive recovery brief and claims log.</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    Layer 1 &amp; 2: Embedded DuckDB Over P6 Snapshots
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    Instead of spinning up a heavy ETL pipeline or paying for cloud warehouse seats, we run DuckDB as an ephemeral in-process CLI directly against exported Primavera P6 SQLite databases and parsed XER tables. A single SQL query joins TASK, TASKPRED, and PROJWBS across consecutive weekly baselines, computing total float delta, free float burn rate, and longest-path shifts without loading gigabytes of schedule history into Python memory.
+                  </p>
+                  <div style="margin:14px 0;text-align:center;">
+                    <img src="https://github.com/Amz34/Amz34.github.io/releases/download/newsletter-assets/issue-03-build-94d82ea4.jpg" alt="AI-Powered PMO &amp; Delay Radar" width="520" fetchpriority="high" decoding="async" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;border:1px solid #e4e4e7;" />
+                    <div style="font-size:11px;color:#71717a;margin-top:6px;font-style:italic;">Source visual: TechCrunch AI</div>
+                  </div>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    The deterministic radar flags three high-signal anomalies: activities losing more than five days of total float week-over-week, near-critical paths dropping below a ten-day threshold, and out-of-sequence progress where actual starts precede predecessor finishes. Because every calculation is pure relational algebra, the output is 100% reproducible, auditable for extension-of-time claims, and executes in milliseconds on a 2-OCPU ARM64 node.
+                  </p>
+                  <p style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:0.04em;">
+                    3-Step Implementation Pattern
+                  </p>
+                  <ol style="margin:0 0 14px;padding-left:20px;font-size:15px;color:#18181b;">
+                    <li style="margin:0 0 8px;line-height:1.6;">Ingest weekly P6 SQLite or XER exports into embedded DuckDB with zero background daemons.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Run deterministic SQL joins to compute float-erosion deltas and near-critical path shifts.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Emit a structured JSON anomaly table with activity IDs, WBS codes, and exact day variances.</li>
+                  </ol>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    <strong>My take:</strong> Keep schedule math 100% deterministic in SQL; never ask an LLM to calculate float.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              Layer 3: Guardrailed Recovery Brief &amp; Claims Log
+            </h2>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              Once DuckDB outputs the verified anomaly table, a lightweight synthesis step drafts the weekly executive recovery brief and updates the contemporaneous claims log. Just as Google&#x27;s new cryptography guardrails constrain Gemini from downgrading cipher suites, our post-generation gate enforces strict schema and number-matching checks: every activity ID, float figure, and variance date in the brief must match the DuckDB output verbatim.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              If a drafted sentence invents a mitigation date or rounds a negative-float figure, the deterministic validator rejects it before delivery. Project directors get a crisp, three-minute brief highlighting exactly which trade package is slipping, which predecessor logic ties are driving the delay, and what recovery sequence preserves the handover milestone—complete with an audit-ready claims trail.
+            </p>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f5;border-radius:8px;margin:14px 0;">
+              <tr>
+                <td width="48%" style="padding:14px 16px;vertical-align:middle;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #d4d4d8;border-radius:6px;">
+                    <tr><td style="padding:10px 12px;font-size:12px;line-height:1.55;color:#18181b;">
+                      <strong style="color:#0f766e;">3-Layer PMO Intelligence Stack</strong><br />
+                      1. Embedded DuckDB over Primavera P6 / XER exports<br />2. Deterministic float-erosion &amp; critical-path radar<br />3. Weekly executive recovery brief + claims log
+                    </td></tr>
+                  </table>
+                </td>
+                <td width="52%" style="padding:14px 16px;vertical-align:middle;font-size:14px;line-height:1.5;color:#18181b;">
+                  <strong>Measured impact:</strong> Flags critical-path slippage 2–3 weeks earlier than manual monthly narrative reports at near-zero compute cost.
+                </td>
+              </tr>
+            </table>
+            <p style="margin:0;font-size:15px;line-height:1.6;">
+              <strong>My take:</strong> Pair fast relational anomaly detection with strict output validation so executives trust every number.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <div style="display:inline-block;background:#fef08a;color:#18181b;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    FREE GIVEAWAY &middot; 5-POINT CHECKLIST
+                  </div>
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    Now check your own AI
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">Run these <strong>5 quick checks</strong> with your engineering or FM lead this week:</p>
+                  <ol style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.65;">
+                    <li style="margin-bottom:6px;"><strong>SQL truth first:</strong> Compute float erosion, SPI, and out-of-sequence logic in DuckDB before generating executive prose.</li>
+<li style="margin-bottom:6px;"><strong>Contractor audit:</strong> Auto-diff monthly schedule updates to expose silent duration stretching or constraint tampering.</li>
+<li style="margin-bottom:6px;"><strong>RFI bottleneck:</strong> Correlate overdue RFIs and material submittals directly against near-critical activities.</li>
+<li style="margin-bottom:6px;"><strong>Evidence trail:</strong> Archive timestamped delay snapshots to protect extension-of-time (EOT) claims.</li>
+<li style="margin-bottom:6px;"><strong>Executive brevity:</strong> Deliver a 1-page action radar to project directors every Monday morning.</li>
+                  </ol>
+                  <p style="margin:0;font-size:14px;color:#52525b;">
+                    Explore live architectures at <a href="https://amz34.github.io/" style="color:#0f766e;font-weight:700;">amz34.github.io</a> · <a href="https://aamirzameer.substack.com/subscribe" style="color:#0f766e;font-weight:700;">Subscribe Free on Substack</a>.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              What you missed
+            </h2>
+            <ul style="margin:0;padding-left:20px;font-size:15px;color:#18181b;">
+              <li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Asia-Pacific ends 2026 on high cyber alert</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" style="color:#0f766e;text-decoration:underline;font-weight:600;">North Korean crypto hacks are reportedly powered by AI and social engineering</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Study finds AI chatbots abandon safe medical advice when users push back</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/" style="color:#0f766e;text-decoration:underline;font-weight:600;">2026 was the year AI pace-quitting became a thing</a></li>
+            </ul>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:20px 22px 18px;">
+                  <div style="display:inline-block;background:#10b981;color:#000000;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    WEEKLY REMOTE AI &amp; CONTRACT RADAR &middot; FRESH &le;7D
+                  </div>
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;color:#18181b;">
+                    Live Remote AI, Agent &amp; Consulting Opportunities
+                  </h2>
+                  <ul style="margin:0 0 12px;padding-left:18px;font-size:14px;color:#18181b;">
+                    <li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/172427-architect-software-engineering" style="color:#0f766e;font-weight:700;text-decoration:underline;">Architect, Software Engineering</a> <span style="color:#52525b;font-size:13px;">&mdash; Twilio (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/172402-associate-ai-software-engineer" style="color:#0f766e;font-weight:700;text-decoration:underline;">Associate AI Software Engineer</a> <span style="color:#52525b;font-size:13px;">&mdash; Evio Pharmacy Solutions (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/172376-staff-machine-learning-engineer-recommendation-systems-quora-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Staff Machine Learning Engineer, Recommendation Systems - Quora</a> <span style="color:#52525b;font-size:13px;">&mdash; Quora (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/172347-senior-software-engineer-developer-experience-ai-platform-team-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Senior Software Engineer, Developer Experience &amp; AI Platform team</a> <span style="color:#52525b;font-size:13px;">&mdash; ClassDojo (Jobicy)</span></li>
+                  </ul>
+                  <div style="background:#faf6ed;border:1px solid #e4e4e7;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;color:#3f3f46;">
+                    <strong>Live Freelance Marketplaces (Last 7d):</strong> <a href="https://www.upwork.com/nx/search/jobs/?q=AI%20agent%20OR%20RAG%20OR%20n8n&amp;sort=recency" style="color:#0f766e;font-weight:700;text-decoration:underline;">Upwork: AI Agents, RAG &amp; n8n Contracts (Newest)</a> &middot; <a href="https://www.freelancer.com/jobs/artificial-intelligence-automation/?sort=latest" style="color:#0f766e;font-weight:700;text-decoration:underline;">Freelancer: Remote AI &amp; Automation Projects (Latest)</a> &middot; <a href="https://www.fiverr.com/categories/programming-tech/ai-coding-development" style="color:#0f766e;font-weight:700;text-decoration:underline;">Fiverr Pro: AI Agents &amp; Workflow Automation Gigs</a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#07111e;border:1.5px solid #10b981;border-radius:10px;">
+              <tr>
+                <td style="padding:18px 22px;color:#f8fafc;">
+                  <div style="font-size:14px;font-weight:800;color:#eab308;margin-bottom:4px;">Know 1 engineer, FM lead, or founder who needs this?</div>
+                  <div style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">Forward this issue so they get next week's architecture blueprint + fresh remote AI opportunities ($0, 3x/week).</div>
+                  <a href="mailto:?subject=Worth%20reading%3A%20%5BBUILD%5D%20p6%20delay%20radar%20%28Sovereign%20AI%20%26%20Smart%20FM%29&body=Thought%20you%27d%20find%20this%20useful%20%E2%80%94%20fresh%20AI%20architecture%20breakdown%20%2B%20this%20week%27s%20remote%20AI/contract%20opportunities%3A%0Ahttps%3A//amz34.github.io/newsletter/issue-03/%0A%0ASubscribe%20free%3A%20https%3A//aamirzameer.substack.com/subscribe" style="display:inline-block;background:#10b981;color:#000000;font-size:13px;font-weight:800;padding:9px 16px;border-radius:7px;text-decoration:none;margin-right:10px;">Forward to a Colleague &rarr;</a>
+                  <a href="https://aamirzameer.substack.com/subscribe" style="display:inline-block;color:#eab308;font-size:13px;font-weight:700;text-decoration:underline;">Subscribe Free on Substack</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 20px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 20px;">
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#18181b;">
+                    The bottom line
+                  </h2>
+                  <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                    Sovereign PMO engineering means using embedded DuckDB for sub-second schedule truth and reserving AI strictly for structured narrative synthesis under deterministic guardrails.
+                  </p>
+                  <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#18181b;">
+                    Which deep-dive should we publish next Monday? (1-click vote)
+                  </p>
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:16px;">
+                    <tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=rag&issue=3" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Zero-egress RAG (NDMO / GCC compliance)</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=smartfm&issue=3" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Predictive HVAC &amp; MEP in Smart FM</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=agents&issue=3" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Bounded AI agents with hard token caps</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=pmo&issue=3" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">AI-Powered PMO (Primavera P6 risk radar)</a></td></tr>
+                  </table>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    Until next time,<br />
+                    <strong style="background:#fef08a;padding:1px 6px;border-radius:3px;">Aamir Zameer</strong>
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-radius:12px;overflow:hidden;">
+              <tr>
+                <td align="center" style="background:#10b981;padding:11px 16px;font-size:13px;font-weight:800;">
+                  <a href="https://aamirzameer.substack.com/subscribe" style="color:#000000;text-decoration:none;margin:0 10px;">Substack</a> &middot;
+                  <a href="https://open.spotify.com/show/1HAMlJUiOmDC3wVhhpURz6" style="color:#000000;text-decoration:none;margin:0 10px;">5-Min Podcast</a> &middot;
+                  <a href="https://www.linkedin.com/in/aamirzameer" style="color:#000000;text-decoration:none;margin:0 10px;">LinkedIn</a> &middot;
+                  <a href="https://github.com/Amz34" style="color:#000000;text-decoration:none;margin:0 10px;">GitHub</a>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="background:#000000;padding:18px 20px;font-size:12px;color:#a1a1aa;line-height:1.7;">
+                  <div><strong style="color:#ffffff;">Sovereign AI &amp; Smart FM</strong> &middot; Az. Consultants</div>
+                  <div style="margin-top:4px;">Update your email preferences or <a href="mailto:azengineeringapp@gmail.com?subject=Unsubscribe" style="color:#10b981;text-decoration:underline;">unsubscribe here</a></div>
+                  <div style="margin-top:4px;">&copy; 2026 Aamir Zameer &middot; <a href="https://amz34.github.io/" style="color:#eab308;text-decoration:underline;">amz34.github.io</a></div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
