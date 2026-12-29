@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 06: The 7-Day AI Reliability Audit — De-Risking Production Before Writing Code</title>
+      <description>Why smart COOs and CTOs start with a fixed-scope 7-day architecture and ROI audit instead of a six-month open-ended AI pilot.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep06-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 06:10:31 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep06/ep06-7-day-ai-reliability-audit.mp3" length="7351528" type="audio/mpeg"/>
+      <itunes:duration>00:05:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>6</itunes:episode>
+    </item>
+    <item>
       <title>EP 05: AI-Powered PMO — Automated Schedule Health &amp; Delay Radar for Mega-Projects</title>
       <description>How capital project leaders pair Primavera P6 schedules with automated critical-path diagnostics and executive exception briefings.</description>
       <link>https://amz34.github.io/</link>

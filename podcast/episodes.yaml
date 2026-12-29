@@ -71,3 +71,15 @@ episodes:
   length_bytes: 7864991
   duration: 00:05:28
   voice: ryan_uk
+- number: 6
+  slug: ep06-7-day-ai-reliability-audit
+  guid: az-consultants-ep06-2026-12-29
+  title: 'EP 06: The 7-Day AI Reliability Audit — De-Risking Production Before Writing
+    Code'
+  description: Why smart COOs and CTOs start with a fixed-scope 7-day architecture
+    and ROI audit instead of a six-month open-ended AI pilot.
+  pub_date: Tue, 29 Dec 2026 06:10:31 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep06/ep06-7-day-ai-reliability-audit.mp3
+  length_bytes: 7351528
+  duration: 00:05:06
+  voice: ryan_uk
