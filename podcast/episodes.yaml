@@ -83,3 +83,15 @@ episodes:
   length_bytes: 7351528
   duration: 00:05:06
   voice: ryan_uk
+- number: 7
+  slug: ep07-ais-gift-to-workers-in-2027-could-be-more-
+  guid: az-consultants-ep07-2026-12-30
+  title: 'EP 07: AIs gift to workers in 2027 could be more security holes to patch'
+  description: Live briefing tying TechCrunch AI's latest signal (AIs gift to workers
+    in 2027 could be more security holes to patch) to Bounded AI Agents & Cost Caps
+    for KSA, UAE, and GCC enterprise leaders.
+  pub_date: Wed, 30 Dec 2026 06:10:58 +0000
+  enclosure_url: https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep07/ep07-ais-gift-to-workers-in-2027-could-be-more-.mp3
+  length_bytes: 7979093
+  duration: 00:05:32
+  voice: ryan_uk
