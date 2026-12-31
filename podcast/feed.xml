@@ -23,6 +23,18 @@
     </itunes:category>
     <itunes:image href="https://amz34.github.io/podcast/cover.jpg"/>
     <item>
+      <title>EP 08: Meta has been selling a sunny story about AI but in private its</title>
+      <description>Live briefing tying TechCrunch AI's latest signal (Meta has been selling a sunny story about AI but in private its) to AI-Powered PMO &amp; Delay Radar for KSA, UAE, and GCC enterprise leaders.</description>
+      <link>https://amz34.github.io/</link>
+      <guid isPermaLink="false">az-consultants-ep08-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 06:19:26 +0000</pubDate>
+      <enclosure url="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep08/ep08-meta-has-been-selling-a-sunny-story-about-.mp3" length="8018591" type="audio/mpeg"/>
+      <itunes:duration>00:05:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>8</itunes:episode>
+    </item>
+    <item>
       <title>EP 07: AIs gift to workers in 2027 could be more security holes to patch</title>
       <description>Live briefing tying TechCrunch AI's latest signal (AIs gift to workers in 2027 could be more security holes to patch) to Bounded AI Agents &amp; Cost Caps for KSA, UAE, and GCC enterprise leaders.</description>
       <link>https://amz34.github.io/</link>
