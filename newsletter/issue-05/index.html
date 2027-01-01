@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='30' fill='%2310b981'%3EAz%3C/text%3E%3C/svg%3E">
+  <title>Issue #05: rag vs chat wrappers — Sovereign AI &amp; Smart FM</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#18181b;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">why enterprise pilots stall in security review and how to pass day one...&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;padding:20px 10px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#faf6ed;border-radius:12px;overflow:hidden;">
+
+        <tr>
+          <td style="padding:12px 24px 8px;text-align:right;font-size:12px;color:#52525b;background:#ffffff;">
+            Issue #05 &middot; January 01, 2027 &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/issue-05/" style="color:#18181b;text-decoration:underline;">Web edition</a> &nbsp;|&nbsp; <a href="https://amz34.github.io/newsletter/" style="color:#18181b;text-decoration:underline;">All issues</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#ffffff;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#000000;border-radius:12px;">
+              <tr>
+                <td style="padding:20px 24px 10px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#10b981;border-radius:6px;">
+                    <tr>
+                      <td style="padding:10px 16px;font-size:25px;font-weight:900;color:#000000;letter-spacing:-0.02em;">
+                        Sovereign AI &amp; Smart FM &rarr;
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:4px 24px 16px;font-size:13px;color:#a1a1aa;">
+                  <span style="display:inline-block;width:10px;height:10px;background:#eab308;border-radius:2px;margin-right:8px;vertical-align:middle;"></span>
+                  By <strong style="color:#ffffff;">Aamir Zameer</strong> &middot; Principal AI Systems Architect, Az. Consultants
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:16px 24px 18px;background:#faf6ed;font-size:15px;line-height:1.65;color:#18181b;">
+            <div style="margin:0 0 16px;">
+              <a href="https://github.com/Amz34/Amz34.github.io/releases/download/podcast-ep08/ep08-meta-has-been-selling-a-sunny-story-about-.mp3" style="display:inline-block;background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;">
+                &#9654; Listen to the 5-min audio edition (EP 08) &rarr;
+              </a>
+            </div>
+            <p style="margin:0 0 12px;">The top verified signal hitting engineering desks today comes from <strong>TechCrunch AI</strong>:</p>
+            <p style="margin:0 0 12px;"><strong><a href="https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/" style="color:#0f766e;text-decoration:underline;">AI is coming up with math that even experts find strange</a></strong></p>
+            <p style="margin:0 0 12px;">Every week a fresh headline hits engineering Slack channels and immediately triggers the same boardroom question: &#x27;Why isn&#x27;t our team shipping this yet?&#x27; Today&#x27;s verified signal from TechCrunch AI — &quot;AI is coming up with math that even experts find strange&quot; — captures the exact shift happening right now across production AI systems. The frontier models are no longer the bottleneck; the real gap is wiring them into enterprise ERP, CAFM, and engineering repositories without breaking security, compliance, or unit economics.</p>
+            <p style="margin:0;">Most organizations still bolt hosted chat wrappers directly onto sensitive SharePoint folders, asset registries, and vendor contracts with zero egress boundaries, zero deterministic validation, and zero human approval gates. Those pilots look impressive in a Friday demo and then sit frozen in infosec review for six months. Below is the complete Zero-Egress Sovereign RAG blueprint we use to ship safely in production—plus a 5-point technical audit checklist and this week&#x27;s fresh remote AI &amp; contract opportunities.</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    Inside the failure mode: why Zero-Egress Sovereign RAG breaks naive wrappers
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    When teams react to news like &quot;AI is coming up with math that even experts find strange&quot; by rushing an unguarded agent into production, three failure modes appear within the first thirty days. First, context leakage: raw contract clauses, procurement rates, or building telemetry cross third-party API boundaries without role-based access pre-filtering. Second, silent drift: because prompts are treated as software logic, a minor model update or malformed input triggers infinite retry loops or hallucinated SLA numbers. Third, unpriced latency: sending every classification, routing, and extraction step to a frontier model burns 5x–10x more budget than necessary while slowing down everyday workflows.
+                  </p>
+                  <div style="margin:14px 0;text-align:center;">
+                    <img src="https://github.com/Amz34/Amz34.github.io/releases/download/newsletter-assets/issue-05-take-fade1b76.jpg" alt="Zero-Egress Sovereign RAG" width="520" fetchpriority="high" decoding="async" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;border:1px solid #e4e4e7;" />
+                    <div style="font-size:11px;color:#71717a;margin-top:6px;font-style:italic;">Source visual: TechCrunch AI</div>
+                  </div>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+                    The fix is not a better prompt—it is deterministic systems engineering around the model. At Az. Consultants, we separate read-only intelligence from state-changing actions, enforce lockfiles and wall-clock ceilings in Python/systemd rather than prose instructions, and validate every output against strict code-level schemas before anything reaches a human inbox, database, or work-order queue. Once those boundaries are locked in code, your engineering team can swap models freely whenever faster or cheaper weights drop without rewriting security controls.
+                  </p>
+                  <p style="margin:0 0 8px;font-size:14px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:0.04em;">
+                    3-Step Implementation Pattern
+                  </p>
+                  <ol style="margin:0 0 14px;padding-left:20px;font-size:15px;color:#18181b;">
+                    <li style="margin:0 0 8px;line-height:1.6;">Isolate the boundary first: deploy 1. Private VPC vector store + RBAC pre-filter so sensitive operational records never leave your governed VPC or local runtime.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Ground every answer in deterministic code: implement 2. Hybrid BM25 + semantic retrieval so exact asset IDs, contract clauses, and dates are computed before prose generation.</li>
+<li style="margin:0 0 8px;line-height:1.6;">Enforce fail-closed delivery: wire 3. Verbatim citations + NDMO audit log with automated schema/citation gates so any anomaly halts cleanly instead of publishing bad data.</li>
+                  </ol>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    <strong>My take:</strong> Speed without isolation is unpriced liability. Apply Zero-Egress Sovereign RAG inside a governed boundary with deterministic QA and 1-tap human sign-off on every external write—that is how you pass CISO review in week one instead of quarter three.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              Field blueprint: Zero-Egress Sovereign RAG in GCC &amp; Smart FM operations
+            </h2>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              Across commercial towers, mega-projects, and industrial portfolios in Riyadh, Dubai, and the wider GCC, leadership does not have the appetite for rip-and-replace software migrations. Your existing BMS, CAFM, ERP, and Primavera P6 systems already hold years of high-signal operational history—chiller runtime curves, recurring MEP work orders, vendor SLA breaches, and schedule float erosion. The mistake most vendors make is pitching a monolithic cloud platform that demands write access to mission-critical controls before proving baseline ROI.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.65;">
+              Our field architecture takes the opposite path: zero-disruption, read-only ingestion paired with deterministic anomaly detection and automated dispatch briefs. By keeping telemetry on an isolated read-only VLAN and running lightweight residual models locally, operations centers catch compressor drift, filter fouling, or critical-path slippage days to weeks ahead of an SLA breach. Technicians receive a pre-packaged work order with the exact asset SOP and spare-parts SKU, while leadership tracks verified kWh and downtime savings every month.
+            </p>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f5;border-radius:8px;margin:14px 0;">
+              <tr>
+                <td width="48%" style="padding:14px 16px;vertical-align:middle;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #d4d4d8;border-radius:6px;">
+                    <tr><td style="padding:10px 12px;font-size:12px;line-height:1.55;color:#18181b;">
+                      <strong style="color:#0f766e;">3-Layer Zero-Egress Stack</strong><br />
+                      1. Private VPC vector store + RBAC pre-filter<br />2. Hybrid BM25 + semantic retrieval<br />3. Verbatim citations + NDMO audit log
+                    </td></tr>
+                  </table>
+                </td>
+                <td width="52%" style="padding:14px 16px;vertical-align:middle;font-size:14px;line-height:1.5;color:#18181b;">
+                  <strong>Measured impact:</strong> Sub-second institutional recall across ERP, contracts, and SOPs with zero bytes leaving your private cloud.
+                </td>
+              </tr>
+            </table>
+            <p style="margin:0;font-size:15px;line-height:1.6;">
+              <strong>My take:</strong> Public chat wrappers fail compliance review on day one. Keep indexing, retrieval, and audit trails inside your own VPC boundary.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 18px;">
+                  <div style="display:inline-block;background:#fef08a;color:#18181b;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    FREE GIVEAWAY &middot; 5-POINT CHECKLIST
+                  </div>
+                  <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+                    Now check your own AI
+                  </h2>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">Run these <strong>5 quick checks</strong> with your engineering or FM lead this week:</p>
+                  <ol style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.65;">
+                    <li style="margin-bottom:6px;"><strong>Data boundary:</strong> Confirm zero confidential ERP, CAFM, or contract files leave your private cloud (NDMO/GCC aligned).</li>
+<li style="margin-bottom:6px;"><strong>Pre-retrieval RBAC:</strong> Enforce document-level access permissions before chunks enter the LLM context window.</li>
+<li style="margin-bottom:6px;"><strong>Hybrid search:</strong> Pair dense embeddings with BM25 keyword matching so contract clauses and asset IDs are never hallucinated.</li>
+<li style="margin-bottom:6px;"><strong>Citation lock:</strong> Require verbatim source spans on every executive answer with immutable query logs.</li>
+<li style="margin-bottom:6px;"><strong>Deterministic QA:</strong> Run automated citation and schema checks in code instead of letting a model grade itself.</li>
+                  </ol>
+                  <p style="margin:0;font-size:14px;color:#52525b;">
+                    Explore live architectures at <a href="https://amz34.github.io/" style="color:#0f766e;font-weight:700;">amz34.github.io</a> · <a href="https://aamirzameer.substack.com/subscribe" style="color:#0f766e;font-weight:700;">Subscribe Free on Substack</a>.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:4px 24px 20px;background:#faf6ed;">
+            <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;color:#18181b;">
+              What you missed
+            </h2>
+            <ul style="margin:0;padding-left:20px;font-size:15px;color:#18181b;">
+              <li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" style="color:#0f766e;text-decoration:underline;font-weight:600;">The AI graveyard: a running list of projects and startups that didn’t make it</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/" style="color:#0f766e;text-decoration:underline;font-weight:600;">How to get the AI pop-ups in your Google Docs to go away</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" style="color:#0f766e;text-decoration:underline;font-weight:600;">Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture</a></li>
+<li style="margin:0 0 11px;line-height:1.55;"><strong>TechCrunch AI:</strong> <a href="https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/" style="color:#0f766e;text-decoration:underline;font-weight:600;">We dug, we pestered, we published: our favorite scoops of 2026</a></li>
+            </ul>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:20px 22px 18px;">
+                  <div style="display:inline-block;background:#10b981;color:#000000;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.06em;margin-bottom:8px;">
+                    WEEKLY REMOTE AI &amp; CONTRACT RADAR &middot; FRESH &le;7D
+                  </div>
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;color:#18181b;">
+                    Live Remote AI, Agent &amp; Consulting Opportunities
+                  </h2>
+                  <ul style="margin:0 0 12px;padding-left:18px;font-size:14px;color:#18181b;">
+                    <li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/174159-lead-engineer-ai-payments-app-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Lead Engineer - AI Payments App</a> <span style="color:#52525b;font-size:13px;">&mdash; BJAK (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/174134-engineering-manager-ai-payments-app-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Engineering Manager - AI Payments App</a> <span style="color:#52525b;font-size:13px;">&mdash; BJAK (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/174131-lead-engineer-ai-native-email-app-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Lead Engineer - AI-Native Email App</a> <span style="color:#52525b;font-size:13px;">&mdash; BJAK (Jobicy)</span></li>
+<li style="margin:0 0 10px;line-height:1.5;"><span style="display:inline-block;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px;">Today</span><a href="https://jobicy.com/jobs/174109-engineering-manager-ai-native-email-app-2" style="color:#0f766e;font-weight:700;text-decoration:underline;">Engineering Manager - AI-Native Email App</a> <span style="color:#52525b;font-size:13px;">&mdash; BJAK (Jobicy)</span></li>
+                  </ul>
+                  <div style="background:#faf6ed;border:1px solid #e4e4e7;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;color:#3f3f46;">
+                    <strong>Live Freelance Marketplaces (Last 7d):</strong> <a href="https://www.upwork.com/nx/search/jobs/?q=AI%20agent%20OR%20RAG%20OR%20n8n&amp;sort=recency" style="color:#0f766e;font-weight:700;text-decoration:underline;">Upwork: AI Agents, RAG &amp; n8n Contracts (Newest)</a> &middot; <a href="https://www.freelancer.com/jobs/artificial-intelligence-automation/?sort=latest" style="color:#0f766e;font-weight:700;text-decoration:underline;">Freelancer: Remote AI &amp; Automation Projects (Latest)</a> &middot; <a href="https://www.fiverr.com/categories/programming-tech/ai-coding-development" style="color:#0f766e;font-weight:700;text-decoration:underline;">Fiverr Pro: AI Agents &amp; Workflow Automation Gigs</a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 18px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#07111e;border:1.5px solid #10b981;border-radius:10px;">
+              <tr>
+                <td style="padding:18px 22px;color:#f8fafc;">
+                  <div style="font-size:14px;font-weight:800;color:#eab308;margin-bottom:4px;">Know 1 engineer, FM lead, or founder who needs this?</div>
+                  <div style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">Forward this issue so they get next week's architecture blueprint + fresh remote AI opportunities ($0, 3x/week).</div>
+                  <a href="mailto:?subject=Worth%20reading%3A%20rag%20vs%20chat%20wrappers%20%28Sovereign%20AI%20%26%20Smart%20FM%29&body=Thought%20you%27d%20find%20this%20useful%20%E2%80%94%20fresh%20AI%20architecture%20breakdown%20%2B%20this%20week%27s%20remote%20AI/contract%20opportunities%3A%0Ahttps%3A//amz34.github.io/newsletter/issue-05/%0A%0ASubscribe%20free%3A%20https%3A//aamirzameer.substack.com/subscribe" style="display:inline-block;background:#10b981;color:#000000;font-size:13px;font-weight:800;padding:9px 16px;border-radius:7px;text-decoration:none;margin-right:10px;">Forward to a Colleague &rarr;</a>
+                  <a href="https://aamirzameer.substack.com/subscribe" style="display:inline-block;color:#eab308;font-size:13px;font-weight:700;text-decoration:underline;">Subscribe Free on Substack</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 20px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1.5px solid #18181b;border-radius:10px;">
+              <tr>
+                <td style="padding:22px 22px 20px;">
+                  <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#18181b;">
+                    The bottom line
+                  </h2>
+                  <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                    Operational reliability—not model hype—separates production Zero-Egress Sovereign RAG from stalled demos. Before committing six months to a custom build, validate your real documents, latency, and compliance boundaries in a fixed-scope 7-Day AI Reliability Audit.
+                  </p>
+                  <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:#18181b;">
+                    Which deep-dive should we publish next Monday? (1-click vote)
+                  </p>
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:16px;">
+                    <tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=rag&issue=5" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Zero-egress RAG (NDMO / GCC compliance)</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=smartfm&issue=5" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Predictive HVAC &amp; MEP in Smart FM</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=agents&issue=5" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">Bounded AI agents with hard token caps</a></td></tr>
+<tr><td style="padding:4px 0;"><a href="https://amz34.github.io/newsletter/?vote=pmo&issue=5" style="display:block;border:1px solid #d4d4d8;border-radius:6px;padding:10px 14px;color:#0f766e;font-size:14px;font-weight:600;text-decoration:none;background:#ffffff;">AI-Powered PMO (Primavera P6 risk radar)</a></td></tr>
+                  </table>
+                  <p style="margin:0;font-size:15px;line-height:1.6;">
+                    Until next time,<br />
+                    <strong style="background:#fef08a;padding:1px 6px;border-radius:3px;">Aamir Zameer</strong>
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 16px 16px;background:#faf6ed;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-radius:12px;overflow:hidden;">
+              <tr>
+                <td align="center" style="background:#10b981;padding:11px 16px;font-size:13px;font-weight:800;">
+                  <a href="https://aamirzameer.substack.com/subscribe" style="color:#000000;text-decoration:none;margin:0 10px;">Substack</a> &middot;
+                  <a href="https://open.spotify.com/show/1HAMlJUiOmDC3wVhhpURz6" style="color:#000000;text-decoration:none;margin:0 10px;">5-Min Podcast</a> &middot;
+                  <a href="https://www.linkedin.com/in/aamirzameer" style="color:#000000;text-decoration:none;margin:0 10px;">LinkedIn</a> &middot;
+                  <a href="https://github.com/Amz34" style="color:#000000;text-decoration:none;margin:0 10px;">GitHub</a>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="background:#000000;padding:18px 20px;font-size:12px;color:#a1a1aa;line-height:1.7;">
+                  <div><strong style="color:#ffffff;">Sovereign AI &amp; Smart FM</strong> &middot; Az. Consultants</div>
+                  <div style="margin-top:4px;">Update your email preferences or <a href="mailto:azengineeringapp@gmail.com?subject=Unsubscribe" style="color:#10b981;text-decoration:underline;">unsubscribe here</a></div>
+                  <div style="margin-top:4px;">&copy; 2026 Aamir Zameer &middot; <a href="https://amz34.github.io/" style="color:#eab308;text-decoration:underline;">amz34.github.io</a></div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
